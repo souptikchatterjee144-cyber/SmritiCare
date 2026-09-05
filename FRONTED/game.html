@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Lane — SmritiCare</title>
+  <meta name="description" content="A gentle reminiscence therapy activity for elderly care — SmritiCare.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Matching Greeting Page Palette
+       ========================================================= */
+    :root {
+      --cream: #F5F1E8;
+      --cream-dark: #EDE8DB;
+      --terracotta: #C97C5C;
+      --terracotta-light: #E8B49A;
+      --terracotta-dark: #A3603E;
+      --sage: #8B9D7A;
+      --sage-light: #C2CEAC;
+      --sage-dark: #6B7D5A;
+      --brown: #3E3B35;
+      --brown-light: #5C5750;
+      --brown-muted: #7A756C;
+      --white: #FFFDF8;
+      --border-subtle: rgba(62, 59, 53, 0.1);
+      --border-warm: rgba(201, 124, 92, 0.25);
+      --success-bg: #f0f7ee;
+      --success-border: #8B9D7A;
+
+      --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
+      --font-body: 'Merriweather', 'Georgia', serif;
+
+      --base-size: 18px;
+      --heading-xl: 2.4rem;
+      --heading-lg: 1.85rem;
+      --heading-md: 1.5rem;
+      --body-lg: 1.3rem;
+      --body-md: 1.1rem;
+      --body-sm: 0.95rem;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+
+      --shadow-soft: 0 4px 20px rgba(62, 59, 53, 0.06);
+      --shadow-card: 0 8px 32px rgba(62, 59, 53, 0.08);
+      --shadow-elevated: 0 12px 40px rgba(62, 59, 53, 0.12);
+      --transition: 0.3s ease;
+    }
+
+    /* Font scaling */
+    body.font-lg {
+      --base-size: 21px;
+      --heading-xl: 2.8rem;
+      --heading-lg: 2.2rem;
+      --heading-md: 1.75rem;
+      --body-lg: 1.5rem;
+      --body-md: 1.25rem;
+      --body-sm: 1.05rem;
+    }
+    body.font-xl {
+      --base-size: 24px;
+      --heading-xl: 3.2rem;
+      --heading-lg: 2.5rem;
+      --heading-md: 2rem;
+      --body-lg: 1.7rem;
+      --body-md: 1.4rem;
+      --body-sm: 1.2rem;
+    }
+
+    /* High contrast */
+    body.high-contrast {
+      --cream: #1A1816;
+      --cream-dark: #0F0E0C;
+      --white: #111111;
+      --brown: #F5F1E8;
+      --brown-light: #E8E2D6;
+      --brown-muted: #D4CFC5;
+      --terracotta: #F4A882;
+      --terracotta-light: #F8C4A6;
+      --terracotta-dark: #E89060;
+      --sage: #B0D49A;
+      --sage-light: #C8E8B0;
+      --sage-dark: #90C470;
+      --border-subtle: rgba(245, 241, 232, 0.2);
+      --border-warm: rgba(244, 168, 130, 0.4);
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.5);
+      --success-bg: #1a2418;
+      --success-border: #90C470;
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      line-height: 1.7;
+      color: var(--brown);
+      background-color: var(--cream);
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(201, 124, 92, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(139, 157, 122, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================
+       TOOLBAR
+       ========================================================= */
+    .toolbar {
+      position: relative;
+      z-index: 10;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    body.high-contrast .brand { color: var(--terracotta); }
+
+    .brand-leaf { font-size: 1.4rem; line-height: 1; }
+    .brand-divider { color: var(--sage); margin: 0 0.15rem; }
+    .brand-sub { font-size: 0.82rem; font-weight: 400; font-style: italic; color: var(--brown-muted); }
+
+    .a11y-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .a11y-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.8rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown-light);
+      cursor: pointer;
+      min-height: 42px;
+      min-width: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .a11y-btn:hover, .a11y-btn:focus-visible {
+      background: var(--cream-dark);
+      color: var(--brown);
+      outline: none;
+    }
+    .a11y-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    .a11y-sep {
+      width: 1.5px;
+      height: 24px;
+      background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       MAIN CONTENT
+       ========================================================= */
+    .page-content {
+      position: relative;
+      z-index: 5;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ---- Page Header ---- */
+    .page-header {
+      text-align: center;
+      padding-bottom: 0.5rem;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-xl);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.3rem;
+    }
+
+    .page-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+    }
+
+    /* ---- Progress Indicator ---- */
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .progress-label {
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 600;
+      color: var(--brown-light);
+    }
+
+    .progress-label strong {
+      color: var(--terracotta);
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 400px;
+      height: 8px;
+      background: var(--cream-dark);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    body.high-contrast .progress-track {
+      border-color: var(--terracotta);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage), var(--terracotta));
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+
+    /* ---- Memory Card ---- */
+    .memory-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    /* Photo frame */
+    .photo-frame {
+      width: 100%;
+      position: relative;
+      background: var(--cream-dark);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.5s ease;
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 1.25rem 0.85rem;
+      background: linear-gradient(transparent, rgba(62, 59, 53, 0.6));
+      color: #FFFDF8;
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Upload placeholder (when no photo loaded) */
+    .photo-placeholder {
+      width: 100%;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2.5rem 1.5rem;
+      background: var(--cream-dark);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .photo-placeholder:hover {
+      background: var(--cream);
+    }
+
+    .placeholder-icon {
+      font-size: 3rem;
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .placeholder-text {
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .placeholder-text strong {
+      display: block;
+      color: var(--terracotta);
+      font-size: var(--body-lg);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Hidden file input */
+    .file-input-hidden {
+      display: none;
+    }
+
+    /* Prompt & Response area */
+    .memory-body {
+      padding: 2rem 2rem 2.25rem;
+    }
+
+    .recall-prompt {
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 600;
+      color: var(--brown);
+      line-height: 1.45;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .recall-hint {
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Decorative divider */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--sage-light);
+      border-radius: 2px;
+      margin: 0 auto 1.5rem;
+    }
+
+    body.high-contrast .divider { background: var(--sage); }
+
+    /* Text input area */
+    .response-label {
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-weight: 600;
+      color: var(--brown-light);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .response-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 1.25rem;
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--cream);
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      color: var(--brown);
+      line-height: 1.65;
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .response-textarea::placeholder {
+      color: var(--brown-muted);
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    .response-textarea:focus {
+      outline: none;
+      border-color: var(--terracotta-light);
+      box-shadow: 0 0 0 4px rgba(201, 124, 92, 0.12);
+    }
+
+    body.high-contrast .response-textarea {
+      background: var(--cream-dark);
+      border-color: var(--terracotta);
+    }
+
+    body.high-contrast .response-textarea:focus {
+      box-shadow: 0 0 0 4px rgba(244, 168, 130, 0.3);
+    }
+
+    /* Voice input helper */
+    .input-tools {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.6rem;
+    }
+
+    .btn-voice-input {
+      background: var(--white);
+      border: 1.5px solid var(--sage);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 1rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      font-weight: 600;
+      color: var(--sage-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+
+    body.high-contrast .btn-voice-input {
+      color: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .btn-voice-input:hover,
+    .btn-voice-input:focus-visible {
+      background: var(--sage-light);
+      color: var(--brown);
+      outline: none;
+    }
+
+    body.high-contrast .btn-voice-input:hover {
+      background: var(--sage-dark);
+      color: var(--cream);
+    }
+
+    .btn-voice-input.recording {
+      background: #fde8e8;
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+      animation: recPulse 1.4s ease-in-out infinite;
+    }
+
+    body.high-contrast .btn-voice-input.recording {
+      background: #3a1a1a;
+    }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-voice-input.recording { animation: none; }
+    }
+
+    /* ---- Action Buttons Row ---- */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-save {
+      width: 100%;
+      max-width: 440px;
+      min-height: 72px;
+      padding: 1.1rem 2.25rem;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      box-shadow: 0 6px 24px rgba(201, 124, 92, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .btn-save:hover,
+    .btn-save:focus-visible {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(201, 124, 92, 0.4);
+      outline: 3px solid var(--terracotta-dark);
+      outline-offset: 3px;
+    }
+
+    .btn-save:active { transform: translateY(1px); }
+
+    .btn-save:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Saved confirmation toast */
+    .saved-toast {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.5rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-weight: 600;
+      color: var(--sage-dark);
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: center;
+      justify-content: center;
+      max-width: 440px;
+      width: 100%;
+      animation: fadeInUp 0.4s ease;
+    }
+
+    body.high-contrast .saved-toast { color: var(--sage); }
+
+    .saved-toast.visible { display: flex; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Navigation row (Previous / Next) */
+    .nav-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      min-height: 56px;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-prev {
+      background: transparent;
+      border: 2px solid var(--brown-muted);
+      color: var(--brown-muted);
+    }
+    .btn-nav-prev:hover, .btn-nav-prev:focus-visible {
+      background: var(--cream-dark);
+      color: var(--brown);
+      border-color: var(--brown-light);
+      outline: none;
+    }
+
+    .btn-nav-next {
+      background: var(--sage);
+      border: none;
+      color: var(--white);
+    }
+    .btn-nav-next:hover, .btn-nav-next:focus-visible {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ---- Completion Card ---- */
+    .completion-card {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 3rem 2.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .completion-card.visible { display: block; }
+
+    .completion-icon { font-size: 3.5rem; line-height: 1; margin-bottom: 1rem; }
+
+    .completion-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-lg);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+    }
+
+    .completion-text {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      color: var(--brown-muted);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 1rem 2rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 58px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ---- Footer ---- */
+    .page-footer {
+      position: relative;
+      z-index: 5;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-msg {
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      color: var(--brown-muted);
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--white);
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .footer-heart { color: var(--terracotta); font-style: normal; }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 640px) {
+      .toolbar {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand { justify-content: center; }
+      .a11y-bar { justify-content: center; flex-wrap: wrap; }
+      .page-content { padding: 0 1rem 2rem; }
+      .memory-body { padding: 1.5rem 1.25rem 1.75rem; }
+      .photo-frame img { max-height: 320px; }
+      .btn-save { font-size: 1.4rem; min-height: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== TOOLBAR ===================== -->
+  <header class="toolbar" role="banner">
+    <a href="index.html" class="brand" aria-label="SmritiCare — Return to home" style="text-decoration:none;">
+      <span class="brand-leaf" aria-hidden="true">🍃</span>
+      <span>SmritiCare</span>
+      <span class="brand-divider" aria-hidden="true">·</span>
+      <span class="brand-sub">Memory Lane</span>
+    </a>
+    <div class="a11y-bar" aria-label="Accessibility options">
+      <button id="btnFontNorm" class="a11y-btn active" aria-label="Standard text size" title="Standard text size">A</button>
+      <button id="btnFontLg" class="a11y-btn" aria-label="Large text size" title="Large text size">A+</button>
+      <button id="btnFontXl" class="a11y-btn" aria-label="Extra large text size" title="Extra large text size">A++</button>
+      <span class="a11y-sep" aria-hidden="true"></span>
+      <button id="btnContrast" class="a11y-btn" aria-label="Toggle high contrast" aria-pressed="false" title="High contrast">Contrast</button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="page-content" role="main">
+
+    <!-- Page Title -->
+    <div class="page-header">
+      <h1 class="page-title">Memory Lane</h1>
+      <p class="page-subtitle">Take a gentle walk through cherished moments. There is no hurry.</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <section class="progress-section" aria-live="polite">
+      <div class="progress-label" id="progressLabel">Memory <strong>1</strong> of <strong>5</strong></div>
+      <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="5" id="progressBar">
+        <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+      </div>
+    </section>
+
+    <!-- Memory Card (Photo + Prompt + Response) -->
+    <article class="memory-card" id="memoryCard">
+      <!-- Photo Frame -->
+      <div class="photo-frame" id="photoFrame">
+        <img id="memoryPhoto" src="" alt="A cherished family moment" style="display:none;">
+        <div class="photo-label" id="photoLabel" style="display:none;"></div>
+
+        <!-- Upload Placeholder (visible when no photo for this memory) -->
+        <div class="photo-placeholder" id="photoPlaceholder" role="button" tabindex="0" aria-label="Upload a family photo">
+          <div class="placeholder-icon" aria-hidden="true">📷</div>
+          <div class="placeholder-text">
+            <strong>Add a Family Photo</strong>
+            Tap here or drag a photo to share a cherished memory.
+          </div>
+        </div>
+        <input type="file" accept="image/*" id="photoUpload" class="file-input-hidden" aria-label="Choose a family photo">
+      </div>
+
+      <!-- Prompt & Response -->
+      <div class="memory-body">
+        <p class="recall-prompt" id="recallPrompt">
+          Do you remember this moment? What comes to mind when you look at this picture?
+        </p>
+        <p class="recall-hint" id="recallHint">
+          Take your time. Every memory is precious, no matter how small.
+        </p>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <label for="responseArea" class="response-label">Share your memory here:</label>
+        <textarea
+          id="responseArea"
+          class="response-textarea"
+          rows="6"
+          placeholder="Write anything you remember, feel, or want to say…"
+          aria-label="Write your memory or response here"
+        ></textarea>
+
+        <!-- Voice dictation helper -->
+        <div class="input-tools">
+          <button id="btnVoiceInput" class="btn-voice-input" type="button" aria-label="Speak your memory instead of typing">
+            <span id="voiceInputIcon" aria-hidden="true">🎙</span>
+            <span id="voiceInputLabel">Speak Instead</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <!-- Save Memory -->
+      <button id="btnSave" class="btn-save" type="button" aria-label="Save this memory">
+        Save Memory
+      </button>
+
+      <!-- Saved confirmation toast -->
+      <div id="savedToast" class="saved-toast" role="status" aria-live="polite">
+        <span aria-hidden="true">✓</span>
+        Your memory has been saved with care.
+      </div>
+
+      <!-- Previous / Next Navigation -->
+      <nav class="nav-row" aria-label="Memory navigation">
+        <button id="btnPrev" class="btn-nav btn-nav-prev" type="button" disabled aria-label="Go to previous memory">
+          ← Previous
+        </button>
+        <button id="btnNext" class="btn-nav btn-nav-next" type="button" aria-label="Go to next memory">
+          Next Memory →
+        </button>
+      </nav>
+    </div>
+
+    <!-- Completion Card (shown after all memories) -->
+    <section class="completion-card" id="completionCard" aria-live="polite">
+      <div class="completion-icon" aria-hidden="true">🌿</div>
+      <h2 class="completion-title">Thank You for Sharing</h2>
+      <p class="completion-text">
+        Every memory you recalled is a treasure. Your stories and feelings matter deeply.<br>
+        You did wonderfully today.
+      </p>
+      <a href="index.html" class="btn-home">Return Home</a>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="page-footer" role="contentinfo">
+    <div class="footer-msg">
+      <span class="footer-heart" aria-hidden="true">♥</span>
+      <span>Every memory is a gift. Thank you for sharing yours.</span>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         MEMORY DATA — 5 gentle recall prompts with placeholder images.
+         Caregivers can modify this array or load photos dynamically.
+         ============================================================ */
+      var memories = [
+        {
+          photo: 'images/family_tea.jpg',
+          label: 'Morning chai on the verandah',
+          prompt: 'Look at this warm moment. Do you remember sharing morning tea with someone special?',
+          hint: 'It could be a taste, a smell, a feeling, or a face. Anything at all.'
+        },
+        {
+          photo: 'images/family_gathering.jpg',
+          label: 'A family gathering at home',
+          prompt: 'Do you recognise anyone in this picture? What is your favourite memory of being together as a family?',
+          hint: 'Perhaps a festival, a meal, or simply being together on a quiet evening.'
+        },
+        {
+          photo: 'images/garden_morning.jpg',
+          label: 'The garden in morning light',
+          prompt: 'Does this garden remind you of a place you love? What flowers or trees do you remember?',
+          hint: 'Close your eyes if it helps. What do you see, hear, or smell?'
+        },
+        {
+          photo: 'images/family_celebration.jpg',
+          label: 'A small celebration at home',
+          prompt: 'Do you remember a birthday or celebration that made you smile? Who was there with you?',
+          hint: 'It does not have to be a big event. Small joys are precious too.'
+        },
+        {
+          photo: 'images/family_temple.jpg',
+          label: 'A visit to the temple',
+          prompt: 'Does this remind you of a temple, a prayer, or a quiet moment of peace? What do you remember?',
+          hint: 'Perhaps the sound of bells, the smell of incense, or holding someone's hand.'
+        }
+      ];
+
+      var totalMemories = memories.length;
+      var currentIndex = 0;
+      var responses = new Array(totalMemories).fill('');
+      var uploadedPhotos = new Array(totalMemories).fill(null);
+
+      /* ---- DOM refs ---- */
+      var progressLabel  = document.getElementById('progressLabel');
+      var progressFill   = document.getElementById('progressFill');
+      var progressBar    = document.getElementById('progressBar');
+      var memoryCard     = document.getElementById('memoryCard');
+      var memoryPhoto    = document.getElementById('memoryPhoto');
+      var photoLabel     = document.getElementById('photoLabel');
+      var photoPlaceholder = document.getElementById('photoPlaceholder');
+      var photoUpload    = document.getElementById('photoUpload');
+      var recallPrompt   = document.getElementById('recallPrompt');
+      var recallHint     = document.getElementById('recallHint');
+      var responseArea   = document.getElementById('responseArea');
+      var btnSave        = document.getElementById('btnSave');
+      var savedToast     = document.getElementById('savedToast');
+      var btnPrev        = document.getElementById('btnPrev');
+      var btnNext        = document.getElementById('btnNext');
+      var completionCard = document.getElementById('completionCard');
+
+      var btnVoiceInput  = document.getElementById('btnVoiceInput');
+      var voiceInputIcon = document.getElementById('voiceInputIcon');
+      var voiceInputLabel= document.getElementById('voiceInputLabel');
+
+      /* ---- Render current memory ---- */
+      function renderMemory() {
+        var mem = memories[currentIndex];
+        var photoSrc = uploadedPhotos[currentIndex] || mem.photo;
+
+        // Progress
+        progressLabel.innerHTML = 'Memory <strong>' + (currentIndex + 1) + '</strong> of <strong>' + totalMemories + '</strong>';
+        var pct = ((currentIndex + 1) / totalMemories) * 100;
+        progressFill.style.width = pct + '%';
+        progressBar.setAttribute('aria-valuenow', currentIndex + 1);
+
+        // Photo
+        if (photoSrc) {
+          memoryPhoto.src = photoSrc;
+          memoryPhoto.alt = mem.label || 'A cherished family moment';
+          memoryPhoto.style.display = 'block';
+          photoLabel.textContent = mem.label || '';
+          photoLabel.style.display = mem.label ? 'block' : 'none';
+          photoPlaceholder.style.display = 'none';
+        } else {
+          memoryPhoto.style.display = 'none';
+          photoLabel.style.display = 'none';
+          photoPlaceholder.style.display = 'flex';
+        }
+
+        // Prompt
+        recallPrompt.textContent = mem.prompt;
+        recallHint.textContent = mem.hint;
+
+        // Response
+        responseArea.value = responses[currentIndex];
+
+        // Navigation
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.textContent = currentIndex === totalMemories - 1 ? 'Finish' : 'Next Memory →';
+
+        // Hide saved toast
+        savedToast.classList.remove('visible');
+
+        // Show memory card, hide completion
+        memoryCard.style.display = 'block';
+        completionCard.classList.remove('visible');
+
+        // Scroll to top gently
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---- Save response ---- */
+      function saveResponse() {
+        responses[currentIndex] = responseArea.value;
+        savedToast.classList.add('visible');
+
+        btnSave.textContent = 'Saved ✓';
+        setTimeout(function () {
+          btnSave.textContent = 'Save Memory';
+        }, 2000);
+      }
+
+      /* ---- Navigation ---- */
+      function goNext() {
+        responses[currentIndex] = responseArea.value;
+        if (currentIndex < totalMemories - 1) {
+          currentIndex++;
+          renderMemory();
+        } else {
+          // Show completion
+          memoryCard.style.display = 'none';
+          document.querySelector('.progress-section').style.display = 'none';
+          document.querySelector('.actions').style.display = 'none';
+          completionCard.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function goPrev() {
+        responses[currentIndex] = responseArea.value;
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderMemory();
+        }
+      }
+
+      /* ---- Photo upload ---- */
+      function triggerUpload() {
+        photoUpload.click();
+      }
+
+      function handleUpload(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          uploadedPhotos[currentIndex] = ev.target.result;
+          renderMemory();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      photoPlaceholder.addEventListener('click', triggerUpload);
+      photoPlaceholder.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerUpload(); }
+      });
+      photoUpload.addEventListener('change', handleUpload);
+
+      /* ---- Voice input (Speech Recognition) ---- */
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var recognition = null;
+      var isRecording = false;
+
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-IN';
+
+        recognition.onresult = function (e) {
+          var transcript = '';
+          for (var i = 0; i < e.results.length; i++) {
+            transcript += e.results[i][0].transcript;
+          }
+          responseArea.value = responses[currentIndex] + transcript;
+        };
+
+        recognition.onend = function () { stopRecording(); };
+        recognition.onerror = function () { stopRecording(); };
+      }
+
+      function startRecording() {
+        if (!recognition) return;
+        responses[currentIndex] = responseArea.value; // preserve existing text
+        isRecording = true;
+        btnVoiceInput.classList.add('recording');
+        voiceInputIcon.textContent = '⏹';
+        voiceInputLabel.textContent = 'Stop';
+        recognition.start();
+      }
+
+      function stopRecording() {
+        isRecording = false;
+        btnVoiceInput.classList.remove('recording');
+        voiceInputIcon.textContent = '🎙';
+        voiceInputLabel.textContent = 'Speak Instead';
+        try { recognition.stop(); } catch (err) {}
+      }
+
+      function toggleRecording() {
+        if (!SpeechRecognition) {
+          alert('Voice input is not supported in this browser. Please type your response instead.');
+          return;
+        }
+        if (isRecording) { stopRecording(); } else { startRecording(); }
+      }
+
+      btnVoiceInput.addEventListener('click', toggleRecording);
+
+      /* ---- Event listeners ---- */
+      btnSave.addEventListener('click', saveResponse);
+      btnNext.addEventListener('click', goNext);
+      btnPrev.addEventListener('click', goPrev);
+
+      /* ---- Font sizing ---- */
+      var btnFontNorm = document.getElementById('btnFontNorm');
+      var btnFontLg   = document.getElementById('btnFontLg');
+      var btnFontXl   = document.getElementById('btnFontXl');
+      var btnContrast  = document.getElementById('btnContrast');
+
+      function setFont(size) {
+        document.body.classList.remove('font-lg', 'font-xl');
+        btnFontNorm.classList.remove('active');
+        btnFontLg.classList.remove('active');
+        btnFontXl.classList.remove('active');
+        if (size === 'lg') { document.body.classList.add('font-lg'); btnFontLg.classList.add('active'); }
+        else if (size === 'xl') { document.body.classList.add('font-xl'); btnFontXl.classList.add('active'); }
+        else { btnFontNorm.classList.add('active'); }
+      }
+
+      btnFontNorm.addEventListener('click', function () { setFont('normal'); });
+      btnFontLg.addEventListener('click',   function () { setFont('lg'); });
+      btnFontXl.addEventListener('click',   function () { setFont('xl'); });
+
+      /* ---- High contrast ---- */
+      btnContrast.addEventListener('click', function () {
+        var on = document.body.classList.toggle('high-contrast');
+        btnContrast.setAttribute('aria-pressed', on);
+        btnContrast.classList.toggle('active', on);
+      });
+
+      /* ---- Init ---- */
+      renderMemory();
+
+    })();
+  </script>
+</body>
+</html>

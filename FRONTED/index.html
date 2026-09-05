@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — SmritiCare</title>
+  <meta name="description" content="A warm, dignified greeting and orientation page for elderly care — SmritiCare.">
+
+  <!-- Lora (Traditional Serif) & Merriweather for familiarity and legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Dignity-Focused Warm Indian Palette
+       ========================================================= */
+    :root {
+      --cream: #F5F1E8;
+      --cream-dark: #EDE8DB;
+      --terracotta: #C97C5C;
+      --terracotta-light: #E8B49A;
+      --terracotta-dark: #A3603E;
+      --sage: #8B9D7A;
+      --sage-light: #C2CEAC;
+      --sage-dark: #6B7D5A;
+      --brown: #3E3B35;
+      --brown-light: #5C5750;
+      --brown-muted: #7A756C;
+      --white: #FFFDF8;
+      --border-subtle: rgba(62, 59, 53, 0.1);
+      --border-warm: rgba(201, 124, 92, 0.25);
+
+      --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
+      --font-body: 'Merriweather', 'Georgia', serif;
+
+      --base-size: 18px;
+      --heading-xl: 2.6rem;
+      --heading-lg: 2rem;
+      --heading-md: 1.6rem;
+      --body-lg: 1.3rem;
+      --body-md: 1.1rem;
+      --clock-size: 3.4rem;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+
+      --shadow-soft: 0 4px 20px rgba(62, 59, 53, 0.06);
+      --shadow-card: 0 8px 32px rgba(62, 59, 53, 0.08);
+      --shadow-elevated: 0 12px 40px rgba(62, 59, 53, 0.12);
+
+      --transition: 0.3s ease;
+    }
+
+    /* Font size scaling */
+    body.font-lg {
+      --base-size: 21px;
+      --heading-xl: 3rem;
+      --heading-lg: 2.4rem;
+      --heading-md: 1.85rem;
+      --body-lg: 1.5rem;
+      --body-md: 1.25rem;
+      --clock-size: 4rem;
+    }
+    body.font-xl {
+      --base-size: 24px;
+      --heading-xl: 3.4rem;
+      --heading-lg: 2.8rem;
+      --heading-md: 2.1rem;
+      --body-lg: 1.7rem;
+      --body-md: 1.4rem;
+      --clock-size: 4.6rem;
+    }
+
+    /* High contrast mode */
+    body.high-contrast {
+      --cream: #1A1816;
+      --cream-dark: #0F0E0C;
+      --white: #111111;
+      --brown: #F5F1E8;
+      --brown-light: #E8E2D6;
+      --brown-muted: #D4CFC5;
+      --terracotta: #F4A882;
+      --terracotta-light: #F8C4A6;
+      --terracotta-dark: #E89060;
+      --sage: #B0D49A;
+      --sage-light: #C8E8B0;
+      --sage-dark: #90C470;
+      --border-subtle: rgba(245, 241, 232, 0.2);
+      --border-warm: rgba(244, 168, 130, 0.4);
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      line-height: 1.7;
+      color: var(--brown);
+      background-color: var(--cream);
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    /* Subtle warm paper texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(201, 124, 92, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(139, 157, 122, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================
+       TOP TOOLBAR — Branding + Accessibility
+       ========================================================= */
+    .toolbar {
+      position: relative;
+      z-index: 10;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      letter-spacing: 0.3px;
+    }
+
+    body.high-contrast .brand {
+      color: var(--terracotta);
+    }
+
+    .brand-leaf {
+      display: inline-block;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .brand-divider {
+      color: var(--sage);
+      margin: 0 0.15rem;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--brown-muted);
+    }
+
+    .a11y-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .a11y-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.85rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown-light);
+      cursor: pointer;
+      min-height: 42px;
+      min-width: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .a11y-btn:hover,
+    .a11y-btn:focus-visible {
+      background: var(--cream-dark);
+      color: var(--brown);
+      outline: none;
+    }
+
+    .a11y-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    .a11y-sep {
+      width: 1.5px;
+      height: 24px;
+      background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       MAIN CONTENT WRAPPER
+       ========================================================= */
+    .page-content {
+      position: relative;
+      z-index: 5;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* =========================================================
+       HERO — WARM GREETING
+       ========================================================= */
+    .hero {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 2.75rem 2.25rem;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      transition: all var(--transition);
+    }
+
+    /* Decorative warm line above greeting */
+    .hero::before {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--terracotta-light), var(--terracotta), var(--terracotta-light));
+      border-radius: 2px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-serif);
+      font-size: var(--heading-xl);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--brown);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtext {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      font-weight: 400;
+      color: var(--brown-muted);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-reassurance {
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 600;
+      color: var(--terracotta-dark);
+      margin-top: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    body.high-contrast .hero-reassurance {
+      color: var(--terracotta);
+    }
+
+    /* Decorative warm line below greeting */
+    .hero::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 2px;
+      background: var(--sage);
+      border-radius: 2px;
+      margin: 1.75rem auto 0;
+    }
+
+    /* =========================================================
+       ORIENTATION — TIME & DATE (Indian Traditional Format)
+       ========================================================= */
+    .orientation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .orient-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: all var(--transition);
+    }
+
+    .orient-label {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--sage-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    body.high-contrast .orient-label {
+      color: var(--sage);
+    }
+
+    .orient-period {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--terracotta);
+      margin-bottom: 0.4rem;
+      font-style: italic;
+    }
+
+    .orient-clock {
+      font-family: var(--font-serif);
+      font-size: var(--clock-size);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.15;
+      letter-spacing: 1px;
+    }
+
+    .orient-ampm {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      margin-left: 0.3rem;
+    }
+
+    .orient-day {
+      font-family: var(--font-serif);
+      font-size: var(--heading-lg);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .orient-date {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      font-weight: 400;
+      color: var(--brown-muted);
+    }
+
+    /* =========================================================
+       VOICE READ-ALOUD
+       ========================================================= */
+    .voice-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-voice {
+      background: var(--white);
+      border: 2px solid var(--sage);
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-weight: 600;
+      color: var(--sage-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 52px;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    body.high-contrast .btn-voice {
+      color: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .btn-voice:hover,
+    .btn-voice:focus-visible {
+      background: var(--sage-light);
+      color: var(--brown);
+      border-color: var(--sage-dark);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    body.high-contrast .btn-voice:hover,
+    body.high-contrast .btn-voice:focus-visible {
+      background: var(--sage-dark);
+      color: var(--cream);
+    }
+
+    .btn-voice.speaking {
+      background: var(--sage-light);
+      animation: gentlePulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-voice.speaking { animation: none; }
+    }
+
+    .voice-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       FAMILY MEMORY CAROUSEL — "Smriti Lane"
+       ========================================================= */
+    .memories-section {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .memories-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.35rem;
+    }
+
+    .memories-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .carousel-viewport {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 3px solid var(--cream-dark);
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--cream-dark);
+    }
+
+    body.high-contrast .carousel-viewport {
+      border-color: var(--terracotta);
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(62, 59, 53, 0.75));
+      padding: 2rem 1.25rem 1rem;
+      color: #FFFDF8;
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Carousel navigation buttons */
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .carousel-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--terracotta-light);
+      background: var(--white);
+      color: var(--terracotta);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .carousel-btn:hover,
+    .carousel-btn:focus-visible {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+      transform: scale(1.05);
+      outline: none;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: var(--cream-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background: var(--terracotta);
+      transform: scale(1.3);
+    }
+
+    body.high-contrast .carousel-dot {
+      background: var(--brown-muted);
+    }
+
+    body.high-contrast .carousel-dot.active {
+      background: var(--terracotta);
+    }
+
+    .carousel-upload-hint {
+      margin-top: 1rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--brown-muted);
+      font-style: italic;
+    }
+
+    /* =========================================================
+       CALL TO ACTION — "Begin Activity"
+       ========================================================= */
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-begin {
+      width: 100%;
+      max-width: 480px;
+      min-height: 76px;
+      padding: 1.2rem 2.5rem;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      box-shadow: 0 6px 24px rgba(201, 124, 92, 0.3);
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn-begin:hover,
+    .btn-begin:focus-visible {
+      background: var(--terracotta-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(201, 124, 92, 0.4);
+      outline: 3px solid var(--terracotta-dark);
+      outline-offset: 3px;
+    }
+
+    .btn-begin:active {
+      transform: translateY(1px);
+    }
+
+    .cta-hint {
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+    }
+
+    /* =========================================================
+       CONFIRMATION DIALOG
+       ========================================================= */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 59, 53, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .dialog-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dialog-box {
+      background: var(--white);
+      border: 2px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 2.75rem 2.25rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+      transform: translateY(16px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dialog-backdrop.open .dialog-box {
+      transform: translateY(0);
+    }
+
+    .dialog-icon {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .dialog-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-lg);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.75rem;
+    }
+
+    .dialog-text {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      color: var(--brown-muted);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .dialog-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .dialog-btn-primary {
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 58px;
+      transition: all 0.2s ease;
+    }
+
+    .dialog-btn-primary:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .dialog-btn-secondary {
+      background: transparent;
+      border: 1.5px solid var(--brown-muted);
+      color: var(--brown-muted);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 50px;
+      transition: all 0.2s ease;
+    }
+
+    .dialog-btn-secondary:hover {
+      background: var(--cream-dark);
+      color: var(--brown);
+    }
+
+    /* =========================================================
+       FOOTER — Warm, reassuring
+       ========================================================= */
+    .page-footer {
+      position: relative;
+      z-index: 5;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer-message {
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .footer-heart {
+      color: var(--terracotta);
+      font-style: normal;
+    }
+
+    /* =========================================================
+       RESPONSIVE — Mobile & Tablet
+       ========================================================= */
+    @media (max-width: 640px) {
+      .toolbar {
+        padding: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .a11y-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .page-content {
+        padding: 0 1rem 1.5rem;
+      }
+      .hero {
+        padding: 2rem 1.25rem;
+      }
+      .orientation {
+        grid-template-columns: 1fr;
+      }
+      .memories-section {
+        padding: 1.5rem 1rem;
+      }
+      .btn-begin {
+        font-size: 1.5rem;
+        min-height: 68px;
+        padding: 1rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .hero {
+        padding: 2.5rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== TOP TOOLBAR ===================== -->
+  <header class="toolbar" role="banner">
+    <div class="brand" aria-label="SmritiCare — Memory and Comfort">
+      <span class="brand-leaf" aria-hidden="true">🍃</span>
+      <span>SmritiCare</span>
+      <span class="brand-divider" aria-hidden="true">·</span>
+      <span class="brand-subtitle">স্মৃতি সেবা</span>
+    </div>
+
+    <div class="a11y-controls" aria-label="Accessibility options">
+      <button id="btnFontNorm" class="a11y-btn active" aria-label="Standard text size" title="Standard text size">A</button>
+      <button id="btnFontLg" class="a11y-btn" aria-label="Large text size" title="Large text size">A+</button>
+      <button id="btnFontXl" class="a11y-btn" aria-label="Extra large text size" title="Extra large text size">A++</button>
+      <span class="a11y-sep" aria-hidden="true"></span>
+      <button id="btnContrast" class="a11y-btn" aria-label="Toggle high contrast" aria-pressed="false" title="High contrast">Contrast</button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="page-content" role="main">
+
+    <!-- Hero Greeting -->
+    <section class="hero" aria-live="polite">
+      <h1 id="heroGreeting" class="hero-greeting">Welcome.</h1>
+      <p id="heroSubtext" class="hero-subtext">You are surrounded by warmth and care.</p>
+      <p class="hero-reassurance">You are safe and loved.</p>
+    </section>
+
+    <!-- Orientation: Time & Date -->
+    <section class="orientation" aria-label="Current time and today's date">
+      <!-- Time -->
+      <div class="orient-card">
+        <div class="orient-label">The Time Now</div>
+        <div id="timePeriod" class="orient-period">Evening · Sandhya</div>
+        <div class="orient-clock" id="clockFace">
+          --:-- <span class="orient-ampm" id="clockAmPm">--</span>
+        </div>
+      </div>
+      <!-- Date -->
+      <div class="orient-card">
+        <div class="orient-label">Today Is</div>
+        <div id="dayName" class="orient-day">Loading…</div>
+        <div id="fullDate" class="orient-date">Loading…</div>
+      </div>
+    </section>
+
+    <!-- Voice Read-Aloud -->
+    <div class="voice-row">
+      <button id="btnVoice" class="btn-voice" type="button" aria-label="Listen to the greeting and time">
+        <span id="voiceIcon" class="voice-icon" aria-hidden="true">🔊</span>
+        <span id="voiceLabel">Listen to Greeting</span>
+      </button>
+    </div>
+
+    <!-- Family Memory Carousel -->
+    <section class="memories-section" aria-label="Family memories">
+      <h2 class="memories-title">Smriti Lane — Family Moments</h2>
+      <p class="memories-subtitle">Cherished moments, always close to the heart</p>
+
+      <div class="carousel-container">
+        <div class="carousel-viewport" id="carouselViewport">
+          <!-- Slides are populated by JS -->
+        </div>
+
+        <nav class="carousel-nav" aria-label="Photo carousel navigation">
+          <button id="carouselPrev" class="carousel-btn" aria-label="Previous photo" title="Previous">&larr;</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button id="carouselNext" class="carousel-btn" aria-label="Next photo" title="Next">&rarr;</button>
+        </nav>
+      </div>
+
+      <p class="carousel-upload-hint">Caregivers may add personal family photos to the <em>images/</em> folder.</p>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+      <button id="btnBegin" class="btn-begin" type="button" aria-label="Begin Activity">
+        Begin Activity
+      </button>
+      <p class="cta-hint">A gentle, calming activity awaits you.</p>
+    </section>
+
+  </main>
+
+  <!-- ===================== CONFIRMATION DIALOG ===================== -->
+  <div id="dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+    <div class="dialog-box">
+      <div class="dialog-icon" aria-hidden="true">🌼</div>
+      <h2 id="dialogTitle" class="dialog-title">Ready to Begin?</h2>
+      <p id="dialogText" class="dialog-text">
+        We have prepared a gentle, calming activity for you. There is no hurry and no wrong answers &mdash; take your time and enjoy.
+      </p>
+      <div class="dialog-actions">
+        <button id="dialogConfirm" class="dialog-btn-primary" type="button">Yes, I Am Ready</button>
+        <button id="dialogCancel" class="dialog-btn-secondary" type="button">Stay Here a Little Longer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="page-footer" role="contentinfo">
+    <div class="footer-message">
+      <span class="footer-heart" aria-hidden="true">♥</span>
+      <span>You are cherished, today and every day.</span>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---- DOM refs ---- */
+      const heroGreeting  = document.getElementById('heroGreeting');
+      const heroSubtext   = document.getElementById('heroSubtext');
+      const timePeriod    = document.getElementById('timePeriod');
+      const clockFace     = document.getElementById('clockFace');
+      const dayName       = document.getElementById('dayName');
+      const fullDate      = document.getElementById('fullDate');
+
+      const btnVoice  = document.getElementById('btnVoice');
+      const voiceIcon = document.getElementById('voiceIcon');
+      const voiceLabel= document.getElementById('voiceLabel');
+
+      const btnFontNorm = document.getElementById('btnFontNorm');
+      const btnFontLg   = document.getElementById('btnFontLg');
+      const btnFontXl   = document.getElementById('btnFontXl');
+      const btnContrast  = document.getElementById('btnContrast');
+
+      const btnBegin      = document.getElementById('btnBegin');
+      const dialog        = document.getElementById('dialog');
+      const dialogConfirm = document.getElementById('dialogConfirm');
+      const dialogCancel   = document.getElementById('dialogCancel');
+
+      const carouselViewport = document.getElementById('carouselViewport');
+      const carouselDots     = document.getElementById('carouselDots');
+      const carouselPrev     = document.getElementById('carouselPrev');
+      const carouselNext     = document.getElementById('carouselNext');
+
+      /* ---- Carousel data ---- */
+      const slides = [
+        { src: 'images/family_tea.jpg',       caption: 'Morning chai on the verandah — a moment of peace and togetherness.' },
+        { src: 'images/family_gathering.jpg',  caption: 'A family gathering — surrounded by love, laughter, and memories.' },
+        { src: 'images/garden_morning.jpg',    caption: 'The garden in morning light — nature\'s gentle embrace.' }
+      ];
+      let currentSlide = 0;
+
+      function buildCarousel() {
+        carouselViewport.innerHTML = '';
+        carouselDots.innerHTML = '';
+
+        slides.forEach(function (slide, i) {
+          // Slide element
+          const el = document.createElement('div');
+          el.className = 'carousel-slide' + (i === 0 ? ' active' : '');
+          el.innerHTML =
+            '<img src="' + slide.src + '" alt="' + slide.caption + '" loading="lazy">' +
+            '<div class="carousel-caption">' + slide.caption + '</div>';
+          carouselViewport.appendChild(el);
+
+          // Dot
+          const dot = document.createElement('button');
+          dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+          dot.addEventListener('click', function () { goToSlide(i); });
+          carouselDots.appendChild(dot);
+        });
+      }
+
+      function goToSlide(index) {
+        var allSlides = carouselViewport.querySelectorAll('.carousel-slide');
+        var allDots   = carouselDots.querySelectorAll('.carousel-dot');
+        allSlides.forEach(function (s) { s.classList.remove('active'); });
+        allDots.forEach(function (d) { d.classList.remove('active'); });
+
+        currentSlide = index;
+        if (currentSlide < 0) currentSlide = slides.length - 1;
+        if (currentSlide >= slides.length) currentSlide = 0;
+
+        allSlides[currentSlide].classList.add('active');
+        allDots[currentSlide].classList.add('active');
+      }
+
+      carouselPrev.addEventListener('click', function () { goToSlide(currentSlide - 1); });
+      carouselNext.addEventListener('click', function () { goToSlide(currentSlide + 1); });
+      buildCarousel();
+
+      // Auto-advance carousel gently every 8 seconds
+      setInterval(function () { goToSlide(currentSlide + 1); }, 8000);
+
+      /* ---- Indian traditional time & date ---- */
+      var spokenText = '';
+
+      function updateOrientation() {
+        var now   = new Date();
+        var hours = now.getHours();
+        var mins  = now.getMinutes();
+        var ampm  = hours >= 12 ? 'PM' : 'AM';
+        var h12   = hours % 12 === 0 ? 12 : hours % 12;
+        var mm    = mins < 10 ? '0' + mins : '' + mins;
+
+        clockFace.innerHTML = h12 + ':' + mm + ' <span class="orient-ampm">' + ampm + '</span>';
+
+        // Indian time-of-day phases
+        var greeting, sub, periodLabel;
+        if (hours >= 5 && hours < 12) {
+          greeting    = 'Shubh Prabhat';
+          sub         = 'Good Morning — may your day be gentle and warm.';
+          periodLabel = 'Morning · Prabhat';
+        } else if (hours >= 12 && hours < 16) {
+          greeting    = 'Shubh Madhyahna';
+          sub         = 'Good Afternoon — rest and be at ease.';
+          periodLabel = 'Afternoon · Madhyahna';
+        } else if (hours >= 16 && hours < 20) {
+          greeting    = 'Shubh Sandhya';
+          sub         = 'Good Evening — the day gently folds into peace.';
+          periodLabel = 'Evening · Sandhya';
+        } else {
+          greeting    = 'Shubh Ratri';
+          sub         = 'Good Night — may you rest peacefully tonight.';
+          periodLabel = 'Night · Ratri';
+        }
+
+        heroGreeting.textContent = greeting + '.';
+        heroSubtext.textContent  = sub;
+        timePeriod.textContent   = periodLabel;
+
+        // Date in traditional Indian format: Day, DD Month YYYY
+        var days   = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var dn = days[now.getDay()];
+        var mn = months[now.getMonth()];
+        var dt = now.getDate();
+        var yr = now.getFullYear();
+
+        dayName.textContent  = dn;
+        fullDate.textContent = dt + ' ' + mn + ' ' + yr;
+
+        spokenText = greeting + '. ' + sub + ' Today is ' + dn + ', ' + dt + ' ' + mn + ' ' + yr + '. The time is ' + h12 + ':' + mm + ' ' + ampm + '. You are safe and loved.';
+      }
+
+      updateOrientation();
+      setInterval(updateOrientation, 1000);
+
+      /* ---- Voice read-aloud ---- */
+      var synth    = window.speechSynthesis;
+      var speaking = false;
+
+      function speak() {
+        if (!('speechSynthesis' in window)) { return; }
+        if (speaking) { synth.cancel(); stopSpeak(); return; }
+
+        synth.cancel();
+        var utt = new SpeechSynthesisUtterance(spokenText);
+        utt.rate  = 0.85;
+        utt.pitch = 1.0;
+
+        var voices = synth.getVoices();
+        var pref   = voices.find(function (v) {
+          return v.lang.startsWith('en') && (/Natural|Google|Samantha/).test(v.name);
+        });
+        if (pref) utt.voice = pref;
+
+        utt.onstart = function () {
+          speaking = true;
+          btnVoice.classList.add('speaking');
+          voiceIcon.textContent = '⏸';
+          voiceLabel.textContent = 'Stop';
+        };
+        utt.onend   = stopSpeak;
+        utt.onerror = stopSpeak;
+        synth.speak(utt);
+      }
+
+      function stopSpeak() {
+        speaking = false;
+        btnVoice.classList.remove('speaking');
+        voiceIcon.textContent = '🔊';
+        voiceLabel.textContent = 'Listen to Greeting';
+      }
+
+      btnVoice.addEventListener('click', speak);
+
+      /* ---- Font sizing ---- */
+      function setFont(size) {
+        document.body.classList.remove('font-lg', 'font-xl');
+        btnFontNorm.classList.remove('active');
+        btnFontLg.classList.remove('active');
+        btnFontXl.classList.remove('active');
+        if (size === 'lg') { document.body.classList.add('font-lg'); btnFontLg.classList.add('active'); }
+        else if (size === 'xl') { document.body.classList.add('font-xl'); btnFontXl.classList.add('active'); }
+        else { btnFontNorm.classList.add('active'); }
+      }
+      btnFontNorm.addEventListener('click', function () { setFont('normal'); });
+      btnFontLg.addEventListener('click',   function () { setFont('lg'); });
+      btnFontXl.addEventListener('click',   function () { setFont('xl'); });
+
+      /* ---- High contrast ---- */
+      btnContrast.addEventListener('click', function () {
+        var on = document.body.classList.toggle('high-contrast');
+        btnContrast.setAttribute('aria-pressed', on);
+        btnContrast.classList.toggle('active', on);
+      });
+
+      /* ---- Begin Activity dialog ---- */
+      btnBegin.addEventListener('click', function () {
+        dialog.classList.add('open');
+        dialogConfirm.focus();
+      });
+
+      dialogCancel.addEventListener('click', function () {
+        dialog.classList.remove('open');
+        btnBegin.focus();
+      });
+
+      dialogConfirm.addEventListener('click', function () {
+        dialogConfirm.textContent = 'Starting…';
+        setTimeout(function () {
+          alert('Welcome to your activity! (Connect this to your activity module.)');
+          dialogConfirm.textContent = 'Yes, I Am Ready';
+          dialog.classList.remove('open');
+        }, 500);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dialog.classList.contains('open')) {
+          dialog.classList.remove('open');
+          btnBegin.focus();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
