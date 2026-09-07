@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattern Matching — SmritiCare</title>
+  <meta name="description" content="A gentle, accessible pattern-matching activity for elderly care and dementia support — SmritiCare.">
+
+  <!-- Google Fonts: Lora (Warm Serif) & Merriweather (Legible Serif Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Warm Cream, Terracotta, Sage, Deep Brown
+       ========================================================= */
+    :root {
+      --cream: #F5F1E8;
+      --cream-dark: #EDE8DB;
+      --terracotta: #C97C5C;
+      --terracotta-light: #E8B49A;
+      --terracotta-dark: #A3603E;
+      --sage: #8B9D7A;
+      --sage-light: #C2CEAC;
+      --sage-dark: #6B7D5A;
+      --brown: #3E3B35;
+      --brown-light: #5C5750;
+      --brown-muted: #7A756C;
+      --white: #FFFDF8;
+      --border-subtle: rgba(62, 59, 53, 0.12);
+      --border-warm: rgba(201, 124, 92, 0.28);
+      --success-bg: #f0f7ee;
+      --success-border: #8B9D7A;
+
+      --font-serif: 'Lora', 'Georgia', 'Times New Roman', serif;
+      --font-body: 'Merriweather', 'Georgia', serif;
+
+      --base-size: 18px;
+      --heading-xl: 2.3rem;
+      --heading-lg: 1.85rem;
+      --heading-md: 1.45rem;
+      --body-lg: 1.25rem;
+      --body-md: 1.1rem;
+      --body-sm: 0.95rem;
+
+      --radius: 18px;
+      --radius-sm: 12px;
+      --radius-pill: 9999px;
+
+      --shadow-soft: 0 4px 20px rgba(62, 59, 53, 0.06);
+      --shadow-card: 0 8px 30px rgba(62, 59, 53, 0.08);
+      --shadow-elevated: 0 12px 40px rgba(62, 59, 53, 0.14);
+      --transition: 0.3s ease;
+    }
+
+    /* Font Size Scaling: A, A+, A++ */
+    body.font-lg {
+      --base-size: 21px;
+      --heading-xl: 2.7rem;
+      --heading-lg: 2.2rem;
+      --heading-md: 1.75rem;
+      --body-lg: 1.45rem;
+      --body-md: 1.25rem;
+      --body-sm: 1.05rem;
+    }
+
+    body.font-xl {
+      --base-size: 24px;
+      --heading-xl: 3.1rem;
+      --heading-lg: 2.5rem;
+      --heading-md: 2rem;
+      --body-lg: 1.65rem;
+      --body-md: 1.4rem;
+      --body-sm: 1.2rem;
+    }
+
+    /* High-Contrast Mode */
+    body.high-contrast {
+      --cream: #1A1816;
+      --cream-dark: #0F0E0C;
+      --white: #12100E;
+      --brown: #F5F1E8;
+      --brown-light: #E8E2D6;
+      --brown-muted: #D4CFC5;
+      --terracotta: #F4A882;
+      --terracotta-light: #F8C4A6;
+      --terracotta-dark: #E89060;
+      --sage: #B0D49A;
+      --sage-light: #C8E8B0;
+      --sage-dark: #90C470;
+      --border-subtle: rgba(245, 241, 232, 0.25);
+      --border-warm: rgba(244, 168, 130, 0.45);
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+      --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.6);
+      --success-bg: #1e281b;
+      --success-border: #90C470;
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      line-height: 1.7;
+      color: var(--brown);
+      background-color: var(--cream);
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    /* Subtle soothing background ambient radiance */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(201, 124, 92, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 85% 80%, rgba(139, 157, 122, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================
+       TOOLBAR & HEADER
+       ========================================================= */
+    .toolbar {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--terracotta-dark);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    body.high-contrast .brand { color: var(--terracotta); }
+
+    .brand:hover, .brand:focus-visible {
+      color: var(--terracotta);
+      outline: none;
+    }
+
+    .brand-leaf { font-size: 1.45rem; line-height: 1; }
+    .brand-divider { color: var(--sage); margin: 0 0.2rem; }
+    .brand-sub { font-size: 0.85rem; font-weight: 400; font-style: italic; color: var(--brown-muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.9rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      font-weight: 600;
+      color: var(--brown);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      min-height: 42px;
+    }
+
+    .nav-link-btn:hover, .nav-link-btn:focus-visible {
+      background: var(--cream-dark);
+      border-color: var(--terracotta);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .nav-link-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+      box-shadow: 0 4px 14px rgba(201, 124, 92, 0.3);
+    }
+
+    body.high-contrast .nav-link-btn.active {
+      background: var(--terracotta);
+      color: #181614;
+      border-color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .nav-link-btn {
+        font-size: 0.88rem;
+        padding: 0.35rem 0.75rem;
+        min-height: 40px;
+      }
+      .a11y-bar, .a11y-controls {
+        justify-content: center;
+        align-self: center;
+      }
+    }
+
+    .a11y-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .a11y-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.8rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown-light);
+      cursor: pointer;
+      min-height: 42px;
+      min-width: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .a11y-btn:hover, .a11y-btn:focus-visible {
+      background: var(--cream-dark);
+      color: var(--brown);
+      outline: none;
+    }
+
+    .a11y-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    .a11y-sep {
+      width: 1.5px;
+      height: 24px;
+      background: var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       MAIN CONTAINER
+       ========================================================= */
+    .page-content {
+      position: relative;
+      z-index: 5;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0.5rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    /* Header text */
+    .page-header {
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-xl);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .page-subtitle {
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      color: var(--terracotta-dark);
+      font-style: italic;
+      margin-bottom: 0.4rem;
+    }
+
+    body.high-contrast .page-subtitle { color: var(--terracotta); }
+
+    .page-guidance {
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Voice guidance bar */
+    .voice-assist-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-assist {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.25rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      font-weight: 600;
+      color: var(--brown);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+
+    .btn-assist:hover, .btn-assist:focus-visible {
+      background: var(--cream-dark);
+      border-color: var(--terracotta);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-assist.active {
+      background: var(--sage);
+      color: var(--white);
+      border-color: var(--sage-dark);
+    }
+
+    .btn-assist.speaking {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta-dark);
+      animation: pulseSubtle 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseSubtle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* =========================================================
+       CONTROL & MODE SELECTOR
+       ========================================================= */
+    .mode-selection-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .mode-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .mode-title {
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .mode-hint {
+      font-family: var(--font-body);
+      font-size: var(--body-sm);
+      color: var(--brown-muted);
+      font-style: italic;
+    }
+
+    .mode-buttons {
+      display: inline-flex;
+      background: var(--cream);
+      padding: 0.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      gap: 0.3rem;
+    }
+
+    body.high-contrast .mode-buttons {
+      background: var(--cream-dark);
+    }
+
+    .btn-mode {
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.5rem 1.2rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-weight: 600;
+      color: var(--brown-muted);
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mode:hover {
+      color: var(--brown);
+    }
+
+    .btn-mode.active {
+      background: var(--terracotta);
+      color: var(--white);
+      box-shadow: 0 2px 10px rgba(201, 124, 92, 0.3);
+    }
+
+    /* =========================================================
+       PROGRESS SECTION
+       ========================================================= */
+    .progress-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: center;
+    }
+
+    .progress-status {
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 600;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .progress-status strong {
+      color: var(--terracotta);
+      font-size: 1.2em;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 520px;
+      height: 14px;
+      background: var(--cream-dark);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    body.high-contrast .progress-track {
+      border-color: var(--terracotta);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage), var(--terracotta));
+      border-radius: var(--radius-pill);
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .encouragement-msg {
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+      min-height: 1.8em;
+      transition: color 0.3s ease;
+    }
+
+    .encouragement-msg.matched {
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    body.high-contrast .encouragement-msg.matched {
+      color: var(--sage);
+    }
+
+    /* =========================================================
+       PATTERN MATCHING GRID
+       ========================================================= */
+    .game-board-container {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.8rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Grid layouts */
+    .tile-grid {
+      display: grid;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    /* 4-tile grid: 2 x 2 */
+    .tile-grid.grid-4 {
+      grid-template-columns: repeat(2, minmax(140px, 220px));
+    }
+
+    /* 6-tile grid: 3 x 2 */
+    .tile-grid.grid-6 {
+      grid-template-columns: repeat(3, minmax(130px, 200px));
+    }
+
+    /* =========================================================
+       TILE CARD STYLING (FLIP ANIMATION & DIGNIFIED MOTIFS)
+       ========================================================= */
+    .tile-card {
+      position: relative;
+      aspect-ratio: 1 / 1.15;
+      min-height: 160px;
+      background: transparent;
+      perspective: 1000px;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .tile-card:focus-visible {
+      outline: 4px solid var(--terracotta);
+      outline-offset: 6px;
+      border-radius: var(--radius);
+    }
+
+    .tile-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tile-card.flipped .tile-inner,
+    .tile-card.matched .tile-inner {
+      transform: rotateY(180deg);
+    }
+
+    .tile-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem 0.8rem;
+      user-select: none;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    /* ---- Face Down: Numbered Tile ---- */
+    .tile-front {
+      background: var(--cream);
+      border: 2.5px solid var(--border-warm);
+      color: var(--brown);
+    }
+
+    body.high-contrast .tile-front {
+      background: var(--cream-dark);
+      border-color: var(--border-subtle);
+    }
+
+    .tile-card:hover .tile-front {
+      border-color: var(--terracotta);
+      background: var(--cream-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .tile-number-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--terracotta-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      box-shadow: 0 3px 10px rgba(201, 124, 92, 0.15);
+      margin-bottom: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    body.high-contrast .tile-number-badge {
+      background: #25221F;
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .tile-card:hover .tile-number-badge {
+      transform: scale(1.08);
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta-dark);
+    }
+
+    .tile-callout {
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      font-weight: 600;
+      color: var(--brown-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ---- Face Up: Revealed Symbol ---- */
+    .tile-back {
+      background: var(--white);
+      border: 3px solid var(--terracotta);
+      transform: rotateY(180deg);
+      gap: 0.4rem;
+    }
+
+    body.high-contrast .tile-back {
+      background: #1B1815;
+      border-color: var(--terracotta);
+    }
+
+    .tile-icon {
+      font-size: 3.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
+      margin-bottom: 0.2rem;
+    }
+
+    .tile-name {
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    .tile-subname {
+      font-family: var(--font-body);
+      font-size: var(--body-sm);
+      color: var(--brown-muted);
+      font-style: italic;
+    }
+
+    /* Matched State */
+    .tile-card.matched .tile-back {
+      background: var(--success-bg);
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(139, 157, 122, 0.35);
+    }
+
+    body.high-contrast .tile-card.matched .tile-back {
+      background: #1a2717;
+      border-color: var(--sage);
+    }
+
+    .tile-card.matched .tile-name {
+      color: var(--sage-dark);
+    }
+
+    body.high-contrast .tile-card.matched .tile-name {
+      color: var(--sage);
+    }
+
+    .matched-check {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1.1rem;
+      color: var(--sage-dark);
+      font-weight: 700;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.3s ease;
+    }
+
+    body.high-contrast .matched-check { color: var(--sage); }
+
+    .tile-card.matched .matched-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* =========================================================
+       ACTION BUTTONS & SAVING PROGRESS
+       ========================================================= */
+    .actions-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .btn-save-progress {
+      width: 100%;
+      max-width: 460px;
+      min-height: 72px;
+      padding: 1.1rem 2rem;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      box-shadow: 0 8px 24px rgba(201, 124, 92, 0.32);
+      transition: all 0.25s ease;
+    }
+
+    .btn-save-progress:hover,
+    .btn-save-progress:focus-visible {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(201, 124, 92, 0.42);
+      outline: 3px solid var(--terracotta-dark);
+      outline-offset: 3px;
+    }
+
+    .btn-save-progress:active {
+      transform: translateY(1px);
+    }
+
+    /* Secondary actions row */
+    .sub-actions-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-weight: 600;
+      color: var(--brown-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 52px;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible {
+      background: var(--cream-dark);
+      color: var(--brown);
+      border-color: var(--terracotta);
+      outline: none;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.6rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      font-weight: 600;
+      color: var(--sage-dark);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+      justify-content: center;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-soft);
+      animation: fadeInToast 0.4s ease;
+    }
+
+    body.high-contrast .toast-msg {
+      color: var(--sage);
+    }
+
+    .toast-msg.visible {
+      display: flex;
+    }
+
+    @keyframes fadeInToast {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Saved History / Log Card */
+    .history-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.75rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-sm);
+      color: var(--brown-muted);
+    }
+
+    .history-card strong {
+      color: var(--brown);
+    }
+
+    /* =========================================================
+       COMPLETION CELEBRATION CARD
+       ========================================================= */
+    .completion-card {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-elevated);
+      animation: fadeInToast 0.5s ease;
+    }
+
+    .completion-card.visible {
+      display: block;
+    }
+
+    .celebration-icon {
+      font-size: 3.8rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: gentleFloat 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    .completion-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-lg);
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.6rem;
+    }
+
+    .completion-text {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      color: var(--brown-muted);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 2rem;
+    }
+
+    .completion-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-play-again {
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 1rem 2rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 58px;
+      box-shadow: 0 6px 20px rgba(201, 124, 92, 0.3);
+      transition: all 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-play-again:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-home {
+      background: transparent;
+      border: 2px solid var(--brown-muted);
+      color: var(--brown);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.8rem;
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 58px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-home:hover {
+      background: var(--cream-dark);
+      border-color: var(--brown);
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .page-footer {
+      position: relative;
+      z-index: 5;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .footer-msg {
+      font-family: var(--font-serif);
+      font-size: var(--body-md);
+      color: var(--brown-muted);
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      padding: 0.65rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .footer-heart {
+      color: var(--terracotta);
+      font-style: normal;
+    }
+
+    /* =========================================================
+       RESPONSIVE & ACCESSIBILITY ADJUSTMENTS
+       ========================================================= */
+    @media (max-width: 680px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .nav-links, .a11y-bar {
+        justify-content: center;
+      }
+
+      .page-content {
+        padding: 0 1rem 2rem;
+      }
+
+      .game-board-container {
+        padding: 1.5rem 1rem;
+      }
+
+      .tile-grid.grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .tile-grid.grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .tile-card {
+        min-height: 140px;
+      }
+
+      .tile-icon {
+        font-size: 2.7rem;
+      }
+
+      .tile-number-badge {
+        width: 50px;
+        height: 50px;
+        font-size: 1.6rem;
+      }
+
+      .btn-save-progress {
+        font-size: 1.35rem;
+        min-height: 64px;
+        padding: 0.9rem 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .tile-inner {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== TOP TOOLBAR ===================== -->
+  <header class="toolbar" role="banner">
+    <a href="index.html" class="brand" aria-label="SmritiCare — Return to Home" style="text-decoration:none;">
+      <span class="brand-leaf" aria-hidden="true">🍃</span>
+      <span>SmritiCare</span>
+      <span class="brand-divider" aria-hidden="true">·</span>
+      <span class="brand-sub">স্মৃতি সেবা</span>
+    </a>
+
+    <!-- Unified Navigation links -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="nav-link-btn" title="Return to Orientation Greeting">
+        <span aria-hidden="true">🏠</span> Home
+      </a>
+      <a href="game.html" class="nav-link-btn" title="Reminiscence Therapy">
+        <span aria-hidden="true">🖼️</span> Memory Lane
+      </a>
+      <a href="pattern-game.html" class="nav-link-btn active" aria-current="page" title="Gentle Pattern Matching">
+        <span aria-hidden="true">🌸</span> Pattern Game
+      </a>
+      <a href="family-dashboard.html" class="nav-link-btn" title="Family Care Portal">
+        <span aria-hidden="true">👨‍👩‍👧</span> Family Portal
+      </a>
+      <a href="language-selector.html" class="nav-link-btn" title="Choose Preferred Language">
+        <span aria-hidden="true">🌐</span> Language Selector
+      </a>
+    </nav>
+
+    <!-- Accessibility Bar: Font Size & High Contrast -->
+    <div class="a11y-bar" aria-label="Accessibility options">
+      <button id="btnFontNorm" class="a11y-btn active" aria-label="Standard text size" title="Standard text size">A</button>
+      <button id="btnFontLg" class="a11y-btn" aria-label="Large text size" title="Large text size">A+</button>
+      <button id="btnFontXl" class="a11y-btn" aria-label="Extra large text size" title="Extra large text size">A++</button>
+      <span class="a11y-sep" aria-hidden="true"></span>
+      <button id="btnContrast" class="a11y-btn" aria-label="Toggle high contrast mode" aria-pressed="false" title="High contrast">Contrast</button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="page-content" role="main">
+
+    <!-- Page Title & Orientation -->
+    <section class="page-header" aria-labelledby="pageTitle">
+      <h1 id="pageTitle" class="page-title">Gentle Pattern Matching</h1>
+      <p class="page-subtitle">A restful memory activity for a calm, focused mind</p>
+      <p class="page-guidance">
+        Each card below has a number. Tap any two cards to reveal their patterns and find the matching pairs. There is no rush — enjoy every moment.
+      </p>
+    </section>
+
+    <!-- Voice Assistance & Gentle Sounds Toolbar -->
+    <div class="voice-assist-row" aria-label="Audio and voice assistance">
+      <button id="btnVoiceRead" class="btn-assist" type="button" aria-label="Listen to instructions and game state">
+        <span id="voiceIcon" aria-hidden="true">🔊</span>
+        <span id="voiceLabel">Read Instructions Aloud</span>
+      </button>
+
+      <button id="btnAudioToggle" class="btn-assist active" type="button" aria-pressed="true" aria-label="Toggle soothing chimes">
+        <span id="audioIcon" aria-hidden="true">🔔</span>
+        <span id="audioLabel">Gentle Chimes: On</span>
+      </button>
+    </div>
+
+    <!-- Mode Selector: 4 Tiles vs 6 Tiles -->
+    <section class="mode-selection-card" aria-label="Choose game size">
+      <div class="mode-label-group">
+        <div class="mode-title">Activity Size</div>
+        <div class="mode-hint">Start gently with 4 tiles, or explore 6 tiles when you feel comfortable</div>
+      </div>
+      <div class="mode-buttons" role="radiogroup" aria-label="Tile count selection">
+        <button id="btnMode4" class="btn-mode active" role="radio" aria-checked="true" type="button">
+          4 Tiles (2 Pairs)
+        </button>
+        <button id="btnMode6" class="btn-mode" role="radio" aria-checked="false" type="button">
+          6 Tiles (3 Pairs)
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Indicator -->
+    <section class="progress-card" aria-label="Activity progress">
+      <div class="progress-status" id="progressStatus" aria-live="polite">
+        Pairs Found: <strong id="pairsFoundText">0</strong> of <strong id="totalPairsText">2</strong>
+      </div>
+      <div class="progress-track" role="progressbar" id="progressBar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="2" aria-label="Pairs matched progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="encouragement-msg" id="encouragementMsg" aria-live="polite">
+        Select any numbered card to begin. You are doing wonderfully.
+      </div>
+    </section>
+
+    <!-- Pattern Matching Board -->
+    <section class="game-board-container" aria-label="Pattern matching cards board">
+      <div id="tileGrid" class="tile-grid grid-4" role="grid" aria-label="Pattern matching grid">
+        <!-- Cards generated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Actions Section: Save Game Progress & Gentle Reset -->
+    <section class="actions-section" aria-label="Activity actions">
+      <button id="btnSaveProgress" class="btn-save-progress" type="button" aria-label="Save Game Progress">
+        <span aria-hidden="true">💾</span>
+        <span id="saveBtnLabel">Save Game Progress</span>
+      </button>
+
+      <!-- Confirmation Toast -->
+      <div id="savedToast" class="toast-msg" role="status" aria-live="polite">
+        <span aria-hidden="true">🌸</span>
+        <span id="toastText">Progress saved safely. Your lovely effort has been recorded.</span>
+      </div>
+
+      <div class="sub-actions-row">
+        <button id="btnShuffle" class="btn-secondary" type="button" aria-label="Start a new gentle round">
+          <span aria-hidden="true">🔄</span> New Gentle Round
+        </button>
+        <button id="btnResetPairs" class="btn-secondary" type="button" aria-label="Reset current cards">
+          <span aria-hidden="true">↩️</span> Reset Cards
+        </button>
+      </div>
+    </section>
+
+    <!-- Past Sessions / Caregiver Log -->
+    <section class="history-card" id="historyCard" aria-label="Saved progress record">
+      <div>
+        <span aria-hidden="true">📜</span> <strong>Last Recorded Session:</strong>
+        <span id="historyInfo">No sessions saved yet today. Progress saves with a single tap.</span>
+      </div>
+      <div id="historyTimeBadge" style="font-style: italic;"></div>
+    </section>
+
+    <!-- Completion Celebration Card (Shown when all pairs matched) -->
+    <section id="completionCard" class="completion-card" aria-live="polite">
+      <div class="celebration-icon" aria-hidden="true">🪔</div>
+      <h2 class="completion-title">Wonderful &amp; Peaceful Work!</h2>
+      <p class="completion-text">
+        You have found every matching pair. Your patience and visual memory are wonderful gifts. 
+        Take a moment to breathe and celebrate your gentle accomplishment today.
+      </p>
+      <div class="completion-actions">
+        <button id="btnCelebrateAgain" class="btn-play-again" type="button">
+          <span aria-hidden="true">🌸</span> Play Another Gentle Round
+        </button>
+        <a href="index.html" class="btn-home">
+          <span aria-hidden="true">🏠</span> Return to Home
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="page-footer" role="contentinfo">
+    <div class="footer-msg">
+      <span class="footer-heart" aria-hidden="true">♥</span>
+      <span>Calm minds, gentle hearts. You are cherished every step of the way.</span>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         SYMBOLS POOL — Culturally familiar, calming, dignified motifs
+         ============================================================ */
+      var SYMBOL_POOL = [
+        { id: 'lotus', icon: '🌸', name: 'Lotus', subname: 'Padma · Beauty' },
+        { id: 'diya', icon: '🪔', name: 'Diya', subname: 'Deepam · Warm Light' },
+        { id: 'leaf', icon: '🍃', name: 'Peepal Leaf', subname: 'Patra · Nature' },
+        { id: 'sun', icon: '☀️', name: 'Morning Sun', subname: 'Surya · New Day' },
+        { id: 'dove', icon: '🕊️', name: 'Peace Dove', subname: 'Shanti · Calm' },
+        { id: 'peacock', icon: '🦚', name: 'Peacock Feather', subname: 'Mor Pankh · Joy' }
+      ];
+
+      /* Game State */
+      var currentMode = 4; // 4 tiles (2 pairs) or 6 tiles (3 pairs)
+      var totalPairs = 2;
+      var matchedPairsCount = 0;
+      var cardsData = [];
+      var flippedCards = [];
+      var isBoardLocked = false;
+      var soundEnabled = true;
+
+      /* DOM References */
+      var tileGrid          = document.getElementById('tileGrid');
+      var pairsFoundText    = document.getElementById('pairsFoundText');
+      var totalPairsText    = document.getElementById('totalPairsText');
+      var progressBar       = document.getElementById('progressBar');
+      var progressFill      = document.getElementById('progressFill');
+      var encouragementMsg  = document.getElementById('encouragementMsg');
+      var btnMode4          = document.getElementById('btnMode4');
+      var btnMode6          = document.getElementById('btnMode6');
+      var btnSaveProgress   = document.getElementById('btnSaveProgress');
+      var saveBtnLabel      = document.getElementById('saveBtnLabel');
+      var savedToast        = document.getElementById('savedToast');
+      var toastText         = document.getElementById('toastText');
+      var btnShuffle        = document.getElementById('btnShuffle');
+      var btnResetPairs     = document.getElementById('btnResetPairs');
+      var completionCard    = document.getElementById('completionCard');
+      var btnCelebrateAgain = document.getElementById('btnCelebrateAgain');
+      var historyInfo       = document.getElementById('historyInfo');
+      var historyTimeBadge  = document.getElementById('historyTimeBadge');
+
+      /* Accessibility DOM refs */
+      var btnFontNorm    = document.getElementById('btnFontNorm');
+      var btnFontLg      = document.getElementById('btnFontLg');
+      var btnFontXl      = document.getElementById('btnFontXl');
+      var btnContrast    = document.getElementById('btnContrast');
+      var btnVoiceRead   = document.getElementById('btnVoiceRead');
+      var voiceLabel     = document.getElementById('voiceLabel');
+      var btnAudioToggle = document.getElementById('btnAudioToggle');
+      var audioLabel     = document.getElementById('audioLabel');
+
+      /* ============================================================
+         AUDIO SYNTHESIS (Gentle acoustic chimes via Web Audio API)
+         No external files needed, always works offline safely.
+         ============================================================ */
+      var audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playGentleTone(freq, type, duration, delay) {
+        if (!soundEnabled) return;
+        try {
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + (delay || 0));
+
+          gain.gain.setValueAtTime(0.0001, ctx.currentTime + (delay || 0));
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + (delay || 0) + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (delay || 0) + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(ctx.currentTime + (delay || 0));
+          osc.stop(ctx.currentTime + (delay || 0) + duration + 0.05);
+        } catch (e) {
+          // Gracefully ignore audio failure
+        }
+      }
+
+      function playCardFlipSound() {
+        playGentleTone(440, 'sine', 0.15, 0); // Warm A4 tap
+      }
+
+      function playMatchSuccessSound() {
+        // Soothing meditative chord (E4, G#4, B4, E5)
+        playGentleTone(329.63, 'sine', 0.6, 0);
+        playGentleTone(415.30, 'sine', 0.6, 0.1);
+        playGentleTone(493.88, 'sine', 0.7, 0.2);
+        playGentleTone(659.25, 'sine', 0.9, 0.3);
+      }
+
+      function playGentleResetSound() {
+        playGentleTone(350, 'sine', 0.2, 0);
+        playGentleTone(300, 'sine', 0.25, 0.1);
+      }
+
+      function playCompletionFanfare() {
+        var chord = [261.63, 329.63, 392.00, 523.25]; // C major gentle warm chord
+        chord.forEach(function (f, i) {
+          playGentleTone(f, 'sine', 1.2, i * 0.15);
+        });
+      }
+
+      /* ============================================================
+         SPEECH SYNTHESIS (Voice Read-Aloud)
+         ============================================================ */
+      var isSpeaking = false;
+
+      function speakGentleText(text, onComplete) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+
+        var utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.85; // Slower, clear, comforting pace for seniors
+        utterance.pitch = 1.0;
+        utterance.lang = 'en-IN'; // Indian English accent fallback
+
+        utterance.onstart = function () {
+          isSpeaking = true;
+          btnVoiceRead.classList.add('speaking');
+          voiceLabel.textContent = 'Speaking… (Tap to Stop)';
+        };
+
+        utterance.onend = function () {
+          isSpeaking = false;
+          btnVoiceRead.classList.remove('speaking');
+          voiceLabel.textContent = 'Read Instructions Aloud';
+          if (onComplete) onComplete();
+        };
+
+        utterance.onerror = function () {
+          isSpeaking = false;
+          btnVoiceRead.classList.remove('speaking');
+          voiceLabel.textContent = 'Read Instructions Aloud';
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function stopSpeaking() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        isSpeaking = false;
+        btnVoiceRead.classList.remove('speaking');
+        voiceLabel.textContent = 'Read Instructions Aloud';
+      }
+
+      /* ============================================================
+         GAME INITIALIZATION & SETUP
+         ========================================================= */
+      function setupGame(tileCount) {
+        currentMode = tileCount;
+        totalPairs = tileCount / 2;
+        matchedPairsCount = 0;
+        flippedCards = [];
+        isBoardLocked = false;
+
+        // Update mode class & radio buttons
+        tileGrid.className = 'tile-grid grid-' + tileCount;
+        btnMode4.classList.toggle('active', tileCount === 4);
+        btnMode4.setAttribute('aria-checked', tileCount === 4 ? 'true' : 'false');
+        btnMode6.classList.toggle('active', tileCount === 6);
+        btnMode6.setAttribute('aria-checked', tileCount === 6 ? 'true' : 'false');
+
+        // Pick distinct symbols
+        var selectedSymbols = SYMBOL_POOL.slice(0, totalPairs);
+
+        // Duplicate for pairs
+        var cards = [];
+        selectedSymbols.forEach(function (sym) {
+          cards.push({ symbolId: sym.id, icon: sym.icon, name: sym.name, subname: sym.subname });
+          cards.push({ symbolId: sym.id, icon: sym.icon, name: sym.name, subname: sym.subname });
+        });
+
+        // Gentle shuffle (Fisher-Yates)
+        for (var i = cards.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var temp = cards[i];
+          cards[i] = cards[j];
+          cards[j] = temp;
+        }
+
+        cardsData = cards;
+
+        // Render UI
+        renderGrid();
+        updateProgress();
+        encouragementMsg.textContent = 'Select any numbered card to begin. Take all the time you need.';
+        encouragementMsg.classList.remove('matched');
+
+        // Hide completion card
+        completionCard.classList.remove('visible');
+        tileGrid.parentElement.style.display = 'block';
+      }
+
+      /* Render Grid of Numbered Tiles */
+      function renderGrid() {
+        tileGrid.innerHTML = '';
+
+        cardsData.forEach(function (card, index) {
+          var tileNumber = index + 1;
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile-card';
+          btn.setAttribute('role', 'gridcell');
+          btn.setAttribute('aria-label', 'Tile ' + tileNumber + ', face down');
+          btn.setAttribute('data-index', index);
+
+          btn.innerHTML =
+            '<div class="tile-inner">' +
+              '<!-- Face Down -->' +
+              '<div class="tile-face tile-front">' +
+                '<div class="tile-number-badge">' + tileNumber + '</div>' +
+                '<div class="tile-callout">Tile ' + tileNumber + '</div>' +
+              '</div>' +
+              '<!-- Face Up -->' +
+              '<div class="tile-face tile-back">' +
+                '<span class="matched-check" aria-hidden="true">✓</span>' +
+                '<div class="tile-icon" aria-hidden="true">' + card.icon + '</div>' +
+                '<div class="tile-name">' + card.name + '</div>' +
+                '<div class="tile-subname">' + card.subname + '</div>' +
+              '</div>' +
+            '</div>';
+
+          btn.addEventListener('click', function () {
+            handleCardClick(index, btn);
+          });
+
+          tileGrid.appendChild(btn);
+        });
+      }
+
+      /* ============================================================
+         CARD INTERACTION & MATCHING LOGIC
+         ============================================================ */
+      function handleCardClick(index, btnElement) {
+        if (isBoardLocked) return;
+        if (btnElement.classList.contains('flipped') || btnElement.classList.contains('matched')) {
+          return;
+        }
+
+        // Play gentle touch tone
+        playCardFlipSound();
+
+        // Flip card
+        btnElement.classList.add('flipped');
+        var tileNumber = index + 1;
+        var card = cardsData[index];
+        btnElement.setAttribute('aria-label', 'Tile ' + tileNumber + ', revealed: ' + card.name);
+
+        flippedCards.push({ index: index, element: btnElement, card: card, tileNumber: tileNumber });
+
+        // If this is the first card of the pair
+        if (flippedCards.length === 1) {
+          encouragementMsg.textContent = 'Tile ' + tileNumber + ' is ' + card.name + '. Now pick another card to find its match.';
+          encouragementMsg.classList.remove('matched');
+          return;
+        }
+
+        // If this is the second card
+        if (flippedCards.length === 2) {
+          isBoardLocked = true;
+          var first = flippedCards[0];
+          var second = flippedCards[1];
+
+          if (first.card.symbolId === second.card.symbolId) {
+            // MATCH!
+            handleMatchSuccess(first, second);
+          } else {
+            // NO MATCH - Gentle, stress-free handling
+            handleNoMatch(first, second);
+          }
+        }
+      }
+
+      function handleMatchSuccess(first, second) {
+        matchedPairsCount++;
+        playMatchSuccessSound();
+
+        setTimeout(function () {
+          first.element.classList.add('matched');
+          second.element.classList.add('matched');
+
+          first.element.setAttribute('aria-label', 'Tile ' + first.tileNumber + ', matched pair: ' + first.card.name);
+          second.element.setAttribute('aria-label', 'Tile ' + second.tileNumber + ', matched pair: ' + second.card.name);
+
+          encouragementMsg.textContent = 'Wonderful match! You found the ' + first.card.name + ' pair.';
+          encouragementMsg.classList.add('matched');
+
+          updateProgress();
+          flippedCards = [];
+          isBoardLocked = false;
+
+          // Check for complete victory
+          if (matchedPairsCount === totalPairs) {
+            handleGameCompletion();
+          }
+        }, 350);
+      }
+
+      function handleNoMatch(first, second) {
+        encouragementMsg.textContent = 'Tile ' + first.tileNumber + ' and Tile ' + second.tileNumber + '. Take a moment to look. Let\'s try again.';
+        encouragementMsg.classList.remove('matched');
+
+        // Generous delay (1.8s) so elderly players are never rushed or disoriented
+        setTimeout(function () {
+          first.element.classList.remove('flipped');
+          second.element.classList.remove('flipped');
+
+          first.element.setAttribute('aria-label', 'Tile ' + first.tileNumber + ', face down');
+          second.element.setAttribute('aria-label', 'Tile ' + second.tileNumber + ', face down');
+
+          flippedCards = [];
+          isBoardLocked = false;
+        }, 1700);
+      }
+
+      /* Update progress counters and visual bar */
+      function updateProgress() {
+        pairsFoundText.textContent = matchedPairsCount;
+        totalPairsText.textContent = totalPairs;
+
+        var pct = (matchedPairsCount / totalPairs) * 100;
+        progressFill.style.width = pct + '%';
+        progressBar.setAttribute('aria-valuenow', matchedPairsCount);
+        progressBar.setAttribute('aria-valuemax', totalPairs);
+      }
+
+      /* Game completion */
+      function handleGameCompletion() {
+        setTimeout(function () {
+          playCompletionFanfare();
+          tileGrid.parentElement.style.display = 'none';
+          completionCard.classList.add('visible');
+          encouragementMsg.textContent = 'All pairs matched! You have done beautifully today.';
+          window.scrollTo({ top: completionCard.offsetTop - 50, behavior: 'smooth' });
+
+          // Voice announcement of completion
+          if ('speechSynthesis' in window) {
+            speakGentleText('Wonderful and peaceful work. You have found every matching pair. You did beautifully today.');
+          }
+        }, 700);
+      }
+
+      /* ============================================================
+         PROGRESS PERSISTENCE (Save Game Progress)
+         ============================================================ */
+      var STORAGE_KEY = 'smriticare_pattern_game_progress';
+
+      function saveProgress() {
+        var now = new Date();
+        var dateFormatted = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        var timeFormatted = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+        var record = {
+          mode: currentMode,
+          totalPairs: totalPairs,
+          matchedPairs: matchedPairsCount,
+          completed: matchedPairsCount === totalPairs,
+          timestamp: now.getTime(),
+          dateText: dateFormatted + ' at ' + timeFormatted
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+        } catch (e) {
+          // Fallback if local storage unavailable
+        }
+
+        // Show toast confirmation
+        if (matchedPairsCount === totalPairs) {
+          toastText.textContent = 'Session complete! All ' + totalPairs + ' pairs saved safely.';
+        } else if (matchedPairsCount > 0) {
+          toastText.textContent = 'Progress saved safely (' + matchedPairsCount + ' of ' + totalPairs + ' pairs).';
+        } else {
+          toastText.textContent = 'Activity saved safely. Ready to continue whenever you wish.';
+        }
+
+        savedToast.classList.add('visible');
+        btnSaveProgress.textContent = 'Saved ✓';
+
+        renderSavedHistory(record);
+
+        setTimeout(function () {
+          saveBtnLabel.textContent = 'Save Game Progress';
+          btnSaveProgress.innerHTML = '<span aria-hidden="true">💾</span> <span id="saveBtnLabel">Save Game Progress</span>';
+        }, 2200);
+
+        setTimeout(function () {
+          savedToast.classList.remove('visible');
+        }, 4000);
+      }
+
+      function loadSavedHistory() {
+        try {
+          var data = localStorage.getItem(STORAGE_KEY);
+          if (data) {
+            var record = JSON.parse(data);
+            renderSavedHistory(record);
+          }
+        } catch (e) {}
+      }
+
+      function renderSavedHistory(record) {
+        if (!record) return;
+        var statusStr = record.completed
+          ? 'Completed all ' + record.totalPairs + ' pairs (' + record.mode + ' Tiles mode)'
+          : 'Found ' + record.matchedPairs + ' of ' + record.totalPairs + ' pairs (' + record.mode + ' Tiles)';
+
+        historyInfo.textContent = statusStr;
+        historyTimeBadge.textContent = 'Recorded on ' + record.dateText;
+      }
+
+      /* ============================================================
+         EVENT LISTENERS & ACCESSIBILITY CONTROLS
+         ============================================================ */
+      // Mode buttons
+      btnMode4.addEventListener('click', function () {
+        if (currentMode !== 4) setupGame(4);
+      });
+
+      btnMode6.addEventListener('click', function () {
+        if (currentMode !== 6) setupGame(6);
+      });
+
+      // Actions
+      btnSaveProgress.addEventListener('click', saveProgress);
+
+      btnShuffle.addEventListener('click', function () {
+        playGentleResetSound();
+        setupGame(currentMode);
+      });
+
+      btnResetPairs.addEventListener('click', function () {
+        playGentleResetSound();
+        // Reset current grid without shuffling
+        var cards = tileGrid.querySelectorAll('.tile-card');
+        cards.forEach(function (card, idx) {
+          card.classList.remove('flipped', 'matched');
+          card.setAttribute('aria-label', 'Tile ' + (idx + 1) + ', face down');
+        });
+        matchedPairsCount = 0;
+        flippedCards = [];
+        isBoardLocked = false;
+        updateProgress();
+        encouragementMsg.textContent = 'Cards reset. Choose any card when you are ready.';
+        encouragementMsg.classList.remove('matched');
+      });
+
+      btnCelebrateAgain.addEventListener('click', function () {
+        setupGame(currentMode);
+      });
+
+      // Audio Toggle
+      btnAudioToggle.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        btnAudioToggle.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+        btnAudioToggle.classList.toggle('active', soundEnabled);
+        if (soundEnabled) {
+          audioLabel.textContent = 'Gentle Chimes: On';
+          playGentleTone(440, 'sine', 0.2, 0);
+        } else {
+          audioLabel.textContent = 'Gentle Chimes: Muted';
+        }
+      });
+
+      // Voice Read Aloud
+      btnVoiceRead.addEventListener('click', function () {
+        if (isSpeaking) {
+          stopSpeaking();
+          return;
+        }
+
+        var speechText =
+          'Welcome to Gentle Pattern Matching. ' +
+          'Each card has a clear number on it. ' +
+          'Currently you are playing with ' + currentMode + ' cards. ' +
+          'You have found ' + matchedPairsCount + ' out of ' + totalPairs + ' pairs. ' +
+          'Tap any two cards to reveal them. Take all the time you need. There is no rush.';
+
+        speakGentleText(speechText);
+      });
+
+      // Font size controls
+      function setFontSize(size) {
+        document.body.classList.remove('font-lg', 'font-xl');
+        btnFontNorm.classList.remove('active');
+        btnFontLg.classList.remove('active');
+        btnFontXl.classList.remove('active');
+
+        if (size === 'lg') {
+          document.body.classList.add('font-lg');
+          btnFontLg.classList.add('active');
+        } else if (size === 'xl') {
+          document.body.classList.add('font-xl');
+          btnFontXl.classList.add('active');
+        } else {
+          btnFontNorm.classList.add('active');
+        }
+      }
+
+      btnFontNorm.addEventListener('click', function () { setFontSize('normal'); });
+      btnFontLg.addEventListener('click', function () { setFontSize('lg'); });
+      btnFontXl.addEventListener('click', function () { setFontSize('xl'); });
+
+      // High contrast toggle
+      btnContrast.addEventListener('click', function () {
+        var isHighContrast = document.body.classList.toggle('high-contrast');
+        btnContrast.setAttribute('aria-pressed', isHighContrast ? 'true' : 'false');
+        btnContrast.classList.toggle('active', isHighContrast);
+      });
+
+      /* Keyboard navigation: Arrow keys navigation across grid */
+      tileGrid.addEventListener('keydown', function (e) {
+        var active = document.activeElement;
+        if (!active || !active.classList.contains('tile-card')) return;
+
+        var cards = Array.from(tileGrid.querySelectorAll('.tile-card'));
+        var idx = cards.indexOf(active);
+        var cols = currentMode === 4 ? 2 : (window.innerWidth <= 680 ? 2 : 3);
+        var nextIdx = -1;
+
+        if (e.key === 'ArrowRight') {
+          nextIdx = (idx + 1) % cards.length;
+        } else if (e.key === 'ArrowLeft') {
+          nextIdx = (idx - 1 + cards.length) % cards.length;
+        } else if (e.key === 'ArrowDown') {
+          if (idx + cols < cards.length) nextIdx = idx + cols;
+        } else if (e.key === 'ArrowUp') {
+          if (idx - cols >= 0) nextIdx = idx - cols;
+        }
+
+        if (nextIdx !== -1 && cards[nextIdx]) {
+          e.preventDefault();
+          cards[nextIdx].focus();
+        }
+      });
+
+      /* ============================================================
+         STARTUP
+         ============================================================ */
+      setupGame(4);
+      loadSavedHistory();
+
+    })();
+  </script>
+</body>
+</html>

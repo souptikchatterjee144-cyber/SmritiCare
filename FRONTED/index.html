@@ -225,6 +225,136 @@
       flex-shrink: 0;
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      min-height: 42px;
+    }
+
+    .nav-link-btn:hover {
+      background: var(--cream-dark);
+      border-color: var(--border-warm);
+      transform: translateY(-1px);
+    }
+
+    .nav-link-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+      box-shadow: 0 4px 14px rgba(201, 124, 92, 0.3);
+    }
+
+    body.high-contrast .nav-link-btn.active {
+      background: var(--terracotta);
+      color: #181614;
+      border-color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    @media (max-width: 820px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .nav-links {
+        justify-content: center;
+        gap: 0.4rem;
+      }
+      .nav-link-btn {
+        font-size: 0.88rem;
+        padding: 0.35rem 0.75rem;
+        min-height: 40px;
+      }
+      .a11y-controls {
+        justify-content: center;
+        align-self: center;
+      }
+    }
+
+    .nav-lang-dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-lang-select {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 1.9rem 0.4rem 2.2rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s ease;
+      min-height: 42px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .nav-lang-select:hover {
+      background: var(--cream-dark);
+      border-color: var(--border-warm);
+      transform: translateY(-1px);
+    }
+
+    .nav-lang-select:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(201, 124, 92, 0.25);
+    }
+
+    .nav-lang-icon {
+      position: absolute;
+      left: 0.8rem;
+      pointer-events: none;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .nav-lang-arrow {
+      position: absolute;
+      right: 0.8rem;
+      pointer-events: none;
+      font-size: 0.75rem;
+      color: var(--terracotta-dark);
+    }
+
+    body.high-contrast .nav-lang-select {
+      background: var(--white);
+      color: var(--brown);
+      border-color: var(--border-subtle);
+    }
+    body.high-contrast .nav-lang-arrow {
+      color: var(--terracotta);
+    }
+
     /* =========================================================
        MAIN CONTENT WRAPPER
        ========================================================= */
@@ -834,12 +964,31 @@
 
   <!-- ===================== TOP TOOLBAR ===================== -->
   <header class="toolbar" role="banner">
-    <div class="brand" aria-label="SmritiCare — Memory and Comfort">
+    <a href="index.html" class="brand" aria-label="SmritiCare — Return to Home" style="text-decoration:none;">
       <span class="brand-leaf" aria-hidden="true">🍃</span>
       <span>SmritiCare</span>
       <span class="brand-divider" aria-hidden="true">·</span>
       <span class="brand-subtitle">স্মৃতি সেবা</span>
-    </div>
+    </a>
+
+    <!-- Unified Navigation links -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="nav-link-btn active" aria-current="page" title="Orientation and Greeting">
+        <span aria-hidden="true">🏠</span> Home
+      </a>
+      <a href="game.html" class="nav-link-btn" title="Reminiscence Therapy">
+        <span aria-hidden="true">🖼️</span> Memory Lane
+      </a>
+      <a href="pattern-game.html" class="nav-link-btn" title="Gentle Pattern Matching">
+        <span aria-hidden="true">🌸</span> Pattern Game
+      </a>
+      <a href="family-dashboard.html" class="nav-link-btn" title="Family Care Portal">
+        <span aria-hidden="true">👨‍👩‍👧</span> Family Portal
+      </a>
+      <a href="language-selector.html" class="nav-link-btn" title="Choose Preferred Language">
+        <span aria-hidden="true">🌐</span> Language Selector
+      </a>
+    </nav>
 
     <div class="a11y-controls" aria-label="Accessibility options">
       <button id="btnFontNorm" class="a11y-btn active" aria-label="Standard text size" title="Standard text size">A</button>
@@ -920,12 +1069,20 @@
   <div id="dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText">
     <div class="dialog-box">
       <div class="dialog-icon" aria-hidden="true">🌼</div>
-      <h2 id="dialogTitle" class="dialog-title">Ready to Begin?</h2>
+      <h2 id="dialogTitle" class="dialog-title">Choose Your Gentle Activity</h2>
       <p id="dialogText" class="dialog-text">
-        We have prepared a gentle, calming activity for you. There is no hurry and no wrong answers &mdash; take your time and enjoy.
+        We have prepared calming, restful activities for you. There is no hurry &mdash; take your time and enjoy.
       </p>
       <div class="dialog-actions">
-        <button id="dialogConfirm" class="dialog-btn-primary" type="button">Yes, I Am Ready</button>
+        <a href="pattern-game.html" class="dialog-btn-primary" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <span aria-hidden="true">🌸</span> Pattern Matching Game
+        </a>
+        <a href="game.html" class="dialog-btn-primary" style="background:var(--sage); text-decoration:none; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <span aria-hidden="true">🖼️</span> Family Memories Activity
+        </a>
+        <a href="family-dashboard.html" class="dialog-btn-primary" style="background:var(--terracotta-dark); text-decoration:none; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <span aria-hidden="true">👨‍👩‍👧</span> Family Care Portal
+        </a>
         <button id="dialogCancel" class="dialog-btn-secondary" type="button">Stay Here a Little Longer</button>
       </div>
     </div>
@@ -1139,7 +1296,8 @@
       /* ---- Begin Activity dialog ---- */
       btnBegin.addEventListener('click', function () {
         dialog.classList.add('open');
-        dialogConfirm.focus();
+        var firstChoice = dialog.querySelector('.dialog-btn-primary');
+        if (firstChoice) firstChoice.focus();
       });
 
       dialogCancel.addEventListener('click', function () {
@@ -1147,21 +1305,29 @@
         btnBegin.focus();
       });
 
-      dialogConfirm.addEventListener('click', function () {
-        dialogConfirm.textContent = 'Starting…';
-        setTimeout(function () {
-          alert('Welcome to your activity! (Connect this to your activity module.)');
-          dialogConfirm.textContent = 'Yes, I Am Ready';
-          dialog.classList.remove('open');
-        }, 500);
-      });
+      /* ---- Choose Language dropdown navigation ---- */
+      var chooseLanguageNav = document.getElementById('chooseLanguageNav');
+      if (chooseLanguageNav) {
+        try {
+          var savedPref = localStorage.getItem('smriticare_preferred_language');
+          if (savedPref && chooseLanguageNav.querySelector('option[value="' + savedPref + '"]')) {
+            chooseLanguageNav.value = savedPref;
+          }
+        } catch (e) {}
 
-      window.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && dialog.classList.contains('open')) {
-          dialog.classList.remove('open');
-          btnBegin.focus();
-        }
-      });
+        chooseLanguageNav.addEventListener('change', function () {
+          var selected = this.value;
+          try {
+            localStorage.setItem('smriticare_preferred_language', selected);
+          } catch (e) {}
+
+          if (selected === 'en') {
+            window.location.href = 'index.html';
+          } else {
+            window.location.href = 'regional-language.html?lang=' + encodeURIComponent(selected);
+          }
+        });
+      }
 
     })();
   </script>

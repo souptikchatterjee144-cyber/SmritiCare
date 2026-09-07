@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>স্মৃতি সেবা — আঞ্চলিক ভাষা রূপরেখা | SmritiCare Regional Template</title>
+  <meta name="description" content="SmritiCare Regional Language Greeting & Reminiscence Template — Tailored for elderly dementia care in Bengali, Assamese, Hindi, and Indian regional languages.">
+
+  <!-- =========================================================
+       CUSTOMIZATION POINT: GOOGLE FONTS FOR REGIONAL LANGUAGES
+       Here we load traditional serif fonts for Indian scripts:
+       - Noto Serif Bengali & Hind Siliguri: Bengali & Assamese
+       - Noto Serif Devanagari: Hindi, Marathi, Sanskrit, Nepali
+       - Lora & Merriweather: English & Latin numerals
+       To add Tamil, Telugu, Odia, Gujarati, or others:
+       Simply add their Google Font links below.
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:wght@300;400;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — Warm Dignified Indian Palette
+       (Cream, Terracotta, Sage Green, Deep Brown, Warm White)
+       ========================================================= */
+    :root {
+      --cream: #F5F1E8;
+      --cream-dark: #EDE8DB;
+      --cream-card: #FAF7F0;
+      --terracotta: #C97C5C;
+      --terracotta-light: #E8B49A;
+      --terracotta-dark: #A3603E;
+      --terracotta-soft: rgba(201, 124, 92, 0.12);
+      --sage: #8B9D7A;
+      --sage-light: #C2CEAC;
+      --sage-dark: #6B7D5A;
+      --sage-soft: rgba(139, 157, 122, 0.15);
+      --brown: #3E3B35;
+      --brown-light: #5C5750;
+      --brown-muted: #7A756C;
+      --white: #FFFDF8;
+      --gold: #D4A359;
+
+      --border-subtle: rgba(62, 59, 53, 0.12);
+      --border-warm: rgba(201, 124, 92, 0.28);
+      --border-sage: rgba(139, 157, 122, 0.3);
+
+      /* Regional Serif Font Stacks with Fallbacks */
+      --font-serif: 'Noto Serif Bengali', 'Noto Serif Devanagari', 'Lora', 'Georgia', serif;
+      --font-body: 'Hind Siliguri', 'Noto Serif Devanagari', 'Merriweather', 'Georgia', serif;
+
+      --base-size: 18px;
+      --heading-xl: 2.5rem;
+      --heading-lg: 1.95rem;
+      --heading-md: 1.55rem;
+      --body-lg: 1.25rem;
+      --body-md: 1.1rem;
+
+      --radius: 18px;
+      --radius-sm: 10px;
+      --radius-pill: 9999px;
+
+      --shadow-soft: 0 4px 20px rgba(62, 59, 53, 0.06);
+      --shadow-card: 0 8px 32px rgba(62, 59, 53, 0.08);
+      --shadow-elevated: 0 14px 44px rgba(62, 59, 53, 0.13);
+
+      --transition: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Font Size Scaling for Elderly Accessibility */
+    body.font-lg {
+      --base-size: 21px;
+      --heading-xl: 2.9rem;
+      --heading-lg: 2.3rem;
+      --heading-md: 1.8rem;
+      --body-lg: 1.45rem;
+      --body-md: 1.25rem;
+    }
+    body.font-xl {
+      --base-size: 24px;
+      --heading-xl: 3.3rem;
+      --heading-lg: 2.65rem;
+      --heading-md: 2.05rem;
+      --body-lg: 1.65rem;
+      --body-md: 1.4rem;
+    }
+
+    /* High Contrast Mode (Warm Dark Palette) */
+    body.high-contrast {
+      --cream: #181614;
+      --cream-dark: #100F0D;
+      --cream-card: #221F1B;
+      --white: #201D1A;
+      --brown: #F5F1E8;
+      --brown-light: #E8E2D6;
+      --brown-muted: #D4CFC5;
+      --terracotta: #F4A882;
+      --terracotta-light: #F8C4A6;
+      --terracotta-dark: #E89060;
+      --terracotta-soft: rgba(244, 168, 130, 0.2);
+      --sage: #B0D49A;
+      --sage-light: #C8E8B0;
+      --sage-dark: #90C470;
+      --sage-soft: rgba(176, 212, 154, 0.2);
+      --border-subtle: rgba(245, 241, 232, 0.25);
+      --border-warm: rgba(244, 168, 130, 0.45);
+      --border-sage: rgba(176, 212, 154, 0.45);
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.55);
+      --shadow-elevated: 0 14px 44px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      line-height: 1.75;
+      color: var(--brown);
+      background-color: var(--cream);
+      transition: background-color var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    /* Warm background ambient texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 15% 15%, rgba(201, 124, 92, 0.05) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(139, 157, 122, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible, a:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================
+       TOP TOOLBAR & NAVIGATION
+       ========================================================= */
+    .toolbar {
+      position: relative;
+      z-index: 20;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.3px;
+    }
+    body.high-contrast .brand {
+      color: var(--terracotta);
+    }
+
+    .brand-leaf {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--brown-muted);
+      border-left: 1.5px solid var(--border-subtle);
+      padding-left: 0.6rem;
+      margin-left: 0.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.4rem 0.95rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      min-height: 42px;
+    }
+
+    .nav-link-btn:hover {
+      background: var(--cream-dark);
+      border-color: var(--border-warm);
+      transform: translateY(-1px);
+    }
+
+    .nav-link-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    /* Accessibility Bar */
+    .a11y-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.45rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .a11y-btn {
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--brown-light);
+      min-height: 38px;
+      min-width: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .a11y-btn:hover {
+      background: var(--cream-dark);
+      color: var(--brown);
+    }
+
+    .a11y-btn.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+    }
+
+    .a11y-sep {
+      width: 1.5px;
+      height: 20px;
+      background: var(--border-subtle);
+      margin: 0 0.1rem;
+    }
+
+    /* =========================================================
+       LANGUAGE SELECTOR BAR (INTERACTIVE SWITCHER)
+       ========================================================= */
+    .lang-switcher-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .lang-selector-label {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-buttons-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-lang {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.45rem 1.1rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brown);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-lang:hover {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    .btn-lang.active {
+      background: var(--terracotta);
+      color: var(--white);
+      border-color: var(--terracotta);
+      box-shadow: 0 4px 14px rgba(201, 124, 92, 0.35);
+    }
+
+    /* =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= */
+    .page-content {
+      position: relative;
+      z-index: 5;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* =========================================================
+       1. HERO GREETING & CALMING REASSURANCE
+       ========================================================= */
+    .hero-greeting-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 2.75rem 2.25rem;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Decorative warm accent */
+    .hero-greeting-card::before {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--terracotta-light), var(--terracotta), var(--gold));
+      border-radius: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-xl);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.25;
+    }
+
+    .hero-subtext {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      font-style: italic;
+      color: var(--brown-muted);
+      max-width: 700px;
+    }
+
+    .reassurance-pill {
+      background: var(--terracotta-soft);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.6rem;
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    body.high-contrast .reassurance-pill {
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    /* =========================================================
+       2. REGIONAL TIME & DATE ORIENTATION
+       ========================================================= */
+    .orientation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .orient-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .orient-card:hover {
+      border-color: var(--border-warm);
+      transform: translateY(-2px);
+    }
+
+    .orient-tag {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 0.25rem;
+    }
+    body.high-contrast .orient-tag {
+      color: var(--sage);
+    }
+
+    .orient-period {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .orient-clock-face {
+      font-family: var(--font-serif);
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.15;
+      letter-spacing: 1px;
+    }
+
+    .orient-day-name {
+      font-family: var(--font-serif);
+      font-size: var(--heading-lg);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.25;
+    }
+
+    .orient-full-date {
+      font-family: var(--font-body);
+      font-size: var(--body-lg);
+      color: var(--brown-muted);
+    }
+
+    /* Voice Read Aloud Row */
+    .voice-action-row {
+      display: flex;
+      justify-content: center;
+      margin-top: -0.5rem;
+    }
+
+    .btn-voice-read {
+      background: var(--white);
+      border: 2px solid var(--terracotta);
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 18px rgba(201, 124, 92, 0.25);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-voice-read:hover {
+      background: var(--terracotta);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-voice-read.speaking {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--white);
+    }
+
+    /* =========================================================
+       3. GAME INSTRUCTIONS (REGIONAL LANGUAGE)
+       ========================================================= */
+    .game-instructions-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-sage);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .game-instructions-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--sage);
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .instruction-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--border-subtle);
+      padding-bottom: 0.85rem;
+    }
+
+    .instruction-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 700;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .instruction-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-sage);
+    }
+    body.high-contrast .instruction-badge {
+      color: var(--sage);
+    }
+
+    .instructions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-left: 0.5rem;
+    }
+
+    .instruction-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: var(--body-md);
+      line-height: 1.7;
+      color: var(--brown);
+    }
+
+    .step-number-bullet {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-warm);
+      color: var(--terracotta-dark);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    body.high-contrast .step-number-bullet {
+      color: var(--terracotta);
+    }
+
+    .btn-begin-activity {
+      align-self: flex-start;
+      background: var(--terracotta);
+      color: var(--white);
+      border: 2px solid var(--terracotta);
+      border-radius: var(--radius-pill);
+      padding: 0.85rem 2rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 6px 20px rgba(201, 124, 92, 0.35);
+      transition: var(--transition);
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .btn-begin-activity:hover {
+      background: var(--terracotta-dark);
+      border-color: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================
+       4. RECALL PROMPT & REMINISCENCE ACTIVITY CARD
+       ========================================================= */
+    .reminiscence-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: var(--radius);
+      padding: 2.25rem 2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .reminiscence-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--border-subtle);
+      padding-bottom: 0.85rem;
+    }
+
+    .reminiscence-title {
+      font-family: var(--font-serif);
+      font-size: var(--heading-md);
+      font-weight: 700;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Photo Frame */
+    .photo-display-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--border-warm);
+      background: var(--cream-card);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      position: relative;
+    }
+
+    .photo-display-frame img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-caption-bar {
+      padding: 0.75rem 1.25rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--brown);
+      background: var(--white);
+      border-top: 1px solid var(--border-subtle);
+      font-style: italic;
+    }
+
+    /* Recall Prompt Text */
+    .recall-prompt-box {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .recall-prompt-text {
+      font-family: var(--font-serif);
+      font-size: var(--body-lg);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.5;
+    }
+
+    .recall-hint-text {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--brown-muted);
+    }
+
+    /* Response Textarea */
+    .response-input-box {
+      width: 100%;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-body);
+      font-size: var(--body-md);
+      color: var(--brown);
+      resize: vertical;
+      transition: var(--transition);
+    }
+
+    .response-input-box:focus {
+      border-color: var(--terracotta);
+      background: var(--white);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--terracotta-soft);
+    }
+
+    /* Memory Actions Buttons (All in Regional Language) */
+    .memory-buttons-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-group-left, .btn-group-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-regional-primary {
+      background: var(--terracotta);
+      color: var(--white);
+      border: 2px solid var(--terracotta);
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.6rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(201, 124, 92, 0.3);
+    }
+
+    .btn-regional-primary:hover {
+      background: var(--terracotta-dark);
+      border-color: var(--terracotta-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-regional-secondary {
+      background: var(--white);
+      color: var(--brown);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.4rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-regional-secondary:hover {
+      background: var(--cream-dark);
+      border-color: var(--border-warm);
+    }
+
+    .btn-regional-voice {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border: 2px solid var(--border-sage);
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.4rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-regional-voice:hover {
+      background: var(--sage);
+      color: var(--white);
+      border-color: var(--sage);
+    }
+
+    /* =========================================================
+       5. DEVELOPER & CAREGIVER CUSTOMIZATION GUIDE CARD
+       ========================================================= */
+    .customizer-guide-card {
+      background: var(--cream-card);
+      border: 2px dashed var(--border-warm);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--terracotta-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    body.high-contrast .guide-title {
+      color: var(--terracotta);
+    }
+
+    .guide-text {
+      font-size: 0.95rem;
+      color: var(--brown-light);
+      line-height: 1.7;
+    }
+
+    .code-pill {
+      font-family: monospace;
+      background: var(--white);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      color: var(--terracotta-dark);
+      font-size: 0.9em;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--brown);
+      color: var(--white);
+      padding: 0.9rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-elevated);
+      border: 1.5px solid var(--terracotta);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .page-footer {
+      position: relative;
+      z-index: 5;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .footer-badge {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--brown-muted);
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      padding: 0.6rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .brand {
+        justify-content: center;
+      }
+      .nav-links, .a11y-controls {
+        justify-content: center;
+      }
+      .orientation-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-greeting-card {
+        padding: 2rem 1.25rem;
+      }
+      .memory-buttons-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group-left, .btn-group-right {
+        justify-content: center;
+        width: 100%;
+      }
+      .btn-regional-primary, .btn-regional-secondary, .btn-regional-voice {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       CUSTOMIZATION POINT 1: TOP TOOLBAR & BRANDING
+       Swap brand text or subtitles for other regional languages
+       ========================================================= -->
+  <header class="toolbar" role="banner">
+    <a href="index.html" class="brand" aria-label="SmritiCare — Home">
+      <span class="brand-leaf" aria-hidden="true">🍃</span>
+      <span id="brandName">স্মৃতি সেবা</span>
+      <span class="brand-subtitle" id="brandTagline">মাতৃভাষায় আদর ও যত্ন</span>
+    </a>
+
+    <!-- Navigation links -->
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="nav-link-btn" title="Home Orientation">
+        <span aria-hidden="true">🏠</span> <span id="navHome">মূল পাতা</span>
+      </a>
+      <a href="pattern-game.html" class="nav-link-btn" title="Pattern Matching">
+        <span aria-hidden="true">🌸</span> <span id="navPattern">প্যাটার্ন খেলা</span>
+      </a>
+      <a href="game.html" class="nav-link-btn" title="Memory Lane">
+        <span aria-hidden="true">🖼️</span> <span id="navMemory">স্মৃতিচারণ</span>
+      </a>
+      <a href="family-dashboard.html" class="nav-link-btn" title="Family Dashboard">
+        <span aria-hidden="true">👨‍👩‍👧</span> <span id="navFamily">পরিবার পোর্টাল</span>
+      </a>
+      <a href="language-selector.html" class="nav-link-btn" title="Choose NER Language">
+        <span aria-hidden="true">🌐</span> <span>NER ভাষা নিৰ্বাচন</span>
+      </a>
+    </nav>
+
+    <!-- Accessibility Bar (A, A+, A++, Contrast) -->
+    <div class="a11y-controls" aria-label="Accessibility options">
+      <button id="btnFontNorm" class="a11y-btn active" aria-label="Standard text size" title="Standard text size">A</button>
+      <button id="btnFontLg" class="a11y-btn" aria-label="Large text size" title="Large text size">A+</button>
+      <button id="btnFontXl" class="a11y-btn" aria-label="Extra large text size" title="Extra large text size">A++</button>
+      <span class="a11y-sep" aria-hidden="true"></span>
+      <button id="btnContrast" class="a11y-btn" aria-label="Toggle high contrast" aria-pressed="false" title="High contrast">Contrast</button>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT WRAPPER ===================== -->
+  <main class="page-content" role="main">
+
+    <!-- =========================================================
+         LANGUAGE SELECTOR (SWITCHER)
+         Enables instant switching between Bengali, Assamese, Hindi, and English.
+         Caregivers or family members can easily test and customize languages.
+         ========================================================= -->
+    <section class="lang-switcher-card" aria-label="Language selector">
+      <div class="lang-selector-label">
+        <span aria-hidden="true">🌐</span>
+        <span id="langSelectTitle">ভাষা নির্বাচন করুন / Choose Language:</span>
+      </div>
+      <div class="lang-buttons-group" id="langButtonsGroup" role="radiogroup" aria-label="Regional language options">
+        <button type="button" class="btn-lang active" data-lang="as" role="radio" aria-checked="true">অসমীয়া (Assam)</button>
+        <button type="button" class="btn-lang" data-lang="bn" role="radio" aria-checked="false">বাংলা (Tripura)</button>
+        <button type="button" class="btn-lang" data-lang="mni" role="radio" aria-checked="false">মৈতৈলোন্ (Manipur)</button>
+        <button type="button" class="btn-lang" data-lang="kha" role="radio" aria-checked="false">Khasi (Meghalaya)</button>
+        <button type="button" class="btn-lang" data-lang="grt" role="radio" aria-checked="false">Garo (Meghalaya)</button>
+        <button type="button" class="btn-lang" data-lang="lus" role="radio" aria-checked="false">Mizo (Mizoram)</button>
+        <button type="button" class="btn-lang" data-lang="nag" role="radio" aria-checked="false">Nagamese (Nagaland)</button>
+        <button type="button" class="btn-lang" data-lang="arn" role="radio" aria-checked="false">Arunachali (Arunachal)</button>
+        <a href="language-selector.html" class="btn-lang" style="background:var(--terracotta-soft); border-color:var(--terracotta); text-decoration:none;" title="Choose NER Language Cards">🌐 All 8 NER Cards</a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CUSTOMIZATION POINT 2: HERO GREETING & REASSURANCE
+         ========================================================= -->
+    <section class="hero-greeting-card" aria-live="polite">
+      <h1 id="heroGreeting" class="hero-title">শুভ প্রভাত</h1>
+      <p id="heroSubtext" class="hero-subtext">আপনি আপনার ভালোবাসার মানুষের মাঝে আছেন। আজকের দিনটি আনন্দ ও শান্তিময় হোক।</p>
+      <div id="heroReassurance" class="reassurance-pill">
+        <span aria-hidden="true">🌸</span>
+        <span id="reassuranceText">আপনি সম্পূর্ণ নিরাপদে আছেন এবং আমরা আপনাকে ভালোবাসি</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       CUSTOMIZATION POINT 3: REGIONAL DATE & TIME ORIENTATION
+       Displays localized clock, day name, date, and phase of day
+       (e.g., Prabhat, Madhyahna, Sandhya, Ratri).
+       ========================================================= -->
+    <section class="orientation-grid" aria-label="Date and time orientation">
+      <!-- Time Card -->
+      <div class="orient-card">
+        <div id="orientTimeTag" class="orient-tag">বর্তমান সময়</div>
+        <div id="orientPeriodName" class="orient-period">সকাল · প্রভাত</div>
+        <div id="orientClockDisplay" class="orient-clock-face">১০:৪৫</div>
+      </div>
+
+      <!-- Date Card -->
+      <div class="orient-card">
+        <div id="orientDateTag" class="orient-tag">আজকের দিন ও তারিখ</div>
+        <div id="orientDayName" class="orient-day-name">সোমবার</div>
+        <div id="orientFullDate" class="orient-full-date">৭ সেপ্টেম্বর ২০২৬</div>
+      </div>
+    </section>
+
+    <!-- Voice Read-Aloud Button -->
+    <div class="voice-action-row">
+      <button id="btnVoiceRead" class="btn-voice-read" type="button" aria-label="Listen to regional greeting and orientation">
+        <span id="voiceIcon" aria-hidden="true">🔊</span>
+        <span id="voiceButtonLabel">শুনে নিন (পড়ে শোনান)</span>
+      </button>
+    </div>
+
+    <!-- =========================================================
+         CUSTOMIZATION POINT 4: GAME & COGNITIVE INSTRUCTIONS
+         Gentle step-by-step guidance in regional language
+         ========================================================= -->
+    <section class="game-instructions-card" aria-labelledby="instructionsHeader">
+      <div class="instruction-header">
+        <h2 id="instructionsHeader" class="instruction-title">
+          <span aria-hidden="true">🌿</span>
+          <span id="instrTitle">সহজ ও শান্ত মননশীল খেলা</span>
+        </h2>
+        <span id="instrBadge" class="instruction-badge">ধৈর্য ও শান্তি</span>
+      </div>
+
+      <ul class="instructions-list" id="instructionsList">
+        <!-- Dynamically rendered according to chosen language -->
+        <li class="instruction-item">
+          <span class="step-number-bullet">১</span>
+          <span>ধীরে সুস্থে বসুন, পাশে এক কাপ গরম চা বা জল রাখুন।</span>
+        </li>
+        <li class="instruction-item">
+          <span class="step-number-bullet">২</span>
+          <span>সামনে থাকা ছবি ও মনোরম মুহূর্তগুলি ভালো করে লক্ষ্য করুন।</span>
+        </li>
+        <li class="instruction-item">
+          <span class="step-number-bullet">৩</span>
+          <span>আপনার মনে যে স্মৃতি বা অনুভূতি ফুটে ওঠে, তা নিঃসঙ্কোচে প্রকাশ করুন।</span>
+        </li>
+        <li class="instruction-item">
+          <span class="step-number-bullet">৪</span>
+          <span>কোনো ভুল নেই, কোনো তাড়া নেই — আপনার প্রতিটি স্মৃতিই অমূল্য।</span>
+        </li>
+      </ul>
+
+      <!-- Localized Start Button -->
+      <a href="pattern-game.html" class="btn-begin-activity" id="btnBeginActivity">
+        <span aria-hidden="true">🌸</span>
+        <span id="btnBeginLabel">খেলা শুরু করুন</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         CUSTOMIZATION POINT 5: REMINISCENCE RECALL PROMPT
+         Photo, localized prompt question, hint, and response area
+         ========================================================= -->
+    <section class="reminiscence-card" aria-labelledby="reminiscenceHeader">
+      <div class="reminiscence-header">
+        <h2 id="reminiscenceHeader" class="reminiscence-title">
+          <span aria-hidden="true">🖼️</span>
+          <span id="recallSectionTitle">স্মৃতি স্মরণ — মনের মণিকোঠা</span>
+        </h2>
+        <span class="instruction-badge" id="reminiscenceBadge">স্মৃতিচারণ থেরাপি</span>
+      </div>
+
+      <!-- Photo Frame -->
+      <div class="photo-display-frame">
+        <img id="recallPhoto" src="images/family_tea.jpg" alt="Family sharing morning tea" loading="lazy">
+        <div id="recallPhotoCaption" class="photo-caption-bar">
+          সকালের বারান্দায় চায়ের আড্ডা — শান্তি ও ভালোবাসার মুহূর্ত
+        </div>
+      </div>
+
+      <!-- Localized Prompt & Hint Box -->
+      <div class="recall-prompt-box">
+        <p id="recallPromptText" class="recall-prompt-text">
+          এই দৃশ্যটি দেখে কি পুরনো কোনো সকালের কথা মনে পড়ে? কার সাথে সকালে বসে চা খেতে ভালোবাসতেন?
+        </p>
+        <p id="recallHintText" class="recall-hint-text">
+          একটু চোখ বন্ধ করে ভাবুন। কোনো সুন্দর গন্ধ, অনুভূতি বা ফেলে আসা দিনের প্রিয় কারো মুখ মনে আসছে কি?
+        </p>
+      </div>
+
+      <!-- Localized Response Textarea -->
+      <div>
+        <label for="responseBox" id="responseBoxLabel" style="display:block; font-family:var(--font-serif); font-size:1.05rem; font-weight:700; color:var(--brown); margin-bottom:0.4rem;">
+          আপনার মনের কথা বা স্মৃতি এখানে লিখুন:
+        </label>
+        <textarea id="responseBox" class="response-input-box" rows="4" placeholder="আপনার স্মৃতি বা অনুভূতি এখানে লিখুন..."></textarea>
+      </div>
+
+      <!-- CUSTOMIZATION POINT 6: BUTTONS IN REGIONAL LANGUAGE -->
+      <div class="memory-buttons-row">
+        <div class="btn-group-left">
+          <!-- Voice speech-to-text button -->
+          <button id="btnVoiceInput" class="btn-regional-voice" type="button">
+            <span aria-hidden="true">🎙️</span>
+            <span id="btnVoiceInputLabel">মুখে বলুন</span>
+          </button>
+          <!-- Save button -->
+          <button id="btnSaveMemory" class="btn-regional-primary" type="button">
+            <span aria-hidden="true">💾</span>
+            <span id="btnSaveLabel">স্মৃতি সहेजুন</span>
+          </button>
+        </div>
+
+        <div class="btn-group-right">
+          <button id="btnPrevMemory" class="btn-regional-secondary" type="button">
+            <span aria-hidden="true">←</span>
+            <span id="btnPrevLabel">পূর্ববর্তী</span>
+          </button>
+          <button id="btnNextMemory" class="btn-regional-primary" type="button">
+            <span id="btnNextLabel">পরবর্তী স্মৃতি</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEVELOPER & CAREGIVER HOW-TO-CUSTOMIZE GUIDE
+         A visible, helpful reference card explaining the code
+         ========================================================= -->
+    <section class="customizer-guide-card" aria-labelledby="guideHeader">
+      <h3 id="guideHeader" class="guide-title">
+        <span aria-hidden="true">💡</span>
+        <span>Caregiver & Developer Customization Guide</span>
+      </h3>
+      <p class="guide-text">
+        This template is architected so that any regional Indian language can be added or updated in minutes. Open this file and look for <span class="code-pill">LANGUAGE_PACKS</span> in the <span class="code-pill">&lt;script&gt;</span> section below.
+      </p>
+      <div class="guide-text">
+        <strong>Where to swap texts:</strong>
+        <ul style="padding-left:1.5rem; margin-top:0.4rem;">
+          <li><span class="code-pill">greetingMap</span>: Time-of-day phrases (*Prabhat, Madhyahna, Sandhya, Ratri*).</li>
+          <li><span class="code-pill">numerals</span>: Regional numbers array (*e.g., ['০','১','২',...] or ['०','१','२',...]*) for authentic clocks and calendars.</li>
+          <li><span class="code-pill">gameInstructions</span>: Localized cognitive instructions for elders.</li>
+          <li><span class="code-pill">recallPrompts</span>: Reminiscence therapy questions tailored to the family's culture.</li>
+          <li><span class="code-pill">buttonLabels</span>: Regional translations for all UI actions.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite">
+    <span aria-hidden="true">✓</span>
+    <span id="toastMsgText">স্মৃতি সফলভাবে সংরক্ষিত হয়েছে!</span>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="page-footer" role="contentinfo">
+    <div class="footer-badge">
+      <span style="color:var(--terracotta); font-style:normal;" aria-hidden="true">♥</span>
+      <span id="footerText">স্মৃতি সেবা — আপনার আপনজন সর্বদা নিরাপদ এবং ভালোবাসায় ঘেরা।</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CUSTOMIZATION POINT 7: JAVASCRIPT & LANGUAGE PACKS
+       To add another language (Odia, Tamil, Telugu, Marathi, etc.):
+       1. Copy any language object below (e.g. 'bn').
+       2. Give it a new key (e.g. 'od' or 'te').
+       3. Fill in the localized words.
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         LANGUAGE PACKS DICTIONARY
+         Swap or customize any language strings here.
+         ============================================================ */
+      var LANGUAGE_PACKS = {
+
+        /* ------------------------------------------------------------
+           BENGALI (বাংলা) — Default
+           ------------------------------------------------------------ */
+        bn: {
+          code: 'bn-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Noto Serif Bengali', 'Georgia', serif",
+          fontFamilyBody: "'Hind Siliguri', 'Georgia', serif",
+
+          brandName: 'স্মৃতি সেবা',
+          brandTagline: 'মাতৃভাষায় আদর ও যত্ন',
+
+          nav: {
+            home: 'মূল পাতা',
+            pattern: 'প্যাটার্ন খেলা',
+            memory: 'স্মৃতিচারণ',
+            family: 'পরিবার পোর্টাল'
+          },
+
+          langSelectorTitle: 'ভাষা পরিবর্তন করুন / Choose Language:',
+
+          hero: {
+            subtext: 'আপনি আপনার ভালোবাসার মানুষের মাঝে আছেন। আজকের দিনটি আনন্দ ও শান্তিময় হোক।',
+            reassurance: 'আপনি সম্পূর্ণ নিরাপদে আছেন এবং আমরা আপনাকে ভালোবাসি'
+          },
+
+          timeOfDayGreetings: {
+            morning: { greeting: 'শুভ প্রভাত', period: 'সকাল · প্রভাত' },
+            afternoon: { greeting: 'শুভ দুপুর', period: 'দুপুর · মধ্যাহ্ন' },
+            evening: { greeting: 'শুভ সন্ধ্যা', period: 'সন্ধ্যা · গোধূলি' },
+            night: { greeting: 'শুভ রাত্রি', period: 'রাত্রি · প্রশান্তি' }
+          },
+
+          orientationTags: {
+            timeTag: 'বর্তমান সময়',
+            dateTag: 'আজকের দিন ও তারিখ'
+          },
+
+          days: ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'],
+          months: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
+          numerals: ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'],
+
+          voiceButton: 'শুনে নিন (পড়ে শোনান)',
+          voiceGreetingTemplate: function (greeting, day, date, month, year, time, period) {
+            return greeting + '। আজ ' + day + ', ' + date + ' ' + month + ' ' + year + '। সময় ' + time + ' ' + period + '। আপনি সম্পূর্ণ নিরাপদে ও শান্তিতে আছেন।';
+          },
+
+          instructions: {
+            title: 'সহজ ও শান্ত মননশীল খেলা',
+            badge: 'ধৈর্য ও শান্তি',
+            steps: [
+              'ধীরে সুস্থে বসুন, পাশে এক কাপ গরম চা বা জল রাখুন।',
+              'সামনে থাকা ছবি ও মনোরম মুহূর্তগুলি ভালো করে লক্ষ্য করুন।',
+              'আপনার মনে যে স্মৃতি বা অনুভূতি ফুটে ওঠে, তা নিঃসঙ্কোচে প্রকাশ করুন।',
+              'কোনো ভুল নেই, কোনো তাড়া নেই — আপনার প্রতিটি স্মৃতিই অমূল্য।'
+            ],
+            beginBtn: 'খেলা শুরু করুন 🌸'
+          },
+
+          reminiscence: {
+            sectionTitle: 'স্মৃতি স্মরণ — মনের মণিকোঠা',
+            badge: 'স্মৃতিচারণ থেরাপি',
+            caption: 'সকালের বারান্দায় চায়ের আড্ডা — শান্তি ও ভালোবাসার মুহূর্ত',
+            prompt: 'এই দৃশ্যটি দেখে কি পুরনো কোনো সকালের কথা মনে পড়ে? কার সাথে সকালে বসে চা খেতে ভালোবাসতেন?',
+            hint: 'একটু চোখ বন্ধ করে ভাবুন। কোনো সুন্দর গন্ধ, অনুভূতি বা ফেলে আসা দিনের প্রিয় কারো মুখ মনে আসছে কি?',
+            label: 'আপনার মনের কথা বা স্মৃতি এখানে লিখুন:',
+            placeholder: 'আপনার স্মৃতি বা অনুভূতি এখানে লিখুন...',
+            btnVoice: 'মুখে বলুন 🎙️',
+            btnSave: 'স্মৃতি সहेजুন 💾',
+            btnPrev: '← পূর্ববর্তী',
+            btnNext: 'পরবর্তী স্মৃতি →',
+            toastSaved: 'স্মৃতিটি অত্যন্ত স্নেহে সংরক্ষিত হয়েছে!'
+          },
+
+          footer: 'স্মৃতি সেবা — আপনার আপনজন সর্বদা নিরাপদ এবং ভালোবাসায় ঘেরা।'
+        },
+
+        /* ------------------------------------------------------------
+           ASSAMESE (অসমীয়া)
+           ------------------------------------------------------------ */
+        as: {
+          code: 'as-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Noto Serif Bengali', 'Georgia', serif",
+          fontFamilyBody: "'Hind Siliguri', 'Georgia', serif",
+
+          brandName: 'স্মৃতি সেৱা',
+          brandTagline: 'আপোন ভাষাত মৰম আৰু যত্ন',
+
+          nav: {
+            home: 'মূল পৃষ্ঠা',
+            pattern: 'প্ৰতিৰূপ খেল',
+            memory: 'স্মৃতি সুঁৱৰণি',
+            family: 'পৰিয়াল প’ৰ্টেল'
+          },
+
+          langSelectorTitle: 'ভাষা সলনি কৰক / Choose Language:',
+
+          hero: {
+            subtext: 'আপুনি আপোনাৰ আত্মীয়ৰ মৰমৰ মাজত আছে। আজিৰ দিনটো শান্তিৰে ভৰি পৰক।',
+            reassurance: 'আপুনি সম্পূৰ্ণ সুৰক্ষিত আৰু আমি সকলোৱে আপোনাক মৰম কৰোঁ'
+          },
+
+          timeOfDayGreetings: {
+            morning: { greeting: 'শুভ প্ৰভাত', period: 'পুৱা · প্ৰভাত' },
+            afternoon: { greeting: 'শুভ দুপৰীয়া', period: 'দুপৰীয়া · মধ্যাহ্ন' },
+            evening: { greeting: 'শুভ গধূলি', period: 'গধূলি · সন্ধ্যা' },
+            night: { greeting: 'শুভ ৰাত্ৰি', period: 'নিশা · ৰাত্ৰি' }
+          },
+
+          orientationTags: {
+            timeTag: 'বৰ্তমান সময়',
+            dateTag: 'আজিৰ বাৰ আৰু তাৰিখ'
+          },
+
+          days: ['দেওবাৰ', 'সোমবাৰ', 'মঙলবাৰ', 'বুধবাৰ', 'বৃহস্পতিবাৰ', 'শুক্ৰবাৰ', 'শনিবাৰ'],
+          months: ['জানুৱাৰী', 'ফেব্ৰুৱাৰী', 'মাৰ্চ', 'এপ্ৰিল', 'মে’', 'জুন', 'জুলাই', 'আগষ্ট', 'ছেপ্টেম্বৰ', 'অক্টোবৰ', 'নৱেম্বৰ', 'ডিচেম্বৰ'],
+          numerals: ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'],
+
+          voiceButton: 'শুনি লওক (পঢ়ি শুনাওক)',
+          voiceGreetingTemplate: function (greeting, day, date, month, year, time, period) {
+            return greeting + '। আজি ' + day + ', ' + date + ' ' + month + ' ' + year + '। সময় ' + time + ' ' + period + '। আপুনি সুৰক্ষিত আৰু শান্তিত আছে।';
+          },
+
+          instructions: {
+            title: 'সহজ আৰু শান্ত মনৰ খেলা',
+            badge: 'ধৈৰ্য্য আৰু শান্তি',
+            steps: [
+              'আৰামেৰে বহক, ওচৰত এগিলাচ পানী বা চাহ ৰাখক।',
+              'সন্মুখত থকা ছবি আৰু সুন্দৰ মুহূৰ্তবোৰলৈ মন কৰক।',
+              'আপোনাৰ মনত অহা যিকোনো কথা বা পুৰণি স্মৃতি ব্যক্ত কৰক।',
+              'কোনো খৰখেদা নাই — আপোনাৰ প্ৰতিটো স্মৃতিয়েই অমূল্য।'
+            ],
+            beginBtn: 'খেলা আৰম্ভ কৰক 🌸'
+          },
+
+          reminiscence: {
+            sectionTitle: 'স্মৃতি সুঁৱৰণি — মৰমৰ ক্ষণ',
+            badge: 'স্মৃতি চিকিৎসা',
+            caption: 'বাৰান্দাত পুৱাৰ চাহৰ মেল — শান্তি আৰু প্ৰেমৰ মুহূৰ্ত',
+            prompt: 'এই ছবিখন চাই পুৰণি কোনো মধুৰ পুৱাৰ কথা মনত পৰিছেনে? কাৰ লগত চাহ খাই ভাল পাইছিল?',
+            hint: 'অলপ চকু দুটা মুদি ভাবক। কোনো পুৰণি সুবাস বা চিনাকী মুখ মনলৈ আহিছে নেকি?',
+            label: 'আপোনাৰ মনৰ কথা ইয়াত লিখক:',
+            placeholder: 'আপোনাৰ স্মৃতি ইয়াত লিখক...',
+            btnVoice: 'মুখেৰে কওক 🎙️',
+            btnSave: 'স্মৃতি সংৰক্ষণ কৰক 💾',
+            btnPrev: '← পূৰ্বৱৰ্তী',
+            btnNext: 'পৰৱৰ্তী স্মৃতি →',
+            toastSaved: 'স্মৃতিটো মৰমেৰে সংৰক্ষণ কৰা হ’ল!'
+          },
+
+          footer: 'স্মৃতি সেৱা — আপোনাৰ আপোনজন সদায় সুৰক্ষিত আৰু মৰমৰ মাজত।'
+        },
+
+        /* ------------------------------------------------------------
+           HINDI (हिन्दी)
+           ------------------------------------------------------------ */
+        hi: {
+          code: 'hi-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Noto Serif Devanagari', 'Georgia', serif",
+          fontFamilyBody: "'Noto Serif Devanagari', 'Georgia', serif",
+
+          brandName: 'स्मृति सेवा',
+          brandTagline: 'मातृभाषा में अपनापन और देखभाल',
+
+          nav: {
+            home: 'मुख्य पृष्ठ',
+            pattern: 'पैटर्न खेल',
+            memory: 'स्मृति यात्रा',
+            family: 'परिवार पोर्टल'
+          },
+
+          langSelectorTitle: 'भाषा चुनें / Choose Language:',
+
+          hero: {
+            subtext: 'आप अपनों के स्नेह और देखरेख में हैं। आज का दिन आपके लिए मंगलमय और शांत हो।',
+            reassurance: 'आप पूरी तरह सुरक्षित हैं और हम आपसे बहुत प्रेम करते हैं'
+          },
+
+          timeOfDayGreetings: {
+            morning: { greeting: 'शुभ प्रभात', period: 'सुबह · प्रभात' },
+            afternoon: { greeting: 'शुभ दोपहर', period: 'दोपहर · मध्याह्न' },
+            evening: { greeting: 'शुभ संध्या', period: 'शाम · संध्या' },
+            night: { greeting: 'शुभ रात्रि', period: 'रात · शयन' }
+          },
+
+          orientationTags: {
+            timeTag: 'वर्तमान समय',
+            dateTag: 'आज का दिन और दिनांक'
+          },
+
+          days: ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'],
+          months: ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवम्बर', 'दिसम्बर'],
+          numerals: ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'],
+
+          voiceButton: 'सुनिए (बोलकर बताएं)',
+          voiceGreetingTemplate: function (greeting, day, date, month, year, time, period) {
+            return greeting + '। आज ' + day + ', ' + date + ' ' + month + ' ' + year + ' है। समय ' + time + ' ' + period + ' है। आप पूरी तरह सुरक्षित हैं।';
+          },
+
+          instructions: {
+            title: 'सरल और शांत मस्तिष्क खेल',
+            badge: 'धैर्य और शांति',
+            steps: [
+              'आराम से बैठिए, अपने पास एक कप गर्म चाय या पानी रखिए।',
+              'सामने प्रस्तुत चित्रों और सुखद पलों को ध्यान से देखिए।',
+              'आपके मन में जो भी विचार या बीती यादें उभरें, उन्हें साझा करें।',
+              'कोई जल्दबाजी नहीं है — आपकी हर एक याद अनमोल है।'
+            ],
+            beginBtn: 'गतिविधि शुरू करें 🌸'
+          },
+
+          reminiscence: {
+            sectionTitle: 'स्मृति स्मरण — सुनहरे पल',
+            badge: 'स्मृति चिकित्सा',
+            caption: 'बरामदे में सुबह की चाय — शांति और अपनत्व का पल',
+            prompt: 'क्या इस चित्र को देखकर आपको सुबह की कोई पुरानी याद आती है? आप किसके साथ चाय पीना पसंद करते थे?',
+            hint: 'आंखें बंद करके महसूस करें। क्या कोई परिचित खुशबू, संगीत या चेहरा याद आ रहा है?',
+            label: 'अपने विचार या यादें यहाँ लिखें:',
+            placeholder: 'अपनी यादें यहाँ लिखें...',
+            btnVoice: 'बोलकर बताएं 🎙️',
+            btnSave: 'याद सहेजें 💾',
+            btnPrev: '← पिछली याद',
+            btnNext: 'अगली याद →',
+            toastSaved: 'आपकी याद बहुत ही स्नेहपूर्वक सहेज ली गई है!'
+          },
+
+          footer: 'स्मृति सेवा — आपके प्रियजन सदैव सुरक्षित और अपनों के प्यार से घिरे हैं।'
+        },
+
+        /* ------------------------------------------------------------
+           ENGLISH (Reference & Verification)
+           ------------------------------------------------------------ */
+        en: {
+          code: 'en-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Lora', 'Georgia', serif",
+          fontFamilyBody: "'Merriweather', 'Georgia', serif",
+
+          brandName: 'SmritiCare',
+          brandTagline: 'Comfort and Dignity in Your Own Language',
+
+          nav: {
+            home: 'Home',
+            pattern: 'Pattern Game',
+            memory: 'Memory Lane',
+            family: 'Family Portal'
+          },
+
+          langSelectorTitle: 'Select Regional Language:',
+
+          hero: {
+            subtext: 'You are surrounded by people who love and cherish you. May your day be gentle and serene.',
+            reassurance: 'You are completely safe, comfortable, and deeply loved'
+          },
+
+          timeOfDayGreetings: {
+            morning: { greeting: 'Good Morning', period: 'Morning · Prabhat' },
+            afternoon: { greeting: 'Good Afternoon', period: 'Afternoon · Madhyahna' },
+            evening: { greeting: 'Good Evening', period: 'Evening · Sandhya' },
+            night: { greeting: 'Good Night', period: 'Night · Ratri' }
+          },
+
+          orientationTags: {
+            timeTag: 'The Time Now',
+            dateTag: 'Today Is'
+          },
+
+          days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          numerals: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+
+          voiceButton: 'Listen to Greeting 🔊',
+          voiceGreetingTemplate: function (greeting, day, date, month, year, time, period) {
+            return greeting + '. Today is ' + day + ', ' + date + ' ' + month + ' ' + year + '. The time is ' + time + ' ' + period + '. You are safe and loved.';
+          },
+
+          instructions: {
+            title: 'Gentle & Calming Cognitive Activity',
+            badge: 'Peace & Patience',
+            steps: [
+              'Sit comfortably with a warm cup of tea or water nearby.',
+              'Take a gentle look at the photos and cherished moments before you.',
+              'Express whatever memory or feeling surfaces in your heart.',
+              'There is no hurry and no wrong answer — every memory is precious.'
+            ],
+            beginBtn: 'Begin Activity 🌸'
+          },
+
+          reminiscence: {
+            sectionTitle: 'Memory Recall — Cherished Moments',
+            badge: 'Reminiscence Therapy',
+            caption: 'Morning chai on the verandah — peace and togetherness',
+            prompt: 'Does this picture remind you of sharing morning tea with someone special? Who did you love having tea with?',
+            hint: 'Close your eyes gently. Does a taste, smell, feeling, or face come to mind?',
+            label: 'Share your memory or response here:',
+            placeholder: 'Write anything you remember or feel...',
+            btnVoice: 'Speak Instead 🎙️',
+            btnSave: 'Save Memory 💾',
+            btnPrev: '← Previous Memory',
+            btnNext: 'Next Memory →',
+            toastSaved: 'Your memory has been saved with love!'
+          },
+
+          footer: 'SmritiCare — Keeping love, memories, and care close every single day.'
+        },
+        /* ------------------------------------------------------------
+           MANIPURI (মৈতৈলোন্) — Manipur
+           ------------------------------------------------------------ */
+        mni: {
+          code: 'mni-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Noto Serif Bengali', 'Georgia', serif",
+          fontFamilyBody: "'Hind Siliguri', 'Georgia', serif",
+          brandName: 'স্মৃতি সেবা',
+          brandTagline: 'মৈতৈলোন্দা নুংশিবা অমসুং য়াইফবা',
+          nav: { home: 'অহানবা লামাই', pattern: 'প্যাটার্ন শান্নবা', memory: 'নিংশিংবা', family: 'ইমুং পোর্টাল' },
+          langSelectorTitle: 'লোন খনবিবা / Choose Language:',
+          hero: {
+            subtext: 'নহাক্না নুংশিবা অমসুং কয়ারগী মফমদা লৈরি। ঙসিগী নুমিৎ অসি শান্ত ওইরসনু।',
+            reassurance: 'নহাক মপুংফানা য়াইফরে অমসুং নুংশিবনা কোইশিন্লি'
+          },
+          timeOfDayGreetings: {
+            morning: { greeting: 'য়াইফরে নুমিৎ', period: 'নুমিৎথোকপা · অয়াউক' },
+            afternoon: { greeting: 'য়াইফরে নুমিৎয়াংবা', period: 'নুমিৎয়াংবা' },
+            evening: { greeting: 'য়াইফরে নুমিৎমাজক', period: 'নুমিৎমাজক' },
+            night: { greeting: 'য়াইফরে অহিং', period: 'অহিং · তুম্বা' }
+          },
+          orientationTags: { timeTag: 'হৌজিক মতম', dateTag: 'ঙসিগী তাং অমসুং নুমিৎ' },
+          days: ['নোংমাইজিং', 'নিংথৌকাবা', 'লৈপাকপোকপা', 'য়ুমশকৈশা', 'শগোলসেন', 'ইরাই', 'থাংজা'],
+          months: ['জানুয়ারী', 'ফেব্রুয়ারী', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
+          numerals: ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'],
+          voiceButton: 'তাবিবা (পাবা শুনবিবা)',
+          voiceGreetingTemplate: function (g, d, dt, m, y, t, p) {
+            return g + '। ঙসি ' + d + ', ' + dt + ' ' + m + ' ' + y + '। মতম ' + t + ' ' + p + '। নহাক শান্ত অমসুং নুংশিবদা লৈরি।';
+          },
+          instructions: {
+            title: 'তপ্না শান্ত ওইবা নিংশিংবা শান্নপোৎ',
+            badge: 'শান্তি অমসুং নিংশিংবা',
+            steps: [
+              'তপ্না ফম্লগা শান্ত ওইনা লৈবিয়ু, পোথারগা লৈয়ু।',
+              'নহাক্কী মমাংদা লৈরিবা ফোতো অমসুং দৃশ্যশিং অদু য়েংবিয়ু।',
+              'নহাক্কী থম্মোইদা ফাওরকপা নিংশিংপোৎশিং অদু নিঃসঙ্কোচে ফোংদোকপিয়ু।',
+              'খুদক্তা তৌবা নত্তে — নহাক্কী নিংশিংবা খুদিংমক য়াম্না মমল য়াম্মি।'
+            ],
+            beginBtn: 'শান্নবা হৌবা 🌸'
+          },
+          reminiscence: {
+            sectionTitle: 'নিংশিংবা — পুন্সিগী অহিং-নুমিৎ',
+            badge: 'নিংশিংবা থেরাপি',
+            caption: 'অয়াউক বরান্দাদা চা থকমিন্নবা — শান্ত অমসুং নুংশিবা মতম',
+            prompt: 'অদুগুম্বা ফোতো অসি য়েংলগা অহানবা অয়াউক্তা চা থকমিন্নবা নিংশিংবীরিব্রা? কনানা নহাক্কা চা থকমিন্নবা পাম্বগে?',
+            hint: 'মিতপু তপ্তনা উন্সিনলগা খনবিয়ু। অরিবা মহাও, মনাং নত্রগা নুংশিরবা মুখ অমা নিংশিংলকপা য়াওইব্রা?',
+            label: 'নহাক্কী থম্মোইগী ৱাহৈ মফম অসিদা ইরসি:',
+            placeholder: 'নহাক্কী নিংশিংবা মফমসিদা ইরসি...',
+            btnVoice: 'ৱারোল হায়বা 🎙️',
+            btnSave: 'নিংশিংবা থম্বা 💾',
+            btnPrev: '← মমাংগী নিংশিংবা',
+            btnNext: 'মখা তাবা নিংশিংবা →',
+            toastSaved: 'নিংশিংবা অদু নুংশিবগা লোয়ননা থমখ্রে!'
+          },
+          footer: 'স্মৃতি সেবা — নহাক্কী নুংশিবা মীয়াম সদায় নহাক্কা লোয়ননা লৈরি।'
+        },
+
+        /* ------------------------------------------------------------
+           KHASI (Ka Ktien Khasi) — Meghalaya
+           ------------------------------------------------------------ */
+        kha: {
+          code: 'en-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Lora', 'Georgia', serif",
+          fontFamilyBody: "'Merriweather', 'Georgia', serif",
+          brandName: 'SmritiCare',
+          brandTagline: 'Ka Jingieid bad Jingiada ha Ktien lajong',
+          nav: { home: 'Khadduh', pattern: 'Jingialehkai', memory: 'Kynmaw', family: 'Portal Kmie/Kpa' },
+          langSelectorTitle: 'Jied ia ka Ktien / Choose Language:',
+          hero: {
+            subtext: 'Phi shngain bad phi don hapdeng ka jingieid. To kane ka sngi kan long kaba suk bad kaba thiang.',
+            reassurance: 'Phi shngain pura bad baroh ngi ieid shibun ia phi'
+          },
+          timeOfDayGreetings: {
+            morning: { greeting: 'Khublei Step', period: 'Step · Morning' },
+            afternoon: { greeting: 'Khublei Kmie Sngi', period: 'Kmie Sngi' },
+            evening: { greeting: 'Khublei Janmiet', period: 'Janmiet' },
+            night: { greeting: 'Khublei Miet', period: 'Miet' }
+          },
+          orientationTags: { timeTag: 'Ka Por Mynta', dateTag: 'Ka Sngi bad Tarik' },
+          days: ['Sngi U Blei', 'Sngi Ba-ar', 'Sngi Ba-lai', 'Sngi Ba-saw', 'Sngi Ba-san', 'Sngi Thohdieng', 'Sngi Saitjain'],
+          months: ['Kylla-lyngkot', 'Rymphang', 'Lber', 'Iaiong', 'Jymmang', 'Jylliew', 'Naitung', 'Nailar', 'Nailur', 'Risaw', 'Naiwieng', 'Nohprah'],
+          numerals: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+          voiceButton: 'Sngap ia ka Jingkhublei 🔊',
+          voiceGreetingTemplate: function (g, d, dt, m, y, t, p) {
+            return g + '. Mynta ka sngi ka long ' + d + ', ' + dt + ' ' + m + ' ' + y + '. Ka por ka long ' + t + ' ' + p + '. Phi shngain bad baroh ngi ieid ia phi.';
+          },
+          instructions: {
+            title: 'Ka Jingialehkai kaba Jem bad kaba Suk',
+            badge: 'Jingsuk & Jingiaishah',
+            steps: [
+              'Shong suk ha ka jaka kaba biang, dih um ne sha kaba syaid.',
+              'Peit bniah ia ki dur bad ki sngi kiba la leit.',
+              'Iathuh ia kano kano kaba wan ha ka mynsiem jong phi.',
+              'Ym don kano kano ka jingbakla — man ka kyntien ka long kaba kordor.'
+            ],
+            beginBtn: 'Sdang Jingialehkai 🌸'
+          },
+          reminiscence: {
+            sectionTitle: 'Kynmaw ia ki Sngi kiba Thiang',
+            badge: 'Reminiscence Therapy',
+            caption: 'Dih sha step ha phyllaw — ka jingsuk bad jingieid',
+            prompt: 'Kane ka dur ka pynkynmaw mo ia kano kano ka step ba phi dih sha ryngkat bad kiba ieid?',
+            hint: 'Kumno ka sma, ka jingsngew, ne ka khmat jong uba phi ieid ka wan paw?',
+            label: 'Thoh ia kaba phi kynmaw hangne:',
+            placeholder: 'Thoh ia ka jingkynmaw jong phi hangne...',
+            btnVoice: 'Kren da ka Ktien 🎙️',
+            btnSave: 'Kynshew 💾',
+            btnPrev: '← Kaba Mynshuwa',
+            btnNext: 'Kaba Bud →',
+            toastSaved: 'La kynshew suk ia ka jingkynmaw jong phi!'
+          },
+          footer: 'SmritiCare — Ka jingkynmaw bad jingieid kan sah kaba thiang ha man la ka sngi.'
+        },
+
+        /* ------------------------------------------------------------
+           GARO (A·chik Ku·sik) — Meghalaya
+           ------------------------------------------------------------ */
+        grt: {
+          code: 'en-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Lora', 'Georgia', serif",
+          fontFamilyBody: "'Merriweather', 'Georgia', serif",
+          brandName: 'SmritiCare',
+          brandTagline: 'An·tang Ku·siko Ka·saaniko Man·ani',
+          nav: { home: 'A·bachenggipa', pattern: 'Kalgipa', memory: 'Gisik Ra·ani', family: 'Nokdang Portal' },
+          langSelectorTitle: 'Ku·sikko Seokbo / Choose Language:',
+          hero: {
+            subtext: 'Na·simang ka·saa aro chel·chakani gisepo donga. Da·alni sal kusi aro tom·tome re·angchina.',
+            reassurance: 'Na·a chel·chaka gnang aro ching sakantiyan nang·ko ka·saa'
+          },
+          timeOfDayGreetings: {
+            morning: { greeting: 'Namgipa Pring', period: 'Pring · Seng·on' },
+            afternoon: { greeting: 'Namgipa Sal', period: 'Saljatchi' },
+            evening: { greeting: 'Namgipa Attam', period: 'Attam' },
+            night: { greeting: 'Namgipa Wal', period: 'Wal · Tusiani' }
+          },
+          orientationTags: { timeTag: 'Da·alni Samay', dateTag: 'Sal aro Tarik' },
+          days: ['Robibar', 'Sombar', 'Mongolbar', 'Budbar', 'Brihaspotibar', 'Sukrobar', 'Sonibar'],
+          months: ['Ja·siwek', 'Ja·aweng', 'Chabok', 'Sajek', 'Ja·krik', 'Mrik', 'Jada', 'Ja·teng', 'Ja·sok', 'Ja·kol', 'Ja·si', 'Ja·ong'],
+          numerals: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+          voiceButton: 'Knachakbo 🔊',
+          voiceGreetingTemplate: function (g, d, dt, m, y, t, p) {
+            return g + '. Da·al ' + d + ', ' + dt + ' ' + m + ' ' + y + '. Samay ' + t + ' ' + p + '. Na·a chel·chaka aro tom·tome donga.';
+          },
+          instructions: {
+            title: 'Kusi ong·atgipa aro Ka·singipa Kal·ani',
+            badge: 'Tom·tomanirang',
+            steps: [
+              'Kusio asonge cha ba chi ding·adiko cha·bo.',
+              'Mikkango noksarang aro gitcham salrangko nibo.',
+              'Gisiko noksamiting gita aganbo.',
+              'Maming neng·nikanirang gri — nang·ni aganani gamchatbegipa ong·a.'
+            ],
+            beginBtn: 'Kal·na A·bachengbo 🌸'
+          },
+          reminiscence: {
+            sectionTitle: 'Gisik Ra·atani — Bilsini Salrang',
+            badge: 'Therapy',
+            caption: 'Pringo cha ringani — ka·saani aro tom·tomanini somoy',
+            prompt: 'Ia noksako nion pringo cha ringgimin salrangko gisik ra·atama? Sa·baksa ringna namnika?',
+            hint: 'Mikkron chipen chanchibo. Maming se·engani ba bimang gisiko napaia mo?',
+            label: 'Nang·ni gisik ra·aniko iano sebo:',
+            placeholder: 'Gisiko man·ako iano sebo...',
+            btnVoice: 'Ku·siko Aganbo 🎙️',
+            btnSave: 'Rakkibo 💾',
+            btnPrev: '← Gitcham',
+            btnNext: 'Balgipa →',
+            toastSaved: 'Gisik ra·aniko kusion rakkiaha!'
+          },
+          footer: 'SmritiCare — Ka·saa aro chel·chakani salantin dongkamchina.'
+        },
+
+        /* ------------------------------------------------------------
+           MIZO (Mizo ṭawng) — Mizoram
+           ------------------------------------------------------------ */
+        lus: {
+          code: 'en-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Lora', 'Georgia', serif",
+          fontFamilyBody: "'Merriweather', 'Georgia', serif",
+          brandName: 'SmritiCare',
+          brandTagline: 'Mahni Ṭawng ngeia Inenkawlna',
+          nav: { home: 'Kual Hmasa', pattern: 'Infiamna', memory: 'Hriatrengna', family: 'Chhungkua' },
+          langSelectorTitle: 'Ṭawng Thlang Rawh / Choose Language:',
+          hero: {
+            subtext: 'Hlauhthawn tur a awm lo, hmangaihna karah i awm e. Vawiin ni chu nuam takin hmang rawh le.',
+            reassurance: 'I him tawk a, kan za vaiin kan hmangaih che a ni'
+          },
+          timeOfDayGreetings: {
+            morning: { greeting: 'Chibai Zing Nuam', period: 'Zing Lam · Morning' },
+            afternoon: { greeting: 'Chibai Chhun Nuam', period: 'Chhun Lam' },
+            evening: { greeting: 'Chibai Tlai Nuam', period: 'Tlai Lam' },
+            night: { greeting: 'Mangṭha Muthuai Rawh', period: 'Zan Lam' }
+          },
+          orientationTags: { timeTag: 'Sana / Hun', dateTag: 'Ni leh Ni thla' },
+          days: ['Chawlhni', 'Thawhṭanni', 'Thawhlehni', 'Nilaini', 'Ningani', 'Zirtawpni', 'Inrinni'],
+          months: ['Pawlkut thla', 'Ramtuk thla', 'Vau thla', 'Ṭau thla', 'Ṭhal thla', 'Nikir thla', 'Vawkhniakzawn thla', 'Thitin thla', 'Mimkut thla', 'Khuangchawi thla', 'Sahmulphah thla', 'Pawltlak thla'],
+          numerals: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+          voiceButton: 'Chibai Ngaithla Rawh 🔊',
+          voiceGreetingTemplate: function (g, d, dt, m, y, t, p) {
+            return g + '. Vawiin hi ' + d + ', ' + dt + ' ' + m + ' ' + y + ' a ni e. Sana chu ' + t + ' ' + p + ' a ni. I him a, kan hmangaih che.';
+          },
+          instructions: {
+            title: 'Hahdamthlak leh Rilru Chawlhkarna',
+            badge: 'Hahdamna & Dawhtheihna',
+            steps: [
+              'Dam tein ṭhu la, thingpui lum emaw tui emaw in rawh.',
+              'I hma a thlalak leh hun hlu te hi uluk takin en rawh.',
+              'I rilru a thil lo lut apiang chu zalen takin sawi chhuak rawh.',
+              'Hmanhmawh a ngai lo — i ngaihtuahna zawng zawng a hlu vek e.'
+            ],
+            beginBtn: 'Bultan Rawh 🌸'
+          },
+          reminiscence: {
+            sectionTitle: 'Hriatrengna Hlu — Hun Kaltawh',
+            badge: 'Reminiscence Therapy',
+            caption: 'Verandah-a zing thingpui inho lai — inremna leh hmangaihna',
+            prompt: 'He thlalak hian tu emaw nena zing thingpui in dun lai a ti hrechhuak che em?',
+            hint: 'Mit chhing la han ngaihtuah vang vang teh. Rimtui emaw hmel duhawm emaw lo lang a awm em?',
+            label: 'I thil hriatreng te hetah hian ziak rawh:',
+            placeholder: 'Hetah hian i ngaihtuahna ziak rawh...',
+            btnVoice: 'Ṭawngin Sawi Rawh 🎙️',
+            btnSave: 'Vawng ṭha Rawh 💾',
+            btnPrev: '← A Hmasa',
+            btnNext: 'A Dawt →',
+            toastSaved: 'I hriatrengna chu hmangaihna nen vawnṭhat a ni e!'
+          },
+          footer: 'SmritiCare — Hmangaihna leh enkawlna chu nitin i kiangah a awm reng e.'
+        },
+
+        /* ------------------------------------------------------------
+           NAGAMESE (Nagaland Lingua)
+           ------------------------------------------------------------ */
+        nag: {
+          code: 'en-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Lora', 'Georgia', serif",
+          fontFamilyBody: "'Merriweather', 'Georgia', serif",
+          brandName: 'SmritiCare',
+          brandTagline: 'Apun laga bhasha te morom aro sewa',
+          nav: { home: 'Ghar', pattern: 'Game', memory: 'Monpora', family: 'Parivar' },
+          langSelectorTitle: 'Bhasha basibi / Choose Language:',
+          hero: {
+            subtext: 'Apun laga apon manu khan logote surakshit ase. Aji laga din bhal thakibi.',
+            reassurance: 'Apun pura bhal pora ase aru sob apun ke morom kore'
+          },
+          timeOfDayGreetings: {
+            morning: { greeting: 'Bhal Puzha', period: 'Puzha time' },
+            afternoon: { greeting: 'Bhal Dupor', period: 'Dupor time' },
+            evening: { greeting: 'Bhal Beli', period: 'Beli time' },
+            night: { greeting: 'Bhal Rati', period: 'Rati time' }
+          },
+          orientationTags: { timeTag: 'Etiya laga Time', dateTag: 'Aji laga Din aro Tarikh' },
+          days: ['Deobar', 'Sombar', 'Mongolbar', 'Budhbar', 'Brihaspotibar', 'Sukrobar', 'Sonibar'],
+          months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+          numerals: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+          voiceButton: 'Huni lobi 🔊',
+          voiceGreetingTemplate: function (g, d, dt, m, y, t, p) {
+            return g + '. Aji ' + d + ', ' + dt + ' ' + m + ' ' + y + ' ase. Time ' + t + ' ' + p + ' ase. Apun pura surakshit ase.';
+          },
+          instructions: {
+            title: 'Aaste mon bhal koribole khela',
+            badge: 'Shanti & Aram',
+            steps: [
+              'Aram se bohibi, gorum cha khan khabi.',
+              'Mano te thaka photo khan bhal pora sabhi.',
+              'Apun laga mon te kiba purana kotha ahile kobo.',
+              'Kiba juldi nai — apun laga monpora sob kimti ase.'
+            ],
+            beginBtn: 'Khela shuru koribi 🌸'
+          },
+          reminiscence: {
+            sectionTitle: 'Purana Kotha Mon Kora',
+            badge: 'Memory Therapy',
+            caption: 'Biramda te puzha cha khowa — bhal aro shanti time',
+            prompt: 'Iya photo sai kene purana din te puzha cha khowa mon pore na? Kun logote cha khabole bhal paise?',
+            hint: 'Sokhu bondo kori kene bhabibi. Kiba mehek ba chehra mon porise na?',
+            label: 'Apun laga mon laga kotha iya te likhibi:',
+            placeholder: 'Iya te likhibi...',
+            btnVoice: 'Muk pora kobi 🎙️',
+            btnSave: 'Bhal pora rakhibi 💾',
+            btnPrev: '← Pishe laga',
+            btnNext: 'Agay laga →',
+            toastSaved: 'Apun laga kotha bhal pora rakhise!'
+          },
+          footer: 'SmritiCare — Apun khan sob somoy te morom aru sewa te ase.'
+        },
+
+        /* ------------------------------------------------------------
+           ARUNACHALI (Arunachal Pradesh)
+           ------------------------------------------------------------ */
+        arn: {
+          code: 'hi-IN',
+          dir: 'ltr',
+          fontFamilySerif: "'Noto Serif Devanagari', 'Georgia', serif",
+          fontFamilyBody: "'Noto Serif Devanagari', 'Georgia', serif",
+          brandName: 'स्मृति सेवा',
+          brandTagline: 'अरुणाचल प्रदेश — अपनत्व और देखभाल',
+          nav: { home: 'मुख्य पृष्ठ', pattern: 'पैटर्न खेल', memory: 'यादें', family: 'परिवार' },
+          langSelectorTitle: 'भाषा चुनिए / Choose Language:',
+          hero: {
+            subtext: 'आप अपनों के बीच बिल्कुल सुरक्षित और आदर के साथ हैं। आज का दिन शांति भरा हो।',
+            reassurance: 'आप पूरी तरह सुरक्षित हैं और सब आपसे बहुत स्नेह करते हैं'
+          },
+          timeOfDayGreetings: {
+            morning: { greeting: 'शुभ प्रभात', period: 'सुबह का समय' },
+            afternoon: { greeting: 'शुभ दोपहर', period: 'दोपहर का समय' },
+            evening: { greeting: 'शुभ संध्या', period: 'शाम का समय' },
+            night: { greeting: 'शुभ रात्रि', period: 'रात का समय' }
+          },
+          orientationTags: { timeTag: 'अभी का समय', dateTag: 'आज का दिन और तारीख' },
+          days: ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'],
+          months: ['जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितम्बर', 'अक्टूबर', 'नवम्बर', 'दिसम्बर'],
+          numerals: ['०', '१', '२', '३', '৪', '৫', '৬', '৭', '৮', '৯'],
+          voiceButton: 'सुनिए 🔊',
+          voiceGreetingTemplate: function (g, d, dt, m, y, t, p) {
+            return g + '। आज ' + d + ', ' + dt + ' ' + m + ' ' + y + ' है। समय ' + t + ' ' + p + ' है। आप बिल्कुल सुरक्षित हैं।';
+          },
+          instructions: {
+            title: 'सरल और शांतिपूर्ण मनन खेल',
+            badge: 'शांति और धैर्य',
+            steps: [
+              'आराम से बैठिए, गर्म चाय या पानी साथ रखिए।',
+              'सामने दी गई पुरानी तस्वीरों को ध्यान से देखिए।',
+              'मन में जो भी मधुर यादें आएं, उन्हें साझा कीजिए।',
+              'कोई जल्दी नहीं है — आपकी हर याद अनमोल है।'
+            ],
+            beginBtn: 'शुरू करें 🌸'
+          },
+          reminiscence: {
+            sectionTitle: 'स्मृति स्मरण — सुनहरे पल',
+            badge: 'यादों की चिकित्सा',
+            caption: 'बरामदे में सुबह की चाय — शांति और अपनत्व का पल',
+            prompt: 'क्या इस तस्वीर को देखकर सुबह की चाय की याद आती है? आप किसके साथ चाय पीना पसंद करते थे?',
+            hint: 'आंखें बंद करके सोचिए। क्या कोई जानी-पहचानी खुशबू या चेहरा याद आ रहा है?',
+            label: 'अपनी यादें यहाँ लिखें:',
+            placeholder: 'अपनी यादें यहाँ लिखिए...',
+            btnVoice: 'बोलकर बताएं 🎙️',
+            btnSave: 'सहेजें 💾',
+            btnPrev: '← पिछली याद',
+            btnNext: 'अगली याद →',
+            toastSaved: 'आपकी याद बहुत आदर के साथ सहेज ली गई है!'
+          },
+          footer: 'स्मृति सेवा — अपनापन, आदर और देखभाल हर पल आपके साथ।'
+        },
+      };
+
+      /* ============================================================
+         STATE & DOM REFERENCES
+         ============================================================ */
+      var currentLang = 'bn'; // Bengali by default
+
+      var brandName          = document.getElementById('brandName');
+      var brandTagline       = document.getElementById('brandTagline');
+      var navHome            = document.getElementById('navHome');
+      var navPattern         = document.getElementById('navPattern');
+      var navMemory          = document.getElementById('navMemory');
+      var navFamily          = document.getElementById('navFamily');
+
+      var langSelectTitle    = document.getElementById('langSelectTitle');
+      var langButtons        = document.querySelectorAll('.btn-lang');
+
+      var heroGreeting       = document.getElementById('heroGreeting');
+      var heroSubtext        = document.getElementById('heroSubtext');
+      var reassuranceText    = document.getElementById('reassuranceText');
+
+      var orientTimeTag      = document.getElementById('orientTimeTag');
+      var orientPeriodName   = document.getElementById('orientPeriodName');
+      var orientClockDisplay = document.getElementById('orientClockDisplay');
+      var orientDateTag      = document.getElementById('orientDateTag');
+      var orientDayName      = document.getElementById('orientDayName');
+      var orientFullDate     = document.getElementById('orientFullDate');
+
+      var btnVoiceRead       = document.getElementById('btnVoiceRead');
+      var voiceButtonLabel   = document.getElementById('voiceButtonLabel');
+      var voiceIcon          = document.getElementById('voiceIcon');
+
+      var instructionsHeader = document.getElementById('instructionsHeader');
+      var instrTitle         = document.getElementById('instrTitle');
+      var instrBadge         = document.getElementById('instrBadge');
+      var instructionsList   = document.getElementById('instructionsList');
+      var btnBeginLabel      = document.getElementById('btnBeginLabel');
+
+      var recallSectionTitle = document.getElementById('recallSectionTitle');
+      var reminiscenceBadge  = document.getElementById('reminiscenceBadge');
+      var recallPhotoCaption = document.getElementById('recallPhotoCaption');
+      var recallPromptText   = document.getElementById('recallPromptText');
+      var recallHintText     = document.getElementById('recallHintText');
+      var responseBoxLabel   = document.getElementById('responseBoxLabel');
+      var responseBox        = document.getElementById('responseBox');
+      var btnVoiceInputLabel = document.getElementById('btnVoiceInputLabel');
+      var btnSaveLabel       = document.getElementById('btnSaveLabel');
+      var btnPrevLabel       = document.getElementById('btnPrevLabel');
+      var btnNextLabel       = document.getElementById('btnNextLabel');
+
+      var btnSaveMemory      = document.getElementById('btnSaveMemory');
+      var btnVoiceInput      = document.getElementById('btnVoiceInput');
+      var btnPrevMemory      = document.getElementById('btnPrevMemory');
+      var btnNextMemory      = document.getElementById('btnNextMemory');
+
+      var toastBox           = document.getElementById('toastBox');
+      var toastMsgText       = document.getElementById('toastMsgText');
+      var footerText         = document.getElementById('footerText');
+
+      var btnFontNorm        = document.getElementById('btnFontNorm');
+      var btnFontLg          = document.getElementById('btnFontLg');
+      var btnFontXl          = document.getElementById('btnFontXl');
+      var btnContrast        = document.getElementById('btnContrast');
+
+      /* Helper: Convert number string to regional numerals */
+      function toRegionalDigits(numStr, numeralsArray) {
+        if (!numeralsArray || numeralsArray.length < 10) return numStr;
+        return String(numStr).replace(/[0-9]/g, function (d) {
+          return numeralsArray[parseInt(d, 10)];
+        });
+      }
+
+      /* ============================================================
+         APPLY REGIONAL LANGUAGE
+         Updates all DOM elements with the selected language pack
+         ============================================================ */
+      function applyLanguage(langKey) {
+        var pack = LANGUAGE_PACKS[langKey] || LANGUAGE_PACKS.bn;
+        currentLang = langKey;
+        document.documentElement.lang = pack.code.split('-')[0];
+
+        // Apply regional fonts
+        document.documentElement.style.setProperty('--font-serif', pack.fontFamilySerif);
+        document.documentElement.style.setProperty('--font-body', pack.fontFamilyBody);
+
+        // Header & Nav
+        brandName.textContent    = pack.brandName;
+        brandTagline.textContent = pack.brandTagline;
+        navHome.textContent      = pack.nav.home;
+        navPattern.textContent   = pack.nav.pattern;
+        navMemory.textContent    = pack.nav.memory;
+        navFamily.textContent    = pack.nav.family;
+
+        langSelectTitle.textContent = pack.langSelectorTitle;
+
+        // Hero
+        heroSubtext.textContent     = pack.hero.subtext;
+        reassuranceText.textContent = pack.hero.reassurance;
+
+        // Orientation Labels
+        orientTimeTag.textContent   = pack.orientationTags.timeTag;
+        orientDateTag.textContent   = pack.orientationTags.dateTag;
+
+        // Instructions
+        instrTitle.textContent      = pack.instructions.title;
+        instrBadge.textContent      = pack.instructions.badge;
+        btnBeginLabel.textContent   = pack.instructions.beginBtn;
+
+        instructionsList.innerHTML = '';
+        pack.instructions.steps.forEach(function (step, i) {
+          var li = document.createElement('li');
+          li.className = 'instruction-item';
+          var bulletNum = toRegionalDigits(String(i + 1), pack.numerals);
+          li.innerHTML = '<span class="step-number-bullet">' + bulletNum + '</span><span>' + step + '</span>';
+          instructionsList.appendChild(li);
+        });
+
+        // Reminiscence Prompt & Buttons
+        recallSectionTitle.textContent = pack.reminiscence.sectionTitle;
+        reminiscenceBadge.textContent  = pack.reminiscence.badge;
+        recallPhotoCaption.textContent = pack.reminiscence.caption;
+        recallPromptText.textContent   = pack.reminiscence.prompt;
+        recallHintText.textContent     = pack.reminiscence.hint;
+        responseBoxLabel.textContent   = pack.reminiscence.label;
+        responseBox.placeholder       = pack.reminiscence.placeholder;
+
+        btnVoiceInputLabel.textContent = pack.reminiscence.btnVoice;
+        btnSaveLabel.textContent       = pack.reminiscence.btnSave;
+        btnPrevLabel.textContent       = pack.reminiscence.btnPrev;
+        btnNextLabel.textContent       = pack.reminiscence.btnNext;
+
+        voiceButtonLabel.textContent   = pack.voiceButton;
+        footerText.textContent         = pack.footer;
+
+        // Update active class on language buttons
+        langButtons.forEach(function (btn) {
+          var isActive = btn.getAttribute('data-lang') === langKey;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+        });
+
+        // Re-render live date and clock in new regional format
+        updateRegionalClockAndDate();
+      }
+
+      /* ============================================================
+         LIVE CLOCK & DATE IN REGIONAL FORMAT
+         ============================================================ */
+      var currentSpokenText = '';
+
+      function updateRegionalClockAndDate() {
+        var pack = LANGUAGE_PACKS[currentLang] || LANGUAGE_PACKS.bn;
+        var now = new Date();
+        var hours = now.getHours();
+        var mins = now.getMinutes();
+
+        // Determine phase of day
+        var phaseKey = 'morning';
+        if (hours >= 12 && hours < 16) {
+          phaseKey = 'afternoon';
+        } else if (hours >= 16 && hours < 20) {
+          phaseKey = 'evening';
+        } else if (hours >= 20 || hours < 5) {
+          phaseKey = 'night';
+        }
+
+        var greetingData = pack.timeOfDayGreetings[phaseKey];
+        heroGreeting.textContent     = greetingData.greeting;
+        orientPeriodName.textContent = greetingData.period;
+
+        // 12-hour format
+        var h12 = hours % 12 === 0 ? 12 : hours % 12;
+        var mm = mins < 10 ? '0' + mins : '' + mins;
+        var formattedTime = toRegionalDigits(h12 + ':' + mm, pack.numerals);
+        orientClockDisplay.textContent = formattedTime;
+
+        // Day & Month
+        var dayName = pack.days[now.getDay()];
+        var monthName = pack.months[now.getMonth()];
+        var dateNum = toRegionalDigits(String(now.getDate()), pack.numerals);
+        var yearNum = toRegionalDigits(String(now.getFullYear()), pack.numerals);
+
+        orientDayName.textContent  = dayName;
+        orientFullDate.textContent = dateNum + ' ' + monthName + ' ' + yearNum;
+
+        // Store spoken text for Voice synthesis
+        currentSpokenText = pack.voiceGreetingTemplate(
+          greetingData.greeting,
+          dayName,
+          dateNum,
+          monthName,
+          yearNum,
+          formattedTime,
+          greetingData.period
+        );
+      }
+
+      // Initial update & 1-second interval
+      updateRegionalClockAndDate();
+      setInterval(updateRegionalClockAndDate, 1000);
+
+      /* ============================================================
+         LANGUAGE SWITCHER EVENT LISTENERS
+         ============================================================ */
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-lang');
+          applyLanguage(selected);
+          showToast('ভাষা পরিবর্তন সফল হয়েছে / Language switched!');
+        });
+      });
+
+      /* ============================================================
+         VOICE READ-ALOUD (SPEECH SYNTHESIS)
+         Selects appropriate regional voice (e.g. bn-IN, hi-IN, etc.)
+         ============================================================ */
+      var isSpeaking = false;
+      function speakGreeting() {
+        if (!('speechSynthesis' in window)) {
+          alert('Speech synthesis is not supported on this browser.');
+          return;
+        }
+
+        if (isSpeaking) {
+          window.speechSynthesis.cancel();
+          stopSpeakingUI();
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        var pack = LANGUAGE_PACKS[currentLang] || LANGUAGE_PACKS.bn;
+        var utt = new SpeechSynthesisUtterance(currentSpokenText);
+        utt.lang = pack.code;
+        utt.rate = 0.85; // Slightly slower for elderly comprehension
+
+        var voices = window.speechSynthesis.getVoices();
+        var match = voices.find(function (v) {
+          return v.lang.startsWith(pack.code.split('-')[0]);
+        });
+        if (match) utt.voice = match;
+
+        utt.onstart = function () {
+          isSpeaking = true;
+          btnVoiceRead.classList.add('speaking');
+          voiceIcon.textContent = '⏸';
+        };
+
+        utt.onend = stopSpeakingUI;
+        utt.onerror = stopSpeakingUI;
+
+        window.speechSynthesis.speak(utt);
+      }
+
+      function stopSpeakingUI() {
+        isSpeaking = false;
+        btnVoiceRead.classList.remove('speaking');
+        voiceIcon.textContent = '🔊';
+      }
+
+      btnVoiceRead.addEventListener('click', speakGreeting);
+
+      /* ============================================================
+         TOAST FEEDBACK HELPER
+         ============================================================ */
+      var toastTimeout;
+      function showToast(msg) {
+        toastMsgText.textContent = msg;
+        toastBox.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          toastBox.classList.remove('show');
+        }, 3500);
+      }
+
+      /* ============================================================
+         MEMORY ACTIONS (Save, Voice input stub, Next/Prev)
+         ============================================================ */
+      btnSaveMemory.addEventListener('click', function () {
+        var pack = LANGUAGE_PACKS[currentLang] || LANGUAGE_PACKS.bn;
+        showToast(pack.reminiscence.toastSaved);
+      });
+
+      var isVoiceRecording = false;
+      btnVoiceInput.addEventListener('click', function () {
+        if (!isVoiceRecording) {
+          isVoiceRecording = true;
+          btnVoiceInputLabel.textContent = 'শুনছি... ⏹';
+          btnVoiceInput.style.background = '#FFE8E8';
+          btnVoiceInput.style.color = '#C53030';
+          btnVoiceInput.style.borderColor = '#E53E3E';
+        } else {
+          isVoiceRecording = false;
+          var pack = LANGUAGE_PACKS[currentLang] || LANGUAGE_PACKS.bn;
+          btnVoiceInputLabel.textContent = pack.reminiscence.btnVoice;
+          btnVoiceInput.style.background = '';
+          btnVoiceInput.style.color = '';
+          btnVoiceInput.style.borderColor = '';
+          showToast('স্মৃতি নথিভুক্ত হয়েছে ✓');
+        }
+      });
+
+      // Sample memory photo toggle for Next/Prev
+      var samplePhotos = [
+        { src: 'images/family_tea.jpg', caption: 'সকালের বারান্দায় চায়ের আড্ডা — শান্তি ও ভালোবাসার মুহূর্ত' },
+        { src: 'images/family_gathering.jpg', caption: 'পারিবারিক মিলনমেলা — সকলের সাথে একান্তে কাটানো আনন্দঘন মুহূর্ত' },
+        { src: 'images/garden_morning.jpg', caption: 'ভোরের বাগান — শান্ত বাতাস ও প্রস্ফুটিত ফুল' },
+        { src: 'images/family_celebration.jpg', caption: 'উৎসব ও হাসি — ভালোবাসার স্মৃতি' }
+      ];
+      var currentPhotoIdx = 0;
+
+      function updatePhoto(idx) {
+        currentPhotoIdx = (idx + samplePhotos.length) % samplePhotos.length;
+        var p = samplePhotos[currentPhotoIdx];
+        document.getElementById('recallPhoto').src = p.src;
+        recallPhotoCaption.textContent = p.caption;
+      }
+
+      btnNextMemory.addEventListener('click', function () {
+        updatePhoto(currentPhotoIdx + 1);
+      });
+
+      btnPrevMemory.addEventListener('click', function () {
+        updatePhoto(currentPhotoIdx - 1);
+      });
+
+      /* ============================================================
+         ACCESSIBILITY (Font Sizing & High Contrast Mode)
+         ============================================================ */
+      function setFontSize(size) {
+        document.body.classList.remove('font-lg', 'font-xl');
+        btnFontNorm.classList.remove('active');
+        btnFontLg.classList.remove('active');
+        btnFontXl.classList.remove('active');
+
+        if (size === 'lg') {
+          document.body.classList.add('font-lg');
+          btnFontLg.classList.add('active');
+        } else if (size === 'xl') {
+          document.body.classList.add('font-xl');
+          btnFontXl.classList.add('active');
+        } else {
+          btnFontNorm.classList.add('active');
+        }
+      }
+
+      btnFontNorm.addEventListener('click', function () { setFontSize('normal'); });
+      btnFontLg.addEventListener('click', function () { setFontSize('lg'); });
+      btnFontXl.addEventListener('click', function () { setFontSize('xl'); });
+
+      btnContrast.addEventListener('click', function () {
+        var on = document.body.classList.toggle('high-contrast');
+        btnContrast.setAttribute('aria-pressed', on);
+        btnContrast.classList.toggle('active', on);
+      });
+
+      /* Initialize with URL query param ?lang=... or localStorage */
+      var initialLang = 'as';
+      try {
+        var urlParams = new URLSearchParams(window.location.search);
+        var urlLang = urlParams.get('lang');
+        var savedLang = localStorage.getItem('smriticare_preferred_language');
+        if (urlLang && LANGUAGE_PACKS[urlLang]) {
+          initialLang = urlLang;
+        } else if (savedLang && LANGUAGE_PACKS[savedLang]) {
+          initialLang = savedLang;
+        }
+      } catch (e) {}
+
+      applyLanguage(initialLang);
+
+    })();
+  </script>
+</body>
+</html>
