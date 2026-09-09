@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "sessions": {
+      "$patientId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "progress": {
+      "$patientId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "engagement": {
+      "$patientId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

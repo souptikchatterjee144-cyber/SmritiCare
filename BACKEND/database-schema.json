@@ -1,0 +1,53 @@
+{
+  "sessions": {
+    "patient_001": {
+      "date": "2026-09-09",
+      "gamesPlayed": 3,
+      "timeSpent": 1800,
+      "engagement": 0.85,
+      "lastGame": "reminiscence"
+    },
+    "patient_002": {
+      "date": "2026-09-09",
+      "gamesPlayed": 2,
+      "timeSpent": 900,
+      "engagement": 0.6,
+      "lastGame": "pattern-match"
+    }
+  },
+  "progress": {
+    "patient_001": {
+      "reminiscenceScore": 8.2,
+      "patternScore": 7.5,
+      "difficulty": "hard",
+      "adaptiveLevel": 3,
+      "lastUpdated": "2026-09-09T17:05:00Z"
+    },
+    "patient_002": {
+      "reminiscenceScore": 5.5,
+      "patternScore": 4.8,
+      "difficulty": "medium",
+      "adaptiveLevel": 2,
+      "lastUpdated": "2026-09-09T16:30:00Z"
+    }
+  },
+  "engagement": {
+    "patient_001": {
+      "dailyActivity": {
+        "2026-09-09": { "sessions": 3, "timeSpent": 1800, "score": 7.85 },
+        "2026-09-08": { "sessions": 2, "timeSpent": 1200, "score": 7.2 },
+        "2026-09-07": { "sessions": 4, "timeSpent": 2400, "score": 8.1 }
+      },
+      "weeklyTrend": [7.2, 7.5, 8.1, 7.85, 0, 0, 0],
+      "engagementLevel": "high"
+    },
+    "patient_002": {
+      "dailyActivity": {
+        "2026-09-09": { "sessions": 2, "timeSpent": 900, "score": 5.15 },
+        "2026-09-08": { "sessions": 1, "timeSpent": 600, "score": 4.9 }
+      },
+      "weeklyTrend": [4.9, 5.15, 0, 0, 0, 0, 0],
+      "engagementLevel": "moderate"
+    }
+  }
+}
