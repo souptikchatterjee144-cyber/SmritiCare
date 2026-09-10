@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "source": "functions"
+  },
   "database": {
     "rules": "database.rules.json",
     "instance": "smriticare-sc144-default-rtdb"

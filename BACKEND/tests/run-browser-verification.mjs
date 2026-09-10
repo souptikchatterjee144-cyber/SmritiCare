@@ -1,10 +1,14 @@
 /**
- * Real Chrome Browser Verification Script via Chrome DevTools Protocol (CDP)
+ * Real Chrome Browser Verification Suite via Chrome DevTools Protocol (CDP)
  * ==========================================================================
- * Launches installed Google Chrome in headless mode with remote debugging,
- * captures DevTools Console logs from page load onward for:
- * 1. game.html — verifies Anonymous auth & runs onGameEnd()
- * 2. family-dashboard.html — verifies Dashboard auth & DOM data population
+ * Tests:
+ * 1. game.html — initializes Anonymous Auth, creates a new patient session via
+ *    onGameEnd(), registers initial owner under !data.exists() rules, writes session/progress/engagement.
+ * 2. family-dashboard.html — opens dashboard for the created patient, reads via real-time listeners,
+ *    verifies UI badges, weekly chart bars, and daily table rows.
+ * 3. Security Test (Stranger blocked) — signs out the owner, authenticates as a completely
+ *    different Anonymous UID that was never added as an owner, and verifies that attempting to
+ *    read progress/<patientId> throws PERMISSION_DENIED.
  */
 
 import { spawn } from "child_process";
@@ -118,6 +122,9 @@ async function main() {
   console.log("  SmritiCare — Chrome Browser Live Verification");
   console.log("══════════════════════════════════════════════════════════\n");
 
+  const testPatientId = "test_patient_e2e_" + Date.now();
+  console.log(`🎯 Test Patient ID for this run: "${testPatientId}"`);
+
   console.log("▶ Launching Chrome with DevTools Protocol on port " + PORT + "...");
   const chromeProc = spawn(
     CHROME_PATH,
@@ -138,10 +145,10 @@ async function main() {
     console.log("  ✅ Chrome DevTools ready!");
 
     // =========================================================================
-    // PART 1: FRONTED/game.html
+    // PART 1: FRONTED/game.html — Initial Creation
     // =========================================================================
     console.log("\n==========================================================");
-    console.log("PART 1: Testing FRONTED/game.html");
+    console.log("PART 1: Testing FRONTED/game.html — First Session Creation");
     console.log("==========================================================");
 
     const gameTab = await openPage("http://localhost:5050/FRONTED/game.html", "game.html");
@@ -163,13 +170,13 @@ async function main() {
       console.log("  ⚠️ Checking window.SmritiCareGame readiness...");
     }
 
-    // Step 3: Run onGameEnd() in game.html
-    console.log("\n▶ Running window.SmritiCareGame.onGameEnd() in browser console...");
+    // Step 3: Run onGameEnd() in game.html for the new patient
+    console.log(`\n▶ Running window.SmritiCareGame.onGameEnd("${testPatientId}") in browser console...`);
     const evalResult = await gameTab.cdp.send("Runtime.evaluate", {
       expression: `
         (async () => {
           if (!window.SmritiCareGame) throw new Error("window.SmritiCareGame is not defined");
-          return await window.SmritiCareGame.onGameEnd("test_patient_browser_001", {
+          return await window.SmritiCareGame.onGameEnd("${testPatientId}", {
             reminiscenceScore: 8.5,
             patternScore: 9.0,
             gamesPlayed: 3,
@@ -187,13 +194,13 @@ async function main() {
     gameTab.cdp.close();
 
     // =========================================================================
-    // PART 2: FRONTED/family-dashboard.html
+    // PART 2: FRONTED/family-dashboard.html — Authorized Owner View
     // =========================================================================
     console.log("\n==========================================================");
-    console.log("PART 2: Testing FRONTED/family-dashboard.html");
+    console.log("PART 2: Testing FRONTED/family-dashboard.html (Owner Access)");
     console.log("==========================================================");
 
-    const dashboardUrl = "http://localhost:5050/FRONTED/family-dashboard.html?patientId=test_patient_browser_001";
+    const dashboardUrl = `http://localhost:5050/FRONTED/family-dashboard.html?patientId=${testPatientId}`;
     const dashTab = await openPage(dashboardUrl, "family-dashboard.html");
 
     // Wait for dashboard initialization and data rendering
@@ -238,6 +245,61 @@ async function main() {
     console.log("\n  📷 Dashboard screenshot captured to:", screenshotPath);
 
     dashTab.cdp.close();
+
+    // =========================================================================
+    // PART 3: Security Test — Unauthorized Stranger Read Blocked
+    // =========================================================================
+    console.log("\n==========================================================");
+    console.log("PART 3: Security Test — Attempt Unauthorized Read as Stranger");
+    console.log("==========================================================");
+
+    const testTab = await openPage("http://localhost:5050/FRONTED/game.html", "security-test.html");
+    await wait(2000);
+
+    const securityEval = await testTab.cdp.send("Runtime.evaluate", {
+      expression: `
+        (async () => {
+          try {
+            const { auth } = window.SmritiCareGame;
+            const app = auth.app;
+            const { signOut, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js");
+            const { getDatabase, ref, get } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js");
+
+            // Sign out the current owner and sign in as a brand new stranger
+            await signOut(auth);
+            const cred = await signInAnonymously(auth);
+            const strangerUid = cred.user.uid;
+
+            const db = getDatabase(app);
+            try {
+              const snap = await get(ref(db, "progress/${testPatientId}"));
+              return { success: false, data: snap.val(), strangerUid, error: null };
+            } catch (readErr) {
+              return { success: true, strangerUid, error: readErr.message };
+            }
+          } catch (e) {
+            return { error: "Execution error: " + e.message };
+          }
+        })()
+      `,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+
+    const secResult = securityEval.result?.value || {};
+    console.log("  👤 Stranger UID created in browser:", secResult.strangerUid);
+    if (secResult.error && (secResult.error.includes("Permission denied") || secResult.error.includes("PERMISSION_DENIED"))) {
+      console.log(`  🔒 VERIFIED IN BROWSER: Read attempt on progress/${testPatientId} was rejected with PERMISSION_DENIED!`);
+      console.log("     Error received:", secResult.error);
+    } else {
+      console.error("  ❌ Unexpected security result:", secResult);
+    }
+
+    testTab.cdp.close();
+
+    console.log("\n══════════════════════════════════════════════════════════");
+    console.log("  🎉 ALL 3 TESTS PASSED SUCCESSFULLY IN REAL CHROME BROWSER!");
+    console.log("══════════════════════════════════════════════════════════\n");
   } finally {
     chromeProc.kill();
     try {

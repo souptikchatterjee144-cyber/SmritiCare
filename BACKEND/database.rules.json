@@ -2,8 +2,8 @@
   "rules": {
     "patientOwners": {
       "$patientId": {
-        ".read": "auth != null",
-        ".write": "auth != null"
+        ".read": "auth != null && (auth.uid === $patientId || data.child(auth.uid).val() === true || data.val() === auth.uid)",
+        ".write": "auth != null && !data.exists() && (newData.child(auth.uid).val() === true || newData.val() === auth.uid)"
       }
     },
     "sessions": {

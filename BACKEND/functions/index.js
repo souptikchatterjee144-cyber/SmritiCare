@@ -337,6 +337,83 @@ app.get("/api/engagement-summary", async (req, res) => {
 });
 
 // ─────────────────────────────────────────────
+// ROUTE: POST /api/add-family-member
+// ─────────────────────────────────────────────
+/**
+ * Adds a new family member UID to a patient's authorized viewers (patientOwners).
+ * Protected: ONLY an EXISTING owner or the patient creator can authorize new members.
+ * Authentication: Strictly requires a valid Firebase ID token via Authorization: Bearer <token>.
+ *
+ * Headers:
+ *   Authorization: Bearer <Firebase_ID_Token>
+ *
+ * Request body:
+ * {
+ *   "patientId": "patient_001",
+ *   "newMemberUid": "family_member_uid_xyz"
+ * }
+ */
+app.post("/api/add-family-member", async (req, res) => {
+  try {
+    const { patientId, newMemberUid } = req.body;
+
+    if (!patientId || !newMemberUid) {
+      return res.status(400).json({ error: "patientId and newMemberUid are required" });
+    }
+
+    // 1. Enforce Firebase Auth ID token strictly from Authorization header
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({
+        error: "Unauthorized: Missing or malformed Authorization header. Expected 'Bearer <ID_TOKEN>'.",
+      });
+    }
+
+    const idToken = authHeader.split("Bearer ")[1].trim();
+    let callerUid;
+    try {
+      const decoded = await admin.auth().verifyIdToken(idToken);
+      callerUid = decoded.uid;
+    } catch (authError) {
+      return res.status(401).json({
+        error: "Unauthorized: Invalid or expired Firebase ID token.",
+        details: authError.message,
+      });
+    }
+
+    // 2. Verify caller is ALREADY an owner of this patientId
+    const ownerSnap = await db.ref(`patientOwners/${patientId}`).once("value");
+    const owners = ownerSnap.val();
+
+    const isOwner =
+      callerUid === patientId ||
+      (owners && (owners[callerUid] === true || owners === callerUid));
+
+    if (!isOwner) {
+      return res.status(403).json({
+        error: "Forbidden: Caller is not an existing owner of this patient.",
+        patientId,
+      });
+    }
+
+    // 3. Deliberately grant read/write access via Firebase Admin SDK
+    await db.ref(`patientOwners/${patientId}/${newMemberUid}`).set(true);
+
+    return res.status(200).json({
+      success: true,
+      message: `UID ${newMemberUid} successfully added as authorized family viewer for ${patientId}`,
+      patientId,
+      newMemberUid,
+      authorizedBy: callerUid,
+    });
+  } catch (error) {
+    console.error("add-family-member error:", error);
+    return res.status(500).json({ error: "Internal server error", details: error.message });
+  }
+});
+
+// ─────────────────────────────────────────────
 // Export as Firebase Cloud Function
 // ─────────────────────────────────────────────
 exports.api = functions.https.onRequest(app);
+

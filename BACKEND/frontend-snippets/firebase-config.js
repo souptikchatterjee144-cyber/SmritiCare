@@ -165,9 +165,13 @@ async function saveSession(patientId, sessionData) {
   const user = await ensureAuth();
   const effectivePatientId = patientId || user.uid;
 
-  // Register patient ownership mapping so security rules permit access
+  // On first session creation for a custom patientId, register creator as initial owner
   if (effectivePatientId !== user.uid) {
-    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+    try {
+      await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+    } catch {
+      // If already created, subsequent writes are rejected by !data.exists() rule; ignore and proceed.
+    }
   }
 
   const sessionDate = sessionData.date || new Date().toISOString().split("T")[0];
@@ -259,9 +263,6 @@ async function getProgress(patientId) {
   const user = await ensureAuth();
   const effectivePatientId = patientId || user.uid;
 
-  if (effectivePatientId !== user.uid) {
-    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
-  }
 
   const snap = await get(ref(db, `progress/${effectivePatientId}`));
   const raw  = snap.val();

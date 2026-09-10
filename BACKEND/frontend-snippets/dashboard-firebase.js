@@ -125,10 +125,6 @@ async function getEngagementSummary(patientId) {
   const user = await ensureAuth();
   const effectivePatientId = patientId || user.uid;
 
-  if (effectivePatientId !== user.uid) {
-    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
-  }
-
   const snap = await get(ref(db, `engagement/${effectivePatientId}`));
   const raw  = snap.val();
 
@@ -170,10 +166,6 @@ async function getProgress(patientId) {
   const user = await ensureAuth();
   const effectivePatientId = patientId || user.uid;
 
-  if (effectivePatientId !== user.uid) {
-    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
-  }
-
   const snap = await get(ref(db, `progress/${effectivePatientId}`));
   const raw  = snap.val();
 
@@ -211,10 +203,6 @@ function listenToProgress(patientId, callback) {
   ensureAuth().then(async (user) => {
     if (!active) return;
     const effectivePatientId = patientId || user.uid;
-
-    if (effectivePatientId !== user.uid) {
-      await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
-    }
 
     progressRef = ref(db, `progress/${effectivePatientId}`);
 
@@ -255,10 +243,6 @@ function listenToEngagement(patientId, callback) {
   ensureAuth().then(async (user) => {
     if (!active) return;
     const effectivePatientId = patientId || user.uid;
-
-    if (effectivePatientId !== user.uid) {
-      await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
-    }
 
     engagementRef = ref(db, `engagement/${effectivePatientId}`);
 
@@ -419,6 +403,32 @@ const urlParams = new URLSearchParams(window.location.search);
 const _patientId = urlParams.get("patientId") || null;
 initFamilyDashboard(_patientId);
 
+/**
+ * Deliberately authorize a new family member UID for a patient.
+ * Calls the Cloud Function endpoint with caller's verified Firebase ID token.
+ *
+ * @param {string} patientId
+ * @param {string} newMemberUid
+ * @returns {Promise<Object>}
+ */
+async function addFamilyMember(patientId, newMemberUid) {
+  const user = await ensureAuth();
+  const token = await user.getIdToken();
+  const res = await fetch("https://us-central1-smriticare-sc144.cloudfunctions.net/api/api/add-family-member", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify({ patientId, newMemberUid })
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error || "Failed to add family member");
+  }
+  return await res.json();
+}
+
 // ─── Exports ─────────────────────────────────────────────────────────────────
 export {
   auth,
@@ -428,6 +438,7 @@ export {
   listenToProgress,
   listenToEngagement,
   initFamilyDashboard,
+  addFamilyMember,
 };
 
 // ─── Auto-expose on window ───────────────────────────────────────────────────
@@ -439,4 +450,5 @@ window.SmritiCareDashboard = {
   listenToProgress,
   listenToEngagement,
   initFamilyDashboard,
+  addFamilyMember,
 };
