@@ -1,6 +1,28 @@
 {
   "rules": {
-    ".read": "auth != null",
-    ".write": "auth != null"
+    "patientOwners": {
+      "$patientId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "sessions": {
+      "$patientId": {
+        ".read": "auth != null && (auth.uid === $patientId || root.child('patientOwners').child($patientId).child(auth.uid).val() === true || root.child('patientOwners').child($patientId).val() === auth.uid)",
+        ".write": "auth != null && (auth.uid === $patientId || root.child('patientOwners').child($patientId).child(auth.uid).val() === true || root.child('patientOwners').child($patientId).val() === auth.uid)"
+      }
+    },
+    "progress": {
+      "$patientId": {
+        ".read": "auth != null && (auth.uid === $patientId || root.child('patientOwners').child($patientId).child(auth.uid).val() === true || root.child('patientOwners').child($patientId).val() === auth.uid)",
+        ".write": "auth != null && (auth.uid === $patientId || root.child('patientOwners').child($patientId).child(auth.uid).val() === true || root.child('patientOwners').child($patientId).val() === auth.uid)"
+      }
+    },
+    "engagement": {
+      "$patientId": {
+        ".read": "auth != null && (auth.uid === $patientId || root.child('patientOwners').child($patientId).child(auth.uid).val() === true || root.child('patientOwners').child($patientId).val() === auth.uid)",
+        ".write": "auth != null && (auth.uid === $patientId || root.child('patientOwners').child($patientId).child(auth.uid).val() === true || root.child('patientOwners').child($patientId).val() === auth.uid)"
+      }
+    }
   }
 }

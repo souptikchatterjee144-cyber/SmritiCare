@@ -84,12 +84,41 @@ async function getBrowserWsUrl() {
   throw new Error("Failed to connect to Chrome DevTools port");
 }
 
+async function openPage(url, pageName) {
+  console.log(`\n▶ Opening new tab for ${pageName}: ${url}`);
+  const targetRes = await fetch(`http://127.0.0.1:${PORT}/json/new?${encodeURIComponent(url)}`, { method: "PUT" });
+  const target = await targetRes.json();
+  const cdp = new CDPClient(target.webSocketDebuggerUrl);
+  await cdp.connect();
+
+  const logs = [];
+  cdp.onEvent((method, params) => {
+    if (method === "Runtime.consoleAPICalled") {
+      const text = params.args
+        .map((a) => (a.value !== undefined ? String(a.value) : a.description || JSON.stringify(a)))
+        .join(" ");
+      logs.push(`[${params.type.toUpperCase()}] ${text}`);
+      console.log(`  [Console] ${text}`);
+    } else if (method === "Runtime.exceptionThrown") {
+      const text = params.exceptionDetails.text + " " + (params.exceptionDetails.exception?.description || "");
+      logs.push(`[EXCEPTION] ${text}`);
+      console.log(`  [Exception] ${text}`);
+    }
+  });
+
+  await cdp.send("Page.enable");
+  await cdp.send("Runtime.enable");
+  await cdp.send("Console.enable");
+
+  return { cdp, logs, targetId: target.id };
+}
+
 async function main() {
   console.log("══════════════════════════════════════════════════════════");
   console.log("  SmritiCare — Chrome Browser Live Verification");
   console.log("══════════════════════════════════════════════════════════\n");
 
-  console.log("▶ Launching Chrome with DevTools Protocol...");
+  console.log("▶ Launching Chrome with DevTools Protocol on port " + PORT + "...");
   const chromeProc = spawn(
     CHROME_PATH,
     [
@@ -105,16 +134,8 @@ async function main() {
   );
 
   try {
-    const wsUrl = await getBrowserWsUrl();
-    console.log("  ✅ Chrome DevTools connected:", wsUrl);
-
-    const cdp = new CDPClient(wsUrl);
-    await cdp.connect();
-
-    // Enable domains before navigation
-    await cdp.send("Page.enable");
-    await cdp.send("Runtime.enable");
-    await cdp.send("Console.enable");
+    await getBrowserWsUrl();
+    console.log("  ✅ Chrome DevTools ready!");
 
     // =========================================================================
     // PART 1: FRONTED/game.html
@@ -123,28 +144,13 @@ async function main() {
     console.log("PART 1: Testing FRONTED/game.html");
     console.log("==========================================================");
 
-    const gameLogs = [];
-    const gameListener = (method, params) => {
-      if (method === "Runtime.consoleAPICalled") {
-        const text = params.args.map((a) => a.value || a.description || "").join(" ");
-        gameLogs.push(`[${params.type.toUpperCase()}] ${text}`);
-        console.log(`  [Console] ${text}`);
-      } else if (method === "Runtime.exceptionThrown") {
-        const text = params.exceptionDetails.text + " " + (params.exceptionDetails.exception?.description || "");
-        gameLogs.push(`[EXCEPTION] ${text}`);
-        console.log(`  [Exception] ${text}`);
-      }
-    };
-    cdp.onEvent(gameListener);
+    const gameTab = await openPage("http://localhost:5050/FRONTED/game.html", "game.html");
 
-    console.log("▶ Navigating to http://localhost:5050/FRONTED/game.html...");
-    await cdp.send("Page.navigate", { url: "http://localhost:5050/FRONTED/game.html" });
-
-    // Wait for anonymous auth log or 5 seconds
+    // Wait for anonymous auth log
     console.log("▶ Waiting for page load and Anonymous Auth initialization...");
     let authFound = false;
-    for (let i = 0; i < 30; i++) {
-      if (gameLogs.some((l) => l.includes("Anonymous auth active"))) {
+    for (let i = 0; i < 40; i++) {
+      if (gameTab.logs.some((l) => l.includes("Anonymous auth active"))) {
         authFound = true;
         break;
       }
@@ -154,20 +160,23 @@ async function main() {
     if (authFound) {
       console.log("  ✅ Anonymous auth confirmed in browser console!");
     } else {
-      console.log("  ⚠️ Timed out waiting for auth log. Checking captured logs...");
+      console.log("  ⚠️ Checking window.SmritiCareGame readiness...");
     }
 
     // Step 3: Run onGameEnd() in game.html
     console.log("\n▶ Running window.SmritiCareGame.onGameEnd() in browser console...");
-    const evalResult = await cdp.send("Runtime.evaluate", {
+    const evalResult = await gameTab.cdp.send("Runtime.evaluate", {
       expression: `
-        window.SmritiCareGame.onGameEnd("test_patient_browser_001", {
-          reminiscenceScore: 8.5,
-          patternScore: 9.0,
-          gamesPlayed: 3,
-          timeSpent: 1800,
-          lastGame: "reminiscence"
-        })
+        (async () => {
+          if (!window.SmritiCareGame) throw new Error("window.SmritiCareGame is not defined");
+          return await window.SmritiCareGame.onGameEnd("test_patient_browser_001", {
+            reminiscenceScore: 8.5,
+            patternScore: 9.0,
+            gamesPlayed: 3,
+            timeSpent: 1800,
+            lastGame: "reminiscence"
+          });
+        })()
       `,
       awaitPromise: true,
       returnByValue: true,
@@ -175,6 +184,7 @@ async function main() {
 
     console.log("  ✅ onGameEnd() evaluation returned:", JSON.stringify(evalResult.result?.value));
     await wait(2000); // Allow logs and DB write to flush
+    gameTab.cdp.close();
 
     // =========================================================================
     // PART 2: FRONTED/family-dashboard.html
@@ -183,31 +193,22 @@ async function main() {
     console.log("PART 2: Testing FRONTED/family-dashboard.html");
     console.log("==========================================================");
 
-    const dashboardLogs = [];
-    const dashboardListener = (method, params) => {
-      if (method === "Runtime.consoleAPICalled") {
-        const text = params.args.map((a) => a.value || a.description || "").join(" ");
-        dashboardLogs.push(`[${params.type.toUpperCase()}] ${text}`);
-        console.log(`  [Dashboard Console] ${text}`);
-      } else if (method === "Runtime.exceptionThrown") {
-        const text = params.exceptionDetails.text + " " + (params.exceptionDetails.exception?.description || "");
-        dashboardLogs.push(`[EXCEPTION] ${text}`);
-        console.log(`  [Dashboard Exception] ${text}`);
-      }
-    };
-    cdp.onEvent(dashboardListener);
-
     const dashboardUrl = "http://localhost:5050/FRONTED/family-dashboard.html?patientId=test_patient_browser_001";
-    console.log(`▶ Navigating to ${dashboardUrl}...`);
-    await cdp.send("Page.navigate", { url: dashboardUrl });
+    const dashTab = await openPage(dashboardUrl, "family-dashboard.html");
 
     // Wait for dashboard initialization and data rendering
     console.log("▶ Waiting for dashboard authentication & real-time data render...");
-    await wait(4000);
+    for (let i = 0; i < 40; i++) {
+      if (dashTab.logs.some((l) => l.includes("Dashboard ready") || l.includes("Progress →"))) {
+        break;
+      }
+      await wait(300);
+    }
+    await wait(2000);
 
     // Read DOM values from family-dashboard.html
     console.log("\n▶ Inspecting rendered DOM elements in family-dashboard.html...");
-    const domInspection = await cdp.send("Runtime.evaluate", {
+    const domInspection = await dashTab.cdp.send("Runtime.evaluate", {
       expression: `
         ({
           difficultyBadge: document.getElementById("difficulty-badge") ? document.getElementById("difficulty-badge").textContent.trim() : null,
@@ -231,12 +232,12 @@ async function main() {
     console.log("     Daily table row count   :", dom.tableRowsCount);
 
     // Capture screenshot of rendered dashboard
-    const screenshot = await cdp.send("Page.captureScreenshot", { format: "png" });
+    const screenshot = await dashTab.cdp.send("Page.captureScreenshot", { format: "png" });
     const screenshotPath = "d:\\SmritiCare\\BACKEND\\tests\\dashboard-screenshot.png";
     writeFileSync(screenshotPath, Buffer.from(screenshot.data, "base64"));
     console.log("\n  📷 Dashboard screenshot captured to:", screenshotPath);
 
-    cdp.close();
+    dashTab.cdp.close();
   } finally {
     chromeProc.kill();
     try {

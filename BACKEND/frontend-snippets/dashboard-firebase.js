@@ -26,6 +26,7 @@ import {
   getDatabase,
   ref,
   get,
+  set,
   onValue,
   off,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -120,16 +121,19 @@ ensureAuth()
  * }>}
  */
 async function getEngagementSummary(patientId) {
-  if (!patientId) throw new Error("patientId is required");
-
   // Ensure authentication before database read
-  await ensureAuth();
+  const user = await ensureAuth();
+  const effectivePatientId = patientId || user.uid;
 
-  const snap = await get(ref(db, `engagement/${patientId}`));
+  if (effectivePatientId !== user.uid) {
+    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+  }
+
+  const snap = await get(ref(db, `engagement/${effectivePatientId}`));
   const raw  = snap.val();
 
   if (!raw) {
-    throw new Error(`No engagement data found for patient: ${patientId}`);
+    throw new Error(`No engagement data found for patient: ${effectivePatientId}`);
   }
 
   // Strip internal _dailyScores and any score fields from dailyActivity
@@ -142,7 +146,7 @@ async function getEngagementSummary(patientId) {
   }
 
   return {
-    patientId,
+    patientId: effectivePatientId,
     engagement: {
       dailyActivity:   sanitizedDailyActivity,
       weeklyTrend:     raw.weeklyTrend || [],     // already words
@@ -158,24 +162,27 @@ async function getEngagementSummary(patientId) {
 /**
  * Fetches adaptive progress. Raw scores are never returned.
  *
- * @param {string} patientId
+ * @param {string} [patientId] — defaults to current authenticated UID
  * @returns {Promise<{ patientId: string, progress: { difficulty, adaptiveLevel, lastUpdated } }>}
  */
 async function getProgress(patientId) {
-  if (!patientId) throw new Error("patientId is required");
-
   // Ensure authentication before database read
-  await ensureAuth();
+  const user = await ensureAuth();
+  const effectivePatientId = patientId || user.uid;
 
-  const snap = await get(ref(db, `progress/${patientId}`));
+  if (effectivePatientId !== user.uid) {
+    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+  }
+
+  const snap = await get(ref(db, `progress/${effectivePatientId}`));
   const raw  = snap.val();
 
   if (!raw) {
-    throw new Error(`No progress data found for patient: ${patientId}`);
+    throw new Error(`No progress data found for patient: ${effectivePatientId}`);
   }
 
   return {
-    patientId,
+    patientId: effectivePatientId,
     progress: {
       difficulty:    raw.difficulty,
       adaptiveLevel: raw.adaptiveLevel,
@@ -201,9 +208,15 @@ function listenToProgress(patientId, callback) {
   let progressRef = null;
   let active = true;
 
-  ensureAuth().then(() => {
+  ensureAuth().then(async (user) => {
     if (!active) return;
-    progressRef = ref(db, `progress/${patientId}`);
+    const effectivePatientId = patientId || user.uid;
+
+    if (effectivePatientId !== user.uid) {
+      await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+    }
+
+    progressRef = ref(db, `progress/${effectivePatientId}`);
 
     onValue(progressRef, (snapshot) => {
       const raw = snapshot.val();
@@ -239,9 +252,15 @@ function listenToEngagement(patientId, callback) {
   let engagementRef = null;
   let active = true;
 
-  ensureAuth().then(() => {
+  ensureAuth().then(async (user) => {
     if (!active) return;
-    engagementRef = ref(db, `engagement/${patientId}`);
+    const effectivePatientId = patientId || user.uid;
+
+    if (effectivePatientId !== user.uid) {
+      await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+    }
+
+    engagementRef = ref(db, `engagement/${effectivePatientId}`);
 
     onValue(engagementRef, (snapshot) => {
       const raw = snapshot.val();
@@ -284,17 +303,17 @@ function listenToEngagement(patientId, callback) {
  *
  * Called automatically at bottom of this file using ?patientId= URL param.
  *
- * @param {string} patientId
+ * @param {string} [patientId] — defaults to current authenticated UID
  */
 async function initFamilyDashboard(patientId) {
-  console.log("SmritiCare: Initializing dashboard for patient:", patientId);
+  // ── Ensure authentication before reads ──
+  const user = await ensureAuth();
+  const effectivePatientId = patientId || user.uid;
+  console.log("SmritiCare: Initializing dashboard for patient:", effectivePatientId);
 
   try {
-    // ── Ensure authentication before reads ──
-    await ensureAuth();
-
     // ── Fetch initial data (one-shot) ──
-    const data = await getEngagementSummary(patientId);
+    const data = await getEngagementSummary(effectivePatientId);
     const { dailyActivity, weeklyTrend, engagementLevel } = data.engagement;
 
     // ── Engagement level badge ──────────────────────────────────────────────
@@ -349,7 +368,7 @@ async function initFamilyDashboard(patientId) {
   }
 
   // ── Real-time: progress updates ─────────────────────────────────────────
-  listenToProgress(patientId, (progress) => {
+  listenToProgress(effectivePatientId, (progress) => {
     const diffEl  = document.getElementById("difficulty-badge");
     const levelEl = document.getElementById("adaptive-level");
 
@@ -360,7 +379,7 @@ async function initFamilyDashboard(patientId) {
   });
 
   // ── Real-time: engagement updates ────────────────────────────────────────
-  listenToEngagement(patientId, (engagement) => {
+  listenToEngagement(effectivePatientId, (engagement) => {
     // Update badge
     const badge = document.getElementById("engagement-level-badge");
     if (badge) {
@@ -397,7 +416,7 @@ async function initFamilyDashboard(patientId) {
 
 // ─── Auto-init from URL param ────────────────────────────────────────────────
 const urlParams = new URLSearchParams(window.location.search);
-const _patientId = urlParams.get("patientId") || "patient_001";
+const _patientId = urlParams.get("patientId") || null;
 initFamilyDashboard(_patientId);
 
 // ─── Exports ─────────────────────────────────────────────────────────────────

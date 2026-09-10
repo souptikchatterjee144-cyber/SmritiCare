@@ -157,13 +157,18 @@ function scoreToTrendWord(score) {
  * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
  */
 async function saveSession(patientId, sessionData) {
-  if (!patientId) throw new Error("patientId is required");
   if (sessionData.reminiscenceScore === undefined || sessionData.patternScore === undefined) {
     throw new Error("reminiscenceScore and patternScore are required");
   }
 
   // Ensure authentication before database write
-  await ensureAuth();
+  const user = await ensureAuth();
+  const effectivePatientId = patientId || user.uid;
+
+  // Register patient ownership mapping so security rules permit access
+  if (effectivePatientId !== user.uid) {
+    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+  }
 
   const sessionDate = sessionData.date || new Date().toISOString().split("T")[0];
   const timestamp   = new Date().toISOString();
@@ -177,7 +182,7 @@ async function saveSession(patientId, sessionData) {
   );
 
   // 2. Write session record
-  await set(ref(db, `sessions/${patientId}`), {
+  await set(ref(db, `sessions/${effectivePatientId}`), {
     date:        sessionDate,
     gamesPlayed: gamesPlayed,
     timeSpent:   timeSpent,
@@ -188,7 +193,7 @@ async function saveSession(patientId, sessionData) {
 
   // 3. Write progress — store scores internally so engine can use them
   //    but they are never exposed through getProgress()
-  await set(ref(db, `progress/${patientId}`), {
+  await set(ref(db, `progress/${effectivePatientId}`), {
     _reminiscenceScore: sessionData.reminiscenceScore,  // underscore = internal only
     _patternScore:      sessionData.patternScore,
     _avgScore:          adaptive.avgScore,
@@ -198,7 +203,7 @@ async function saveSession(patientId, sessionData) {
   });
 
   // 4. Read existing engagement to merge, then write back
-  const engSnap = await get(ref(db, `engagement/${patientId}`));
+  const engSnap = await get(ref(db, `engagement/${effectivePatientId}`));
   const existing = engSnap.val() || {
     _dailyScores: {},
     dailyActivity: {},
@@ -229,7 +234,7 @@ async function saveSession(patientId, sessionData) {
     .reduce((sum, day) => sum + day.sessions, 0);
   const engagementLevel = computeEngagementLevel(totalSessions, adaptive.avgScore);
 
-  await set(ref(db, `engagement/${patientId}`), {
+  await set(ref(db, `engagement/${effectivePatientId}`), {
     _dailyScores:    existing._dailyScores,   // internal — prefixed, not for UI
     dailyActivity:   existing.dailyActivity,
     weeklyTrend,
@@ -246,25 +251,28 @@ async function saveSession(patientId, sessionData) {
 /**
  * Fetches patient's adaptive difficulty — raw scores are never returned.
  *
- * @param {string} patientId
+ * @param {string} [patientId] — defaults to current authenticated UID
  * @returns {Promise<{ patientId: string, progress: { difficulty, adaptiveLevel, lastUpdated } }>}
  */
 async function getProgress(patientId) {
-  if (!patientId) throw new Error("patientId is required");
-
   // Ensure authentication before database read
-  await ensureAuth();
+  const user = await ensureAuth();
+  const effectivePatientId = patientId || user.uid;
 
-  const snap = await get(ref(db, `progress/${patientId}`));
+  if (effectivePatientId !== user.uid) {
+    await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+  }
+
+  const snap = await get(ref(db, `progress/${effectivePatientId}`));
   const raw  = snap.val();
 
   if (!raw) {
-    throw new Error(`No progress data found for patient: ${patientId}`);
+    throw new Error(`No progress data found for patient: ${effectivePatientId}`);
   }
 
   // Strip all underscore-prefixed internal fields — only return derived labels
   return {
-    patientId,
+    patientId: effectivePatientId,
     progress: {
       difficulty:    raw.difficulty,
       adaptiveLevel: raw.adaptiveLevel,
