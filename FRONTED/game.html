@@ -841,6 +841,10 @@
       <button id="btnFontXl" class="a11y-btn" aria-label="Extra large text size" title="Extra large text size">A++</button>
       <span class="a11y-sep" aria-hidden="true"></span>
       <button id="btnContrast" class="a11y-btn" aria-label="Toggle high contrast" aria-pressed="false" title="High contrast">Contrast</button>
+      <div id="syncStatusBadge" style="display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:20px; font-size:0.75rem; font-weight:600; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; margin-left:8px;" title="Connectivity Status">
+        <span id="syncDot" style="width:8px; height:8px; border-radius:50%; background:#22c55e;"></span>
+        <span id="syncText">Online</span>
+      </div>
     </div>
   </header>
 
@@ -1213,6 +1217,64 @@
       /* ---- Init ---- */
       renderMemory();
 
+    })();
+  </script>
+
+  <!-- SmritiCare Offline Service Worker & Connectivity Handler -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('SmritiCare: Service Worker active (scope: ' + reg.scope + ')'))
+          .catch((err) => console.warn('SmritiCare: SW registration warning:', err.message));
+      });
+    }
+
+    (function() {
+      const badge = document.getElementById('syncStatusBadge');
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncText');
+
+      function updateStatus(state, msg) {
+        if (!badge || !dot || !text) return;
+        if (state === 'online') {
+          dot.style.background = '#22c55e';
+          badge.style.background = '#f0fdf4';
+          badge.style.color = '#166534';
+          badge.style.borderColor = '#bbf7d0';
+          text.textContent = msg || 'Online';
+        } else if (state === 'offline') {
+          dot.style.background = '#f59e0b';
+          badge.style.background = '#fef3c7';
+          badge.style.color = '#92400e';
+          badge.style.borderColor = '#fde68a';
+          text.textContent = msg || 'Offline (Local)';
+        } else if (state === 'syncing') {
+          dot.style.background = '#3b82f6';
+          badge.style.background = '#eff6ff';
+          badge.style.color = '#1e40af';
+          badge.style.borderColor = '#bfdbfe';
+          text.textContent = msg || 'Syncing...';
+        }
+      }
+
+      window.addEventListener('online', () => updateStatus('online', 'Back Online'));
+      window.addEventListener('offline', () => updateStatus('offline', 'Offline (Saved locally)'));
+
+      window.addEventListener('smriticare:sync', (e) => {
+        const { status, count } = e.detail || {};
+        if (status === 'syncing') updateStatus('syncing', `Syncing (${count})...`);
+        else if (status === 'synced') {
+          updateStatus('online', `Cloud Synced (${count})`);
+          setTimeout(() => updateStatus('online', 'Online'), 3000);
+        } else if (status === 'offline-queued') {
+          updateStatus('offline', 'Saved Locally');
+        }
+      });
+
+      if (!navigator.onLine) {
+        updateStatus('offline', 'Offline (Local)');
+      }
     })();
   </script>
 

@@ -137,158 +137,396 @@ function scoreToTrendWord(score) {
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// API: saveSession
+// ═════════════════════════════════════════════════════════════════════════════
+// OFFLINE QUEUE & CACHE MANAGER
+// ═════════════════════════════════════════════════════════════════════════════
+
+const OFFLINE_QUEUE_KEY = "smriticare_offline_queue";
+const CACHED_PROGRESS_PREFIX = "smriticare_cached_progress_";
+
+function getOfflineQueue() {
+  try {
+    const raw = localStorage.getItem(OFFLINE_QUEUE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function enqueueOfflineSession(item) {
+  try {
+    const queue = getOfflineQueue();
+    queue.push(item);
+    localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(queue));
+    console.log(`SmritiCare: [Offline] Session stored in local queue (${queue.length} pending).`);
+  } catch (err) {
+    console.warn("SmritiCare: Could not write to offline queue:", err.message);
+  }
+}
+
+function dequeueOfflineSession(targetItem) {
+  try {
+    let queue = getOfflineQueue();
+    queue = queue.filter(
+      (item) => item.queuedAt !== targetItem.queuedAt || item.patientId !== targetItem.patientId
+    );
+    localStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(queue));
+  } catch (err) {
+    console.warn("SmritiCare: Could not update offline queue:", err.message);
+  }
+}
+
+function clearOfflineQueue() {
+  try {
+    localStorage.removeItem(OFFLINE_QUEUE_KEY);
+  } catch {}
+}
+
+function saveLocalCachedProgress(patientId, adaptive) {
+  try {
+    localStorage.setItem(
+      `${CACHED_PROGRESS_PREFIX}${patientId}`,
+      JSON.stringify({
+        difficulty: adaptive.difficulty,
+        adaptiveLevel: adaptive.adaptiveLevel,
+        lastUpdated: new Date().toISOString(),
+      })
+    );
+  } catch {}
+}
+
+function getLocalCachedProgress(patientId) {
+  try {
+    const raw = localStorage.getItem(`${CACHED_PROGRESS_PREFIX}${patientId}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function dispatchSyncEvent(status, count = 0) {
+  try {
+    window.dispatchEvent(
+      new CustomEvent("smriticare:sync", {
+        detail: { status, count, timestamp: new Date().toISOString() },
+      })
+    );
+  } catch {}
+}
+
+let syncPromise = null;
+function autoSyncOfflineSessions() {
+  if (!navigator.onLine) return Promise.resolve(0);
+  if (syncPromise) return syncPromise;
+
+  const queue = getOfflineQueue();
+  if (queue.length === 0) return Promise.resolve(0);
+
+  console.log(`SmritiCare: Connection restored. Auto-syncing ${queue.length} offline session(s) to Firebase...`);
+  dispatchSyncEvent("syncing", queue.length);
+
+  syncPromise = (async () => {
+    try {
+      const user = await ensureAuth();
+      let syncedCount = 0;
+
+      for (const item of [...queue]) {
+        const { patientId, sessionData, adaptive } = item;
+        const effectivePatientId = patientId || user.uid;
+
+        if (effectivePatientId !== user.uid) {
+          try {
+            await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
+          } catch {}
+        }
+
+        const sessionDate = sessionData.date || new Date().toISOString().split("T")[0];
+        const timestamp   = item.queuedAt || new Date().toISOString();
+        const gamesPlayed = sessionData.gamesPlayed || 1;
+        const timeSpent   = sessionData.timeSpent   || 0;
+
+        // 1. Write session
+        await set(ref(db, `sessions/${effectivePatientId}`), {
+          date:        sessionDate,
+          gamesPlayed: gamesPlayed,
+          timeSpent:   timeSpent,
+          engagement:  sessionData.engagement || 0,
+          lastGame:    sessionData.lastGame   || "unknown",
+          timestamp,
+        });
+
+        // 2. Write progress
+        await set(ref(db, `progress/${effectivePatientId}`), {
+          _reminiscenceScore: sessionData.reminiscenceScore,
+          _patternScore:      sessionData.patternScore,
+          _avgScore:          adaptive.avgScore,
+          difficulty:         adaptive.difficulty,
+          adaptiveLevel:      adaptive.adaptiveLevel,
+          lastUpdated:        timestamp,
+        });
+
+        // 3. Update engagement
+        const engSnap = await get(ref(db, `engagement/${effectivePatientId}`));
+        const existing = engSnap.val() || {
+          _dailyScores: {},
+          dailyActivity: {},
+          weeklyTrend:   [],
+          engagementLevel: "low",
+        };
+
+        const today = existing.dailyActivity[sessionDate] || { sessions: 0, timeSpent: 0 };
+        existing._dailyScores[sessionDate]  = adaptive.avgScore;
+        existing.dailyActivity[sessionDate] = {
+          sessions:  today.sessions  + gamesPlayed,
+          timeSpent: today.timeSpent + timeSpent,
+        };
+
+        const todayObj = new Date(sessionDate);
+        const weeklyTrend = Array.from({ length: 7 }, (_, i) => {
+          const d = new Date(todayObj);
+          d.setDate(todayObj.getDate() - (6 - i));
+          const key = d.toISOString().split("T")[0];
+          return scoreToTrendWord(existing._dailyScores[key] || 0);
+        });
+
+        const totalSessions = Object.values(existing.dailyActivity)
+          .reduce((sum, day) => sum + day.sessions, 0);
+        const engagementLevel = computeEngagementLevel(totalSessions, adaptive.avgScore);
+
+        await set(ref(db, `engagement/${effectivePatientId}`), {
+          _dailyScores:    existing._dailyScores,
+          dailyActivity:   existing.dailyActivity,
+          weeklyTrend,
+          engagementLevel,
+        });
+
+        dequeueOfflineSession(item);
+        syncedCount++;
+      }
+
+      console.log(`SmritiCare: ✅ Auto-synced ${syncedCount} session(s) to Firebase!`);
+      dispatchSyncEvent("synced", syncedCount);
+      return syncedCount;
+    } catch (err) {
+      console.warn("SmritiCare: Auto-sync interrupted, will retry on reconnection:", err.message);
+      dispatchSyncEvent("error", queue.length);
+      throw err;
+    } finally {
+      syncPromise = null;
+    }
+  })();
+
+  return syncPromise;
+}
+
+// Attach automatic sync listeners
+window.addEventListener("online", () => {
+  console.log("SmritiCare: Device came online. Triggering auto-sync...");
+  dispatchSyncEvent("online");
+  autoSyncOfflineSessions();
+});
+
+window.addEventListener("offline", () => {
+  console.log("SmritiCare: Device went offline.");
+  dispatchSyncEvent("offline", getOfflineQueue().length);
+});
+
+// Auto-sync on page load if online
+if (navigator.onLine) {
+  setTimeout(() => autoSyncOfflineSessions(), 1500);
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// API: saveSession (with automatic offline queuing & fallback)
 // ═════════════════════════════════════════════════════════════════════════════
 
 /**
  * Saves a completed game session to Firebase and updates adaptive progress.
- * Writes to: sessions/{patientId}, progress/{patientId}, engagement/{patientId}
+ * If offline or if network write fails, gracefully queues data in localStorage
+ * and returns the computed adaptive difficulty so gameplay is never blocked.
  *
  * @param {string} patientId
  * @param {Object} sessionData
- * @param {string} [sessionData.date]               "YYYY-MM-DD", defaults to today
- * @param {number} [sessionData.gamesPlayed]         default 1
- * @param {number} [sessionData.timeSpent]           seconds, default 0
- * @param {number} [sessionData.engagement]          0.0–1.0, default 0
- * @param {string} [sessionData.lastGame]            game name
- * @param {number}  sessionData.reminiscenceScore   0–10  ← required
- * @param {number}  sessionData.patternScore        0–10  ← required
- *
- * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
+ * @returns {Promise<{ difficulty: string, adaptiveLevel: number, offline?: boolean }>}
  */
 async function saveSession(patientId, sessionData) {
   if (sessionData.reminiscenceScore === undefined || sessionData.patternScore === undefined) {
     throw new Error("reminiscenceScore and patternScore are required");
   }
 
-  // Ensure authentication before database write
-  const user = await ensureAuth();
-  const effectivePatientId = patientId || user.uid;
-
-  // On first session creation for a custom patientId, register creator as initial owner
-  if (effectivePatientId !== user.uid) {
-    try {
-      await set(ref(db, `patientOwners/${effectivePatientId}/${user.uid}`), true);
-    } catch {
-      // If already created, subsequent writes are rejected by !data.exists() rule; ignore and proceed.
-    }
-  }
-
-  const sessionDate = sessionData.date || new Date().toISOString().split("T")[0];
-  const timestamp   = new Date().toISOString();
-  const gamesPlayed = sessionData.gamesPlayed || 1;
-  const timeSpent   = sessionData.timeSpent   || 0;
-
-  // 1. Run adaptive engine
+  // 1. Run adaptive engine immediately in memory
   const adaptive = computeAdaptiveDifficulty(
     sessionData.reminiscenceScore,
     sessionData.patternScore
   );
 
-  // 2. Write session record
-  await set(ref(db, `sessions/${effectivePatientId}`), {
-    date:        sessionDate,
-    gamesPlayed: gamesPlayed,
-    timeSpent:   timeSpent,
-    engagement:  sessionData.engagement || 0,
-    lastGame:    sessionData.lastGame   || "unknown",
-    timestamp,
-  });
+  const isOffline = !navigator.onLine;
+  const effectivePatientId = patientId || (auth.currentUser ? auth.currentUser.uid : "offline_patient");
 
-  // 3. Write progress — store scores internally so engine can use them
-  //    but they are never exposed through getProgress()
-  await set(ref(db, `progress/${effectivePatientId}`), {
-    _reminiscenceScore: sessionData.reminiscenceScore,  // underscore = internal only
-    _patternScore:      sessionData.patternScore,
-    _avgScore:          adaptive.avgScore,
-    difficulty:         adaptive.difficulty,
-    adaptiveLevel:      adaptive.adaptiveLevel,
-    lastUpdated:        timestamp,
-  });
+  // If offline, queue locally and return immediately
+  if (isOffline) {
+    console.log("SmritiCare: [Offline] Device is offline. Storing session locally...");
+    enqueueOfflineSession({
+      patientId: effectivePatientId,
+      sessionData,
+      adaptive,
+      queuedAt: new Date().toISOString(),
+    });
+    saveLocalCachedProgress(effectivePatientId, adaptive);
+    dispatchSyncEvent("offline-queued", getOfflineQueue().length);
+    return { difficulty: adaptive.difficulty, adaptiveLevel: adaptive.adaptiveLevel, offline: true };
+  }
 
-  // 4. Read existing engagement to merge, then write back
-  const engSnap = await get(ref(db, `engagement/${effectivePatientId}`));
-  const existing = engSnap.val() || {
-    _dailyScores: {},
-    dailyActivity: {},
-    weeklyTrend:   [],
-    engagementLevel: "low",
-  };
+  try {
+    // Ensure authentication before database write
+    const user = await ensureAuth();
+    const resolvedPatientId = patientId || user.uid;
 
-  // Accumulate today's activity
-  const today     = existing.dailyActivity[sessionDate] || { sessions: 0, timeSpent: 0 };
-  const todayScore= adaptive.avgScore;
-  existing._dailyScores[sessionDate]   = todayScore;
-  existing.dailyActivity[sessionDate]  = {
-    sessions:  today.sessions  + gamesPlayed,
-    timeSpent: today.timeSpent + timeSpent,
-  };
+    // On first session creation for a custom patientId, register creator as initial owner
+    if (resolvedPatientId !== user.uid) {
+      try {
+        await set(ref(db, `patientOwners/${resolvedPatientId}/${user.uid}`), true);
+      } catch {}
+    }
 
-  // Rebuild 7-day weeklyTrend as words
-  const todayObj = new Date(sessionDate);
-  const weeklyTrend = Array.from({ length: 7 }, (_, i) => {
-    const d   = new Date(todayObj);
-    d.setDate(todayObj.getDate() - (6 - i));
-    const key = d.toISOString().split("T")[0];
-    return scoreToTrendWord(existing._dailyScores[key] || 0);
-  });
+    const sessionDate = sessionData.date || new Date().toISOString().split("T")[0];
+    const timestamp   = new Date().toISOString();
+    const gamesPlayed = sessionData.gamesPlayed || 1;
+    const timeSpent   = sessionData.timeSpent   || 0;
 
-  // Recompute engagement level
-  const totalSessions = Object.values(existing.dailyActivity)
-    .reduce((sum, day) => sum + day.sessions, 0);
-  const engagementLevel = computeEngagementLevel(totalSessions, adaptive.avgScore);
+    // 2. Write session record
+    await set(ref(db, `sessions/${resolvedPatientId}`), {
+      date:        sessionDate,
+      gamesPlayed: gamesPlayed,
+      timeSpent:   timeSpent,
+      engagement:  sessionData.engagement || 0,
+      lastGame:    sessionData.lastGame   || "unknown",
+      timestamp,
+    });
 
-  await set(ref(db, `engagement/${effectivePatientId}`), {
-    _dailyScores:    existing._dailyScores,   // internal — prefixed, not for UI
-    dailyActivity:   existing.dailyActivity,
-    weeklyTrend,
-    engagementLevel,
-  });
+    // 3. Write progress
+    await set(ref(db, `progress/${resolvedPatientId}`), {
+      _reminiscenceScore: sessionData.reminiscenceScore,
+      _patternScore:      sessionData.patternScore,
+      _avgScore:          adaptive.avgScore,
+      difficulty:         adaptive.difficulty,
+      adaptiveLevel:      adaptive.adaptiveLevel,
+      lastUpdated:        timestamp,
+    });
 
-  return { difficulty: adaptive.difficulty, adaptiveLevel: adaptive.adaptiveLevel };
+    // 4. Read existing engagement to merge, then write back
+    const engSnap = await get(ref(db, `engagement/${resolvedPatientId}`));
+    const existing = engSnap.val() || {
+      _dailyScores: {},
+      dailyActivity: {},
+      weeklyTrend:   [],
+      engagementLevel: "low",
+    };
+
+    const today     = existing.dailyActivity[sessionDate] || { sessions: 0, timeSpent: 0 };
+    const todayScore= adaptive.avgScore;
+    existing._dailyScores[sessionDate]   = todayScore;
+    existing.dailyActivity[sessionDate]  = {
+      sessions:  today.sessions  + gamesPlayed,
+      timeSpent: today.timeSpent + timeSpent,
+    };
+
+    const todayObj = new Date(sessionDate);
+    const weeklyTrend = Array.from({ length: 7 }, (_, i) => {
+      const d   = new Date(todayObj);
+      d.setDate(todayObj.getDate() - (6 - i));
+      const key = d.toISOString().split("T")[0];
+      return scoreToTrendWord(existing._dailyScores[key] || 0);
+    });
+
+    const totalSessions = Object.values(existing.dailyActivity)
+      .reduce((sum, day) => sum + day.sessions, 0);
+    const engagementLevel = computeEngagementLevel(totalSessions, adaptive.avgScore);
+
+    await set(ref(db, `engagement/${resolvedPatientId}`), {
+      _dailyScores:    existing._dailyScores,
+      dailyActivity:   existing.dailyActivity,
+      weeklyTrend,
+      engagementLevel,
+    });
+
+    saveLocalCachedProgress(resolvedPatientId, adaptive);
+    return { difficulty: adaptive.difficulty, adaptiveLevel: adaptive.adaptiveLevel, offline: false };
+  } catch (networkErr) {
+    // Fallback to offline queue on unexpected network failure
+    console.warn("SmritiCare: Cloud save failed. Queuing session locally:", networkErr.message);
+    enqueueOfflineSession({
+      patientId: effectivePatientId,
+      sessionData,
+      adaptive,
+      queuedAt: new Date().toISOString(),
+    });
+    saveLocalCachedProgress(effectivePatientId, adaptive);
+    dispatchSyncEvent("offline-queued", getOfflineQueue().length);
+    return { difficulty: adaptive.difficulty, adaptiveLevel: adaptive.adaptiveLevel, offline: true };
+  }
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// API: getProgress  (score-sanitized — mirrors server response shape)
+// API: getProgress (with offline cached fallback)
 // ═════════════════════════════════════════════════════════════════════════════
 
 /**
  * Fetches patient's adaptive difficulty — raw scores are never returned.
+ * If offline, falls back to locally cached progress.
  *
  * @param {string} [patientId] — defaults to current authenticated UID
- * @returns {Promise<{ patientId: string, progress: { difficulty, adaptiveLevel, lastUpdated } }>}
+ * @returns {Promise<{ patientId: string, progress: { difficulty, adaptiveLevel, lastUpdated }, offline?: boolean }>}
  */
 async function getProgress(patientId) {
-  // Ensure authentication before database read
-  const user = await ensureAuth();
-  const effectivePatientId = patientId || user.uid;
-
-
-  const snap = await get(ref(db, `progress/${effectivePatientId}`));
-  const raw  = snap.val();
-
-  if (!raw) {
-    throw new Error(`No progress data found for patient: ${effectivePatientId}`);
+  if (!navigator.onLine) {
+    const cached = getLocalCachedProgress(patientId);
+    if (cached) {
+      return { patientId, progress: cached, offline: true };
+    }
   }
 
-  // Strip all underscore-prefixed internal fields — only return derived labels
-  return {
-    patientId: effectivePatientId,
-    progress: {
+  try {
+    const user = await ensureAuth();
+    const effectivePatientId = patientId || user.uid;
+
+    const snap = await get(ref(db, `progress/${effectivePatientId}`));
+    const raw  = snap.val();
+
+    if (!raw) {
+      const cached = getLocalCachedProgress(effectivePatientId);
+      if (cached) return { patientId: effectivePatientId, progress: cached, offline: true };
+      throw new Error(`No progress data found for patient: ${effectivePatientId}`);
+    }
+
+    const progress = {
       difficulty:    raw.difficulty,
       adaptiveLevel: raw.adaptiveLevel,
       lastUpdated:   raw.lastUpdated,
-    },
-  };
+    };
+    saveLocalCachedProgress(effectivePatientId, progress);
+
+    return {
+      patientId: effectivePatientId,
+      progress,
+      offline: false,
+    };
+  } catch (err) {
+    const cached = getLocalCachedProgress(patientId);
+    if (cached) {
+      return { patientId, progress: cached, offline: true };
+    }
+    throw err;
+  }
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-// GAME HELPERS  — call these from game.html
+// GAME HELPERS — call these from game.html
 // ═════════════════════════════════════════════════════════════════════════════
 
 /**
  * Call on game load to fetch the correct difficulty level.
- * Falls back to "medium" if no prior session data exists.
+ * Falls back to local cached progress or "medium" if no prior data exists.
  *
  * @param {string} patientId
  * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
@@ -297,7 +535,7 @@ async function initGameDifficulty(patientId) {
   try {
     const data = await getProgress(patientId);
     const { difficulty, adaptiveLevel } = data.progress;
-    console.log(`SmritiCare: Difficulty → ${difficulty} (Level ${adaptiveLevel})`);
+    console.log(`SmritiCare: Difficulty → ${difficulty} (Level ${adaptiveLevel})${data.offline ? " [offline cache]" : ""}`);
     return { difficulty, adaptiveLevel };
   } catch {
     console.warn("SmritiCare: No prior data — defaulting to medium.");
@@ -310,12 +548,12 @@ async function initGameDifficulty(patientId) {
  *
  * @param {string} patientId
  * @param {Object} gameResult  — same shape as saveSession sessionData
- * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
+ * @returns {Promise<{ difficulty: string, adaptiveLevel: number, offline?: boolean }>}
  */
 async function onGameEnd(patientId, gameResult) {
   try {
     const result = await saveSession(patientId, gameResult);
-    console.log("SmritiCare: Session saved. New difficulty:", result.difficulty);
+    console.log("SmritiCare: Session saved. New difficulty:", result.difficulty, result.offline ? "[saved offline]" : "[cloud synced]");
     return result;
   } catch (err) {
     console.error("SmritiCare: Failed to save session:", err.message);
@@ -330,6 +568,9 @@ export {
   getProgress,
   initGameDifficulty,
   onGameEnd,
+  autoSyncOfflineSessions,
+  getOfflineQueue,
+  clearOfflineQueue,
 };
 
 // ─── Auto-expose on window for non-module game scripts ───────────────────────
@@ -340,4 +581,8 @@ window.SmritiCareGame = {
   getProgress,
   initGameDifficulty,
   onGameEnd,
+  autoSyncOfflineSessions,
+  getOfflineQueue,
+  clearOfflineQueue,
 };
+
