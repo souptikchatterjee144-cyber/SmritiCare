@@ -1,172 +1,334 @@
 /**
- * SmritiCare - Firebase Integration for game.html
- * =================================================
- * Add this script to game.html before the closing </body> tag.
- * Replace YOUR_FIREBASE_CONFIG with values from Firebase Console:
- *   Project Settings → General → Your apps → SDK setup and configuration
+ * SmritiCare — Client-Side Firebase Integration for game.html
+ * ============================================================
+ * No Cloud Functions required. All logic runs in the browser using
+ * the Firebase Realtime Database JS SDK directly.
+ * Requires Firebase Authentication (Anonymous) for secure DB access.
  *
- * Usage:
- *   SmritiCare.saveSession("patient_001", { ... })
- *   SmritiCare.getProgress("patient_001")
+ * HOW TO USE IN game.html:
+ *   Add this as a <script type="module"> before </body>:
+ *
+ *   <script type="module" src="./firebase-config.js"></script>
+ *
+ *   OR inline the contents inside a <script type="module"> block.
  */
 
-// ─── 1. Firebase SDK (via CDN) ───────────────────────────────────────────────
-// Add these <script> tags in your <head> BEFORE this script:
-//
-// <script type="module">
-//   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-//   import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-// </script>
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getDatabase,
+  ref,
+  set,
+  get,
+  update,
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-// ─── 2. Firebase Config ──────────────────────────────────────────────────────
-// Replace with your actual Firebase project config from Firebase Console
+// ─── Firebase Config ─────────────────────────────────────────────────────────
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey:            "AIzaSyCAbalHfRKqnR8e2j0C2DJm1nnKDCzAnEA",
+  authDomain:        "smriticare-sc144.firebaseapp.com",
+  databaseURL:       "https://smriticare-sc144-default-rtdb.firebaseio.com",
+  projectId:         "smriticare-sc144",
+  storageBucket:     "smriticare-sc144.firebasestorage.app",
+  messagingSenderId: "12556370091",
+  appId:             "1:12556370091:web:bcf44503679f10afcff7ee",
+  measurementId:     "G-QF9W4N3YS5",
 };
 
-// ─── 3. Cloud Functions Base URL ─────────────────────────────────────────────
-// After deploying: firebase deploy --only functions
-// Replace with your actual Functions URL from Firebase Console → Functions
-const FUNCTIONS_BASE_URL = "https://us-central1-YOUR_PROJECT_ID.cloudfunctions.net";
+// ─── Initialize Firebase (safe against double-init) ──────────────────────────
+const firebaseApp = getApps().length === 0
+  ? initializeApp(FIREBASE_CONFIG)
+  : getApps()[0];
+const db = getDatabase(firebaseApp);
+const auth = getAuth(firebaseApp);
 
-// ─── 4. SmritiCare Game API Helper ───────────────────────────────────────────
-const SmritiCare = (() => {
-  /**
-   * Save a completed game session.
-   * Automatically triggers the adaptive engine on the backend.
-   *
-   * @param {string} patientId - Unique patient identifier
-   * @param {Object} sessionData - Session details
-   * @param {string} sessionData.date - "YYYY-MM-DD" (optional, defaults to today)
-   * @param {number} sessionData.gamesPlayed - Number of games in this session
-   * @param {number} sessionData.timeSpent - Time in seconds
-   * @param {number} sessionData.engagement - 0.0 to 1.0
-   * @param {string} sessionData.lastGame - Name of the last game played
-   * @param {number} sessionData.reminiscenceScore - Score 0–10
-   * @param {number} sessionData.patternScore - Score 0–10
-   * @returns {Promise<{ success: boolean, adaptive: Object }>}
-   *
-   * @example
-   * const result = await SmritiCare.saveSession("patient_001", {
-   *   gamesPlayed: 2,
-   *   timeSpent: 900,
-   *   engagement: 0.8,
-   *   lastGame: "reminiscence",
-   *   reminiscenceScore: 7.5,
-   *   patternScore: 6.8
-   * });
-   * console.log(result.adaptive.difficulty); // "hard", "medium", or "easy"
-   */
-  async function saveSession(patientId, sessionData) {
-    const payload = {
-      patientId,
-      date: sessionData.date || new Date().toISOString().split("T")[0],
-      gamesPlayed: sessionData.gamesPlayed || 1,
-      timeSpent: sessionData.timeSpent || 0,
-      engagement: sessionData.engagement || 0,
-      lastGame: sessionData.lastGame || "unknown",
-      reminiscenceScore: sessionData.reminiscenceScore,
-      patternScore: sessionData.patternScore,
-    };
+// ─── Firebase Anonymous Authentication ───────────────────────────────────────
+let authPromise = null;
 
-    const response = await fetch(`${FUNCTIONS_BASE_URL}/api/api/save-session`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      const err = await response.json();
-      throw new Error(`Save session failed: ${err.error}`);
-    }
-
-    return response.json();
+/**
+ * Ensures an authenticated user session (anonymous sign-in).
+ * Resolves with the Firebase User object before any DB operation occurs.
+ */
+function ensureAuth() {
+  if (auth.currentUser) {
+    return Promise.resolve(auth.currentUser);
   }
+  if (authPromise) return authPromise;
 
-  /**
-   * Get the current adaptive difficulty level for a patient.
-   *
-   * @param {string} patientId - Unique patient identifier
-   * @returns {Promise<{ patientId: string, progress: Object }>}
-   *
-   * @example
-   * const data = await SmritiCare.getProgress("patient_001");
-   * // Apply adaptive difficulty to game
-   * if (data.progress.difficulty === "hard") {
-   *   loadHardLevel();
-   * } else if (data.progress.difficulty === "medium") {
-   *   loadMediumLevel();
-   * } else {
-   *   loadEasyLevel();
-   * }
-   */
-  async function getProgress(patientId) {
-    const response = await fetch(
-      `${FUNCTIONS_BASE_URL}/api/api/get-progress?patientId=${encodeURIComponent(patientId)}`
+  authPromise = new Promise((resolve, reject) => {
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      async (user) => {
+        if (user) {
+          unsubscribe();
+          resolve(user);
+        } else {
+          try {
+            const userCredential = await signInAnonymously(auth);
+            unsubscribe();
+            resolve(userCredential.user);
+          } catch (err) {
+            unsubscribe();
+            authPromise = null; // Allow retry on error
+            reject(err);
+          }
+        }
+      },
+      (error) => {
+        unsubscribe();
+        authPromise = null;
+        reject(error);
+      }
     );
+  });
 
-    if (!response.ok) {
-      const err = await response.json();
-      throw new Error(`Get progress failed: ${err.error}`);
-    }
+  return authPromise;
+}
 
-    return response.json();
+// Automatically initiate anonymous authentication on page load
+ensureAuth()
+  .then((user) => {
+    console.log("SmritiCare: Anonymous auth active (UID:", user.uid, ")");
+  })
+  .catch((err) => {
+    console.warn("SmritiCare: Anonymous auth pending/failed:", err.message);
+  });
+
+// ═════════════════════════════════════════════════════════════════════════════
+// ADAPTIVE ENGINE  (mirrors the server-side logic exactly)
+// ═════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Computes adaptive difficulty from game scores.
+ *   avgScore > 7   → difficulty: "hard",   adaptiveLevel: 3
+ *   avgScore 5–7   → difficulty: "medium", adaptiveLevel: 2
+ *   avgScore < 5   → difficulty: "easy",   adaptiveLevel: 1
+ *
+ * @param {number} reminiscenceScore  0–10
+ * @param {number} patternScore       0–10
+ * @returns {{ difficulty: string, adaptiveLevel: number, avgScore: number }}
+ */
+function computeAdaptiveDifficulty(reminiscenceScore, patternScore) {
+  const avg = (reminiscenceScore + patternScore) / 2;
+  if (avg > 7)  return { difficulty: "hard",   adaptiveLevel: 3, avgScore: parseFloat(avg.toFixed(2)) };
+  if (avg >= 5) return { difficulty: "medium", adaptiveLevel: 2, avgScore: parseFloat(avg.toFixed(2)) };
+  return           { difficulty: "easy",   adaptiveLevel: 1, avgScore: parseFloat(avg.toFixed(2)) };
+}
+
+/**
+ * Computes engagement level from total session count and latest score.
+ * @returns {string} "high" | "moderate" | "low"
+ */
+function computeEngagementLevel(sessionCount, avgScore) {
+  if (sessionCount >= 3 && avgScore >= 6.5) return "high";
+  if (sessionCount >= 1 && avgScore >= 4)   return "moderate";
+  return "low";
+}
+
+/**
+ * Converts a raw numeric score to a trend word for safe external display.
+ * @returns {string} "high" | "medium" | "low" | "none"
+ */
+function scoreToTrendWord(score) {
+  if (score === 0) return "none";
+  if (score > 7)   return "high";
+  if (score >= 5)  return "medium";
+  return "low";
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// API: saveSession
+// ═════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Saves a completed game session to Firebase and updates adaptive progress.
+ * Writes to: sessions/{patientId}, progress/{patientId}, engagement/{patientId}
+ *
+ * @param {string} patientId
+ * @param {Object} sessionData
+ * @param {string} [sessionData.date]               "YYYY-MM-DD", defaults to today
+ * @param {number} [sessionData.gamesPlayed]         default 1
+ * @param {number} [sessionData.timeSpent]           seconds, default 0
+ * @param {number} [sessionData.engagement]          0.0–1.0, default 0
+ * @param {string} [sessionData.lastGame]            game name
+ * @param {number}  sessionData.reminiscenceScore   0–10  ← required
+ * @param {number}  sessionData.patternScore        0–10  ← required
+ *
+ * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
+ */
+async function saveSession(patientId, sessionData) {
+  if (!patientId) throw new Error("patientId is required");
+  if (sessionData.reminiscenceScore === undefined || sessionData.patternScore === undefined) {
+    throw new Error("reminiscenceScore and patternScore are required");
   }
 
-  return { saveSession, getProgress };
-})();
+  // Ensure authentication before database write
+  await ensureAuth();
 
-// ─── 5. Example: Load correct difficulty on game start ───────────────────────
-// Call this when game.html loads to get the right difficulty level
+  const sessionDate = sessionData.date || new Date().toISOString().split("T")[0];
+  const timestamp   = new Date().toISOString();
+  const gamesPlayed = sessionData.gamesPlayed || 1;
+  const timeSpent   = sessionData.timeSpent   || 0;
+
+  // 1. Run adaptive engine
+  const adaptive = computeAdaptiveDifficulty(
+    sessionData.reminiscenceScore,
+    sessionData.patternScore
+  );
+
+  // 2. Write session record
+  await set(ref(db, `sessions/${patientId}`), {
+    date:        sessionDate,
+    gamesPlayed: gamesPlayed,
+    timeSpent:   timeSpent,
+    engagement:  sessionData.engagement || 0,
+    lastGame:    sessionData.lastGame   || "unknown",
+    timestamp,
+  });
+
+  // 3. Write progress — store scores internally so engine can use them
+  //    but they are never exposed through getProgress()
+  await set(ref(db, `progress/${patientId}`), {
+    _reminiscenceScore: sessionData.reminiscenceScore,  // underscore = internal only
+    _patternScore:      sessionData.patternScore,
+    _avgScore:          adaptive.avgScore,
+    difficulty:         adaptive.difficulty,
+    adaptiveLevel:      adaptive.adaptiveLevel,
+    lastUpdated:        timestamp,
+  });
+
+  // 4. Read existing engagement to merge, then write back
+  const engSnap = await get(ref(db, `engagement/${patientId}`));
+  const existing = engSnap.val() || {
+    _dailyScores: {},
+    dailyActivity: {},
+    weeklyTrend:   [],
+    engagementLevel: "low",
+  };
+
+  // Accumulate today's activity
+  const today     = existing.dailyActivity[sessionDate] || { sessions: 0, timeSpent: 0 };
+  const todayScore= adaptive.avgScore;
+  existing._dailyScores[sessionDate]   = todayScore;
+  existing.dailyActivity[sessionDate]  = {
+    sessions:  today.sessions  + gamesPlayed,
+    timeSpent: today.timeSpent + timeSpent,
+  };
+
+  // Rebuild 7-day weeklyTrend as words
+  const todayObj = new Date(sessionDate);
+  const weeklyTrend = Array.from({ length: 7 }, (_, i) => {
+    const d   = new Date(todayObj);
+    d.setDate(todayObj.getDate() - (6 - i));
+    const key = d.toISOString().split("T")[0];
+    return scoreToTrendWord(existing._dailyScores[key] || 0);
+  });
+
+  // Recompute engagement level
+  const totalSessions = Object.values(existing.dailyActivity)
+    .reduce((sum, day) => sum + day.sessions, 0);
+  const engagementLevel = computeEngagementLevel(totalSessions, adaptive.avgScore);
+
+  await set(ref(db, `engagement/${patientId}`), {
+    _dailyScores:    existing._dailyScores,   // internal — prefixed, not for UI
+    dailyActivity:   existing.dailyActivity,
+    weeklyTrend,
+    engagementLevel,
+  });
+
+  return { difficulty: adaptive.difficulty, adaptiveLevel: adaptive.adaptiveLevel };
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// API: getProgress  (score-sanitized — mirrors server response shape)
+// ═════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Fetches patient's adaptive difficulty — raw scores are never returned.
+ *
+ * @param {string} patientId
+ * @returns {Promise<{ patientId: string, progress: { difficulty, adaptiveLevel, lastUpdated } }>}
+ */
+async function getProgress(patientId) {
+  if (!patientId) throw new Error("patientId is required");
+
+  // Ensure authentication before database read
+  await ensureAuth();
+
+  const snap = await get(ref(db, `progress/${patientId}`));
+  const raw  = snap.val();
+
+  if (!raw) {
+    throw new Error(`No progress data found for patient: ${patientId}`);
+  }
+
+  // Strip all underscore-prefixed internal fields — only return derived labels
+  return {
+    patientId,
+    progress: {
+      difficulty:    raw.difficulty,
+      adaptiveLevel: raw.adaptiveLevel,
+      lastUpdated:   raw.lastUpdated,
+    },
+  };
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// GAME HELPERS  — call these from game.html
+// ═════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Call on game load to fetch the correct difficulty level.
+ * Falls back to "medium" if no prior session data exists.
+ *
+ * @param {string} patientId
+ * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
+ */
 async function initGameDifficulty(patientId) {
   try {
-    const data = await SmritiCare.getProgress(patientId);
+    const data = await getProgress(patientId);
     const { difficulty, adaptiveLevel } = data.progress;
-
-    console.log(`SmritiCare: Patient difficulty → ${difficulty} (Level ${adaptiveLevel})`);
-
-    // Set game difficulty in your game logic:
-    // window.gameDifficulty = difficulty;
-    // window.adaptiveLevel = adaptiveLevel;
-    // startGame(difficulty);
-
+    console.log(`SmritiCare: Difficulty → ${difficulty} (Level ${adaptiveLevel})`);
     return { difficulty, adaptiveLevel };
-  } catch (error) {
-    // Fallback to medium if no progress data yet
-    console.warn("SmritiCare: No progress data found. Defaulting to medium.", error.message);
+  } catch {
+    console.warn("SmritiCare: No prior data — defaulting to medium.");
     return { difficulty: "medium", adaptiveLevel: 2 };
   }
 }
 
-// ─── 6. Example: Save session after game ends ────────────────────────────────
+/**
+ * Call when a game session ends to persist results and get updated difficulty.
+ *
+ * @param {string} patientId
+ * @param {Object} gameResult  — same shape as saveSession sessionData
+ * @returns {Promise<{ difficulty: string, adaptiveLevel: number }>}
+ */
 async function onGameEnd(patientId, gameResult) {
   try {
-    const result = await SmritiCare.saveSession(patientId, {
-      gamesPlayed: gameResult.gamesPlayed,
-      timeSpent: gameResult.timeSpent,
-      engagement: gameResult.engagement,
-      lastGame: gameResult.lastGame,
-      reminiscenceScore: gameResult.reminiscenceScore,
-      patternScore: gameResult.patternScore,
-    });
-
-    console.log("SmritiCare: Session saved. New difficulty:", result.adaptive.difficulty);
-    // Update UI with new difficulty:
-    // showDifficultyBadge(result.adaptive.difficulty);
-
+    const result = await saveSession(patientId, gameResult);
+    console.log("SmritiCare: Session saved. New difficulty:", result.difficulty);
     return result;
-  } catch (error) {
-    console.error("SmritiCare: Failed to save session:", error.message);
+  } catch (err) {
+    console.error("SmritiCare: Failed to save session:", err.message);
   }
 }
 
-// ─── Export for module usage (optional) ──────────────────────────────────────
-if (typeof module !== "undefined") {
-  module.exports = { SmritiCare, initGameDifficulty, onGameEnd };
-}
+// ─── Exports ─────────────────────────────────────────────────────────────────
+export {
+  auth,
+  ensureAuth,
+  saveSession,
+  getProgress,
+  initGameDifficulty,
+  onGameEnd,
+};
+
+// ─── Auto-expose on window for non-module game scripts ───────────────────────
+window.SmritiCareGame = {
+  auth,
+  ensureAuth,
+  saveSession,
+  getProgress,
+  initGameDifficulty,
+  onGameEnd,
+};

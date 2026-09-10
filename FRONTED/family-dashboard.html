@@ -1742,6 +1742,8 @@
 
       <div class="patient-info">
         <div class="patient-status-row">
+          <span id="engagement-level-badge" class="badge-status" style="background: #e0f2fe; color: #0369a1; font-weight: 700;">MODERATE</span>
+          <span class="badge-status" style="background: #fef3c7; color: #b45309; font-weight: 600;">Adaptive: <strong id="difficulty-badge">medium</strong> (<span id="adaptive-level">Level 2</span>)</span>
           <span class="badge-status">
             <span aria-hidden="true">🟢</span> Active 25 mins ago
           </span>
@@ -1910,6 +1912,7 @@
 
         <!-- Visual Bar Chart -->
         <div class="chart-container" aria-label="Bar chart showing minutes active per day this week">
+          <div id="weekly-chart-container" style="display:flex; gap:8px; margin-bottom:12px; height:80px; align-items:flex-end;"></div>
           <div class="chart-bars-wrap" id="chartBarsWrap">
             <!-- Goal reference line at 30 mins -->
             <div class="goal-line">
@@ -1987,6 +1990,7 @@
           </div>
 
           <!-- Day detail inspector popup -->
+          <table id="daily-activity-table" style="width:100%; margin-top:1rem; font-size:0.85rem; border-collapse:collapse;"></table>
           <div class="day-detail-box" id="dayDetailBox" style="margin-top: 1rem;">
             <div class="detail-text" id="dayDetailText">
               Select any day above to view session highlights. Currently viewing <strong>Sunday (Today)</strong>: 45 mins active, 3 sessions completed, peaceful mood.
@@ -2758,5 +2762,8 @@
 
     })();
   </script>
+
+  <!-- SmritiCare Firebase Dashboard Integration -->
+  <script type="module" src="../BACKEND/frontend-snippets/dashboard-firebase.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+# Dependencies
+BACKEND/tests/node_modules/
+node_modules/
+
+# Firebase & Secret Keys
+*-adminsdk-*.json
+*serviceAccount*.json
+*service-account*.json
+*credentials*.json
+
+# Logs & temp
+*.log
+.DS_Store
+Thumbs.db

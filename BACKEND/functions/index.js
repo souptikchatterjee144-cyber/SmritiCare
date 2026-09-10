@@ -77,6 +77,20 @@ function computeEngagementLevel(sessionCount, avgScore) {
   return "low";
 }
 
+/**
+ * Converts a raw numeric score (0–10) to a trend word.
+ * Used to sanitize weeklyTrend before returning it to clients.
+ *
+ * @param {number} score
+ * @returns {string} "high" | "medium" | "low" | "none"
+ */
+function scoreToTrendWord(score) {
+  if (score === 0) return "none";   // no activity that day
+  if (score > 7)   return "high";
+  if (score >= 5)  return "medium";
+  return "low";
+}
+
 // ─────────────────────────────────────────────
 // ROUTE: POST /api/save-session
 // ─────────────────────────────────────────────
@@ -209,6 +223,7 @@ app.post("/api/save-session", async (req, res) => {
 // ─────────────────────────────────────────────
 /**
  * Fetches the current adaptive progress for a patient.
+ * Raw numeric scores are NEVER returned — only derived labels.
  *
  * Query params:
  *   ?patientId=patient_001
@@ -217,11 +232,8 @@ app.post("/api/save-session", async (req, res) => {
  * {
  *   "patientId": "patient_001",
  *   "progress": {
- *     "reminiscenceScore": 8.2,
- *     "patternScore": 7.5,
  *     "difficulty": "hard",
  *     "adaptiveLevel": 3,
- *     "avgScore": 7.85,
  *     "lastUpdated": "2026-09-09T17:00:00Z"
  *   }
  * }
@@ -235,14 +247,21 @@ app.get("/api/get-progress", async (req, res) => {
     }
 
     const snapshot = await db.ref(`progress/${patientId}`).once("value");
-    const progress = snapshot.val();
+    const raw = snapshot.val();
 
-    if (!progress) {
+    if (!raw) {
       return res.status(404).json({
         error: "No progress data found for this patient",
         patientId,
       });
     }
+
+    // Strip all raw numeric scores — only expose derived labels
+    const progress = {
+      difficulty:   raw.difficulty,
+      adaptiveLevel: raw.adaptiveLevel,
+      lastUpdated:  raw.lastUpdated,
+    };
 
     return res.status(200).json({ patientId, progress });
   } catch (error) {
@@ -256,6 +275,8 @@ app.get("/api/get-progress", async (req, res) => {
 // ─────────────────────────────────────────────
 /**
  * Fetches the family dashboard engagement summary for a patient.
+ * Raw numeric scores are NEVER returned — weeklyTrend is words,
+ * dailyActivity contains only sessions count and timeSpent.
  *
  * Query params:
  *   ?patientId=patient_001
@@ -264,8 +285,10 @@ app.get("/api/get-progress", async (req, res) => {
  * {
  *   "patientId": "patient_001",
  *   "engagement": {
- *     "dailyActivity": { "2026-09-09": { "sessions": 3, "timeSpent": 1800, "score": 7.85 } },
- *     "weeklyTrend": [7.2, 7.5, 8.1, 7.85, 0, 0, 0],
+ *     "dailyActivity": {
+ *       "2026-09-09": { "sessions": 3, "timeSpent": 1800 }
+ *     },
+ *     "weeklyTrend": ["medium", "medium", "high", "high", "none", "none", "none"],
  *     "engagementLevel": "high"
  *   }
  * }
@@ -279,14 +302,32 @@ app.get("/api/engagement-summary", async (req, res) => {
     }
 
     const snapshot = await db.ref(`engagement/${patientId}`).once("value");
-    const engagement = snapshot.val();
+    const raw = snapshot.val();
 
-    if (!engagement) {
+    if (!raw) {
       return res.status(404).json({
         error: "No engagement data found for this patient",
         patientId,
       });
     }
+
+    // Strip raw scores from dailyActivity — sessions + timeSpent only
+    const sanitizedDailyActivity = {};
+    for (const [date, day] of Object.entries(raw.dailyActivity || {})) {
+      sanitizedDailyActivity[date] = {
+        sessions:  day.sessions,
+        timeSpent: day.timeSpent,
+      };
+    }
+
+    // Convert weeklyTrend numbers → words
+    const sanitizedWeeklyTrend = (raw.weeklyTrend || []).map(scoreToTrendWord);
+
+    const engagement = {
+      dailyActivity: sanitizedDailyActivity,
+      weeklyTrend:   sanitizedWeeklyTrend,
+      engagementLevel: raw.engagementLevel,
+    };
 
     return res.status(200).json({ patientId, engagement });
   } catch (error) {
