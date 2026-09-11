@@ -1,0 +1,14 @@
+{
+  "name": "smriticare-cloudflare-api",
+  "version": "1.0.0",
+  "description": "SmritiCare Serverless API on Cloudflare Workers",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.131.0"
+  }
+}

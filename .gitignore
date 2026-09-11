@@ -3,6 +3,8 @@ BACKEND/tests/node_modules/
 node_modules/
 
 # Firebase & Secret Keys
+smriticare-sc144-*.json
+*.private.json
 *-adminsdk-*.json
 *serviceAccount*.json
 *service-account*.json

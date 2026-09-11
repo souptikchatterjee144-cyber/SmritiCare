@@ -1,0 +1,16 @@
+# Worker dependencies and build output
+.wrangler/
+node_modules/
+dist/
+
+# Local environment secrets and keys
+smriticare-sc144-*.json
+*.private.json
+.dev.vars
+.dev.vars.*
+*serviceAccount*.json
+*adminsdk*.json
+*credentials*.json
+
+# Logs
+*.log

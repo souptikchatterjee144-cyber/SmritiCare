@@ -1,0 +1,7 @@
+name = "smriticare-api"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FIREBASE_DATABASE_URL = "https://smriticare-sc144-default-rtdb.firebaseio.com"
