@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "code": "en",
+    "bcp47": "en-IN",
+    "name": "English",
+    "nativeName": "English",
+    "script": "Latin",
+    "speechLang": "en-IN",
+    "reviewStatus": "canonical"
+  },
+  "greeting": {
+    "pageTitle": "SmritiCare \u2014 Good Morning",
+    "greeting": "Good Morning",
+    "subtext": "You are safe, loved, and surrounded by people who care for you deeply. Today is a beautiful day.",
+    "reassurance": "You are completely safe and everyone loves you very much.",
+    "instructions": "Sit comfortably, look at the photos, and gently recall your cherished memories. There is no hurry.",
+    "btnContinue": "Continue",
+    "btnListen": "Listen \ud83d\udd0a",
+    "btnSave": "Save Memory \ud83d\udcbe",
+    "confirmPrompt": "Continue (English)",
+    "toastSwitched": "Language switched!",
+    "toastSaved": "Memory saved \u2713"
+  },
+  "game": {
+    "pageTitle": "Memory Lane \u2014 SmritiCare",
+    "navHome": "Home",
+    "navMemoryLane": "Memory Lane",
+    "navPatternGame": "Pattern Game",
+    "navFamilyPortal": "Family Portal",
+    "navLanguage": "Language Selector",
+    "activityTitle": "Memory Lane",
+    "activitySubtitle": "Take a gentle walk through cherished moments. There is no hurry.",
+    "progressLabel": "Memory",
+    "progressOf": "of",
+    "addPhotoTitle": "Add a Family Photo",
+    "addPhotoHint": "Tap here or drag a photo to share a cherished memory.",
+    "recallPrompt": "Do you remember this moment? What comes to mind when you look at this picture?",
+    "recallHint": "Take your time. Every memory is precious, no matter how small.",
+    "responseLabel": "Share your memory here:",
+    "responsePlaceholder": "Write anything you remember, feel, or want to say\u2026",
+    "btnSpeak": "Speak Instead",
+    "btnSpeakStop": "Stop",
+    "btnSave": "Save Memory",
+    "btnSaved": "Saved \u2713",
+    "toastSaved": "Your memory has been saved with care.",
+    "btnPrev": "\u2190 Previous",
+    "btnNext": "Next Memory \u2192",
+    "btnFinish": "Finish",
+    "completionTitle": "Thank You for Sharing",
+    "completionText": "Every memory you recalled is a treasure. Your stories and feelings matter deeply.\nYou did wonderfully today.",
+    "btnReturnHome": "Return Home",
+    "footerMsg": "Every memory is a gift. Thank you for sharing yours.",
+    "memories": [
+      {
+        "label": "Morning chai on the verandah",
+        "prompt": "Look at this warm moment. Do you remember sharing morning tea with someone special?",
+        "hint": "It could be a taste, a smell, a feeling, or a face. Anything at all."
+      },
+      {
+        "label": "A family gathering at home",
+        "prompt": "Do you recognise anyone in this picture? What is your favourite memory of being together as a family?",
+        "hint": "Perhaps a festival, a meal, or simply being together on a quiet evening."
+      },
+      {
+        "label": "The garden in morning light",
+        "prompt": "Does this garden remind you of a place you love? What flowers or trees do you remember?",
+        "hint": "Close your eyes if it helps. What do you see, hear, or smell?"
+      },
+      {
+        "label": "A small celebration at home",
+        "prompt": "Do you remember a birthday or celebration that made you smile? Who was there with you?",
+        "hint": "It does not have to be a big event. Small joys are precious too."
+      },
+      {
+        "label": "A visit to the temple",
+        "prompt": "Does this remind you of a temple, a prayer, or a quiet moment of peace? What do you remember?",
+        "hint": "Perhaps the sound of bells, the smell of incense, or holding someone's hand."
+      }
+    ]
+  }
+}

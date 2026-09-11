@@ -804,6 +804,8 @@
       .btn-save { font-size: 1.4rem; min-height: 64px; }
     }
   </style>
+  <!-- SmritiCare i18n Loader -->
+  <script src="locales/i18n.js"></script>
 </head>
 <body>
 
@@ -819,19 +821,19 @@
     <!-- Unified Navigation links -->
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" class="nav-link-btn" title="Return to Orientation Greeting">
-        <span aria-hidden="true">🏠</span> Home
+        <span aria-hidden="true">🏠</span> <span data-i18n="game.navHome">Home</span>
       </a>
       <a href="game.html" class="nav-link-btn active" aria-current="page" title="Reminiscence Therapy">
-        <span aria-hidden="true">🖼️</span> Memory Lane
+        <span aria-hidden="true">🖼️</span> <span data-i18n="game.navMemoryLane">Memory Lane</span>
       </a>
       <a href="pattern-game.html" class="nav-link-btn" title="Gentle Pattern Matching">
-        <span aria-hidden="true">🌸</span> Pattern Game
+        <span aria-hidden="true">🌸</span> <span data-i18n="game.navPatternGame">Pattern Game</span>
       </a>
       <a href="family-dashboard.html" class="nav-link-btn" title="Family Care Portal">
-        <span aria-hidden="true">👨‍👩‍👧</span> Family Portal
+        <span aria-hidden="true">👨‍👩‍👧</span> <span data-i18n="game.navFamilyPortal">Family Portal</span>
       </a>
       <a href="language-selector.html" class="nav-link-btn" title="Choose Preferred Language">
-        <span aria-hidden="true">🌐</span> Language Selector
+        <span aria-hidden="true">🌐</span> <span data-i18n="game.navLanguage">Language Selector</span>
       </a>
     </nav>
 
@@ -853,8 +855,8 @@
 
     <!-- Page Title -->
     <div class="page-header">
-      <h1 class="page-title">Memory Lane</h1>
-      <p class="page-subtitle">Take a gentle walk through cherished moments. There is no hurry.</p>
+      <h1 class="page-title" data-i18n="game.activityTitle">Memory Lane</h1>
+      <p class="page-subtitle" data-i18n="game.activitySubtitle">Take a gentle walk through cherished moments. There is no hurry.</p>
     </div>
 
     <!-- Progress Indicator -->
@@ -876,8 +878,8 @@
         <div class="photo-placeholder" id="photoPlaceholder" role="button" tabindex="0" aria-label="Upload a family photo">
           <div class="placeholder-icon" aria-hidden="true">📷</div>
           <div class="placeholder-text">
-            <strong>Add a Family Photo</strong>
-            Tap here or drag a photo to share a cherished memory.
+            <strong data-i18n="game.addPhotoTitle">Add a Family Photo</strong>
+            <span data-i18n="game.addPhotoHint">Tap here or drag a photo to share a cherished memory.</span>
           </div>
         </div>
         <input type="file" accept="image/*" id="photoUpload" class="file-input-hidden" aria-label="Choose a family photo">
@@ -894,12 +896,12 @@
 
         <div class="divider" aria-hidden="true"></div>
 
-        <label for="responseArea" class="response-label">Share your memory here:</label>
+        <label for="responseArea" class="response-label" data-i18n="game.responseLabel">Share your memory here:</label>
         <textarea
           id="responseArea"
           class="response-textarea"
           rows="6"
-          placeholder="Write anything you remember, feel, or want to say…"
+          placeholder="Write anything you remember, feel, or want to say…" data-i18n-placeholder="game.responsePlaceholder"
           aria-label="Write your memory or response here"
         ></textarea>
 
@@ -907,7 +909,7 @@
         <div class="input-tools">
           <button id="btnVoiceInput" class="btn-voice-input" type="button" aria-label="Speak your memory instead of typing">
             <span id="voiceInputIcon" aria-hidden="true">🎙</span>
-            <span id="voiceInputLabel">Speak Instead</span>
+            <span id="voiceInputLabel" data-i18n="game.btnSpeak">Speak Instead</span>
           </button>
         </div>
       </div>
@@ -916,22 +918,22 @@
     <!-- Action Buttons -->
     <div class="actions">
       <!-- Save Memory -->
-      <button id="btnSave" class="btn-save" type="button" aria-label="Save this memory">
+      <button id="btnSave" class="btn-save" type="button" aria-label="Save this memory" data-i18n="game.btnSave">
         Save Memory
       </button>
 
       <!-- Saved confirmation toast -->
       <div id="savedToast" class="saved-toast" role="status" aria-live="polite">
         <span aria-hidden="true">✓</span>
-        Your memory has been saved with care.
+        <span data-i18n="game.toastSaved">Your memory has been saved with care.</span>
       </div>
 
       <!-- Previous / Next Navigation -->
       <nav class="nav-row" aria-label="Memory navigation">
-        <button id="btnPrev" class="btn-nav btn-nav-prev" type="button" disabled aria-label="Go to previous memory">
+        <button id="btnPrev" class="btn-nav btn-nav-prev" type="button" disabled aria-label="Go to previous memory" data-i18n="game.btnPrev">
           ← Previous
         </button>
-        <button id="btnNext" class="btn-nav btn-nav-next" type="button" aria-label="Go to next memory">
+        <button id="btnNext" class="btn-nav btn-nav-next" type="button" aria-label="Go to next memory" data-i18n="game.btnNext">
           Next Memory →
         </button>
       </nav>
@@ -940,12 +942,12 @@
     <!-- Completion Card (shown after all memories) -->
     <section class="completion-card" id="completionCard" aria-live="polite">
       <div class="completion-icon" aria-hidden="true">🌿</div>
-      <h2 class="completion-title">Thank You for Sharing</h2>
-      <p class="completion-text">
+      <h2 class="completion-title" data-i18n="game.completionTitle">Thank You for Sharing</h2>
+      <p class="completion-text" data-i18n="game.completionText">
         Every memory you recalled is a treasure. Your stories and feelings matter deeply.<br>
         You did wonderfully today.
       </p>
-      <a href="index.html" class="btn-home">Return Home</a>
+      <a href="index.html" class="btn-home" data-i18n="game.btnReturnHome">Return Home</a>
     </section>
 
   </main>
@@ -954,7 +956,7 @@
   <footer class="page-footer" role="contentinfo">
     <div class="footer-msg">
       <span class="footer-heart" aria-hidden="true">♥</span>
-      <span>Every memory is a gift. Thank you for sharing yours.</span>
+      <span data-i18n="game.footerMsg">Every memory is a gift. Thank you for sharing yours.</span>
     </div>
   </footer>
 
@@ -1033,7 +1035,9 @@
         var photoSrc = uploadedPhotos[currentIndex] || mem.photo;
 
         // Progress
-        progressLabel.innerHTML = 'Memory <strong>' + (currentIndex + 1) + '</strong> of <strong>' + totalMemories + '</strong>';
+        var _progressWord = (typeof SmritiI18n !== 'undefined' && SmritiI18n.t('game.progressLabel') !== 'game.progressLabel') ? SmritiI18n.t('game.progressLabel') : 'Memory';
+        var _ofWord = (typeof SmritiI18n !== 'undefined' && SmritiI18n.t('game.progressOf') !== 'game.progressOf') ? SmritiI18n.t('game.progressOf') : 'of';
+        progressLabel.innerHTML = _progressWord + ' <strong>' + (currentIndex + 1) + '</strong> ' + _ofWord + ' <strong>' + totalMemories + '</strong>';
         var pct = ((currentIndex + 1) / totalMemories) * 100;
         progressFill.style.width = pct + '%';
         progressBar.setAttribute('aria-valuenow', currentIndex + 1);
@@ -1061,7 +1065,9 @@
 
         // Navigation
         btnPrev.disabled = currentIndex === 0;
-        btnNext.textContent = currentIndex === totalMemories - 1 ? 'Finish' : 'Next Memory →';
+        var _finishWord = (typeof SmritiI18n !== 'undefined' && SmritiI18n.t('game.btnFinish') !== 'game.btnFinish') ? SmritiI18n.t('game.btnFinish') : 'Finish';
+        var _nextWord = (typeof SmritiI18n !== 'undefined' && SmritiI18n.t('game.btnNext') !== 'game.btnNext') ? SmritiI18n.t('game.btnNext') : 'Next Memory →';
+        btnNext.textContent = currentIndex === totalMemories - 1 ? _finishWord : _nextWord;
 
         // Hide saved toast
         savedToast.classList.remove('visible');
@@ -1160,7 +1166,7 @@
         isRecording = true;
         btnVoiceInput.classList.add('recording');
         voiceInputIcon.textContent = '⏹';
-        voiceInputLabel.textContent = 'Stop';
+        voiceInputLabel.textContent = (typeof SmritiI18n !== 'undefined' && SmritiI18n.t('game.btnSpeakStop') !== 'game.btnSpeakStop') ? SmritiI18n.t('game.btnSpeakStop') : 'Stop';
         recognition.start();
       }
 
@@ -1168,7 +1174,7 @@
         isRecording = false;
         btnVoiceInput.classList.remove('recording');
         voiceInputIcon.textContent = '🎙';
-        voiceInputLabel.textContent = 'Speak Instead';
+        voiceInputLabel.textContent = (typeof SmritiI18n !== 'undefined' && SmritiI18n.t('game.btnSpeak') !== 'game.btnSpeak') ? SmritiI18n.t('game.btnSpeak') : 'Speak Instead';
         try { recognition.stop(); } catch (err) {}
       }
 

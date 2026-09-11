@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "code": "kha",
+    "bcp47": "kha-IN",
+    "name": "Khasi",
+    "nativeName": "Ka Ktien Khasi",
+    "script": "Latin",
+    "speechLang": "kha-IN",
+    "reviewStatus": "machine-translated"
+  },
+  "greeting": {
+    "pageTitle": "SmritiCare — Kumno",
+    "greeting": "Kumno",
+    "subtext": "Phi don safe, phi don ba la ieid, bad ki briew ba la khynmaw ia phi. Sngi kano ka sngi ba bha.",
+    "reassurance": "Phi don safe bad ki baroh ban ieid ia phi.",
+    "instructions": "Shah suk, buh mih ia ki photo, bad shong khynmaw ia ki memory. Ym don rush.",
+    "btnContinue": "Leit Sha Noh",
+    "btnListen": "Sngew 🔊",
+    "btnSave": "Buh Sah Ka Memory 💾",
+    "confirmPrompt": "Leit Sha Noh (Ka Ktien Khasi)",
+    "toastSwitched": "Ktien la pynbiang!",
+    "toastSaved": "Ka memory la buh sah ✓"
+  },
+  "game": {
+    "pageTitle": "Ka Lynti Memory — SmritiCare",
+    "navHome": "Ïing",
+    "navMemoryLane": "Ka Lynti Memory",
+    "navPatternGame": "Ka Khlam Pattern",
+    "navFamilyPortal": "Ka Portal Ïing",
+    "navLanguage": "Ka Ktien Pynbiang",
+    "activityTitle": "Ka Lynti Memory",
+    "activitySubtitle": "Shah ban ïaid sha ka lynti jong ki moment ba la ieid. Ym don rush.",
+    "progressLabel": "Ka Memory",
+    "progressOf": "na",
+    "addPhotoTitle": "Buh Ka Photo Ïing",
+    "addPhotoHint": "Thep hane bad buh ka photo ban share ka memory ba la ieid.",
+    "recallPrompt": "Phi tip ia kane ka moment? Kaei ka ban wan sha ka jingmut naduh phi buh mih ia kane ka photo?",
+    "recallHint": "La shu dei kaei kaei. Ki baroh memory ki don ba bha, ym ban tip ka ba kham kham.",
+    "responseLabel": "Share ia ka memory hane:",
+    "responsePlaceholder": "Thoh kaei kaei ba phi tip, ba phi lah, bad ba phi kwah ban ong…",
+    "btnSpeak": "Ong Ruh",
+    "btnSpeakStop": "Phet",
+    "btnSave": "Buh Sah Ka Memory",
+    "btnSaved": "La Buh Sah ✓",
+    "toastSaved": "Ka memory jong phi la buh sah bad ka jingkynmaw.",
+    "btnPrev": "← Ba Hyndai",
+    "btnNext": "Ka Memory Ba Thoh →",
+    "btnFinish": "Joh",
+    "completionTitle": "Jingkynmaw Ia Phi Ban Share",
+    "completionText": "Ki baroh memory ba phi la tip ki don ba bha. Ki jingong bad ki jinglah jong phi ki don ba bha.\nPhi la leh bha mynta sngi.",
+    "btnReturnHome": "Wan Sha Ïing",
+    "footerMsg": "Ki baroh memory ki don bha. Jingkynmaw ban share.",
+    "memories": [
+      {
+        "label": "Ka cha janmiet ha ka verandah",
+        "prompt": "Buh mih ia kane ka moment ba shong. Phi tip ia ka ban pynduh ka cha janmiet bad kawei ka briew ba la ieid?",
+        "hint": "Ka jingjong, ka jingshong, ka jinglah, bad ka mih met. Kaei kaei."
+      },
+      {
+        "label": "Ka bru ïing ba la wan seng",
+        "prompt": "Phi tip ia kawei na ki briew hane? Kaei ka memory jong phi ba bha ba la don bad ka bru ïing?",
+        "hint": "Da ka puja, ka jingbuh, bad ka jingiaid ba suk ha ka miet."
+      },
+      {
+        "label": "Ka garden ha ka janmiet",
+        "prompt": "Kane ka garden ka pynkynmaw ia phi sha kawei ka jaka ba phi ieid? Ka saw ba kaei ba phi tip?",
+        "hint": "Pynkhem ki khmat lada ka hep. Kaei ba phi buh mih, ba phi sngew, bad ba phi shong?"
+      },
+      {
+        "label": "Kawei ka jingiaseng ha ïing",
+        "prompt": "Phi tip ia kawei ka birthday bad ka jingiaseng ba la pynpaw ia phi ban gar? Uwei ba la don bad phi?",
+        "hint": "Ym dei ban long ka ba bun. Ki jingiaseng ki kham kham ki don bha ruh."
+      },
+      {
+        "label": "Ka ban leit sha ka temple",
+        "prompt": "Kane ka pynkynmaw ia phi sha ka temple, ka jingthoh, bad ka moment ba suk? Kaei ba phi tip?",
+        "hint": "Da ka sur ki bel, ka jingshong agarbatti, bad ka ban ïam ia ki kti jong uwei."
+      }
+    ]
+  }
+}

@@ -1033,6 +1033,7 @@
         <button type="button" class="btn-lang" data-lang="kha" role="radio" aria-checked="false">Khasi (Meghalaya)</button>
         <button type="button" class="btn-lang" data-lang="grt" role="radio" aria-checked="false">Garo (Meghalaya)</button>
         <button type="button" class="btn-lang" data-lang="lus" role="radio" aria-checked="false">Mizo (Mizoram)</button>
+          <button class="lang-btn" data-lang="brx" aria-label="Switch to Bodo">बर' Bodo</button>
         <button type="button" class="btn-lang" data-lang="nag" role="radio" aria-checked="false">Nagamese (Nagaland)</button>
         <button type="button" class="btn-lang" data-lang="arn" role="radio" aria-checked="false">Arunachali (Arunachal)</button>
         <a href="language-selector.html" class="btn-lang" style="background:var(--terracotta-soft); border-color:var(--terracotta); text-decoration:none;" title="Choose NER Language Cards">🌐 All 8 NER Cards</a>
@@ -1728,6 +1729,35 @@
         /* ------------------------------------------------------------
            MIZO (Mizo ṭawng) — Mizoram
            ------------------------------------------------------------ */
+        brx: {
+          code: 'brx-IN',
+          name: 'Bodo',
+          nativeName: 'बर\'',
+          greeting: function(period) {
+            if (period === 'morning') return 'गोजौनै सान';
+            if (period === 'afternoon') return 'गोजौनै सान';
+            if (period === 'evening') return 'गोजौनै सान';
+            return 'गोजौनै सान';
+          },
+          reassurance: 'नोँ गासैबो रां आरो गासैबो नोँखौ गोबां मोजां मोनो।',
+          instruction: 'गोजौनै थानानै फोटो खौ नाय आरो मोनसे गोनांथार बियो खौ गोसो होन। रोखा जानाय।',
+          numerals: ['०','१','२','३','४','५','६','७','८','९'],
+          days: ['रबिबार','सोमबार','मंगलबार','बुधबार','बृहस्पतिबार','शुक्रबार','शनिबार'],
+          months: ['जानुवारि','फेब्रुवारि','मार्च','एप्रिल','मे','जुन','जुलाई','आगष्ट','सेप्टेम्बर','अक्ट'बर','नभेम्बर','डिसेम्बर'],
+          voiceGreetingTemplate: function(greeting, dayName, date, month, year, time, period) {
+            return greeting + '। दिनै ' + dayName + ', ' + date + ' ' + month + ' ' + year + '। सम ' + time + '।';
+          },
+          reminiscence: {
+            sectionTitle: 'गोसो होनायनि लामा',
+            photoCaption: 'हानजा फोटो',
+            prompt: 'बे समखौ गोसो होनो ना?',
+            btnVoice: '🎙 रावजों बुं',
+            btnSave: '💾 गोसो होन बोहै',
+            btnNext: 'उनावनि →',
+            btnPrev: '← सिगांनि',
+            toastSaved: 'गोसो होन बोहै जादों ✓'
+          }
+        },
         lus: {
           code: 'en-IN',
           dir: 'ltr',

@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "code": "lus",
+    "bcp47": "lus-IN",
+    "name": "Mizo",
+    "nativeName": "Mizo ṭawng",
+    "script": "Latin",
+    "speechLang": "lus-IN",
+    "reviewStatus": "machine-translated"
+  },
+  "greeting": {
+    "pageTitle": "SmritiCare — Chibai",
+    "greeting": "Chibai",
+    "subtext": "I him leh muang a, mi i hmangaih ten an lo veng a. Tun ni hi ni ṭha a ni.",
+    "reassurance": "I him tawk a, mi tinreng in an hmangaih hle.",
+    "instructions": "A ṭhawvenin thu la, thil thlir ang che, leh hriatthiam ila. A rang bik lo.",
+    "btnContinue": "Kal Zel Rawh",
+    "btnListen": "Ngaithla Rawh 🔊",
+    "btnSave": "Vawng Ṭha Rawh 💾",
+    "confirmPrompt": "Kal Zel Rawh (Mizo ṭawng)",
+    "toastSwitched": "Ṭawng i thlak ta!",
+    "toastSaved": "Memory vawng ṭha a ni ✓"
+  },
+  "game": {
+    "pageTitle": "Hriatchian Lamzin — SmritiCare",
+    "navHome": "In",
+    "navMemoryLane": "Hriatchian Lamzin",
+    "navPatternGame": "Pattern Infiamna",
+    "navFamilyPortal": "Chhungkua Portal",
+    "navLanguage": "Ṭawng Thlan",
+    "activityTitle": "Hriatchian Lamzin",
+    "activitySubtitle": "Hmangaih hun ṭha tak tak kaltlang zelin i kal ang. A rang bik lo.",
+    "progressLabel": "Hriatchian",
+    "progressOf": "zinga",
+    "addPhotoTitle": "Chhungkua Photo Dah Rawh",
+    "addPhotoHint": "Heta click rawh emaw photo drag rawh.",
+    "recallPrompt": "He hun hi i hre thiam em? He thil thlir hian eng nge i rilru ah a lo lang?",
+    "recallHint": "I hun la rawh. Hriatchian tinreng hi manpha a ni, a te tak pawh.",
+    "responseLabel": "I hriatchian heta share rawh:",
+    "responsePlaceholder": "I hriat, i lo ngaihtuah, emaw i sawi duh engkim ziah rawh…",
+    "btnSpeak": "Sawi Rawh",
+    "btnSpeakStop": "Chawl Rawh",
+    "btnSave": "Hriatchian Vawng Rawh",
+    "btnSaved": "Vawng Ṭha ✓",
+    "toastSaved": "I hriatchian vawng ṭha a ni.",
+    "btnPrev": "← A Hmasa",
+    "btnNext": "Hriatchian Danglam →",
+    "btnFinish": "Tih Zo",
+    "completionTitle": "Share I Ti Avangin Lawmthu",
+    "completionText": "I hriatchian hriat ṭhin chu hausakna a ni. I chanchin leh i rilru hi a pawimawh hle.\nTun ni hian i thawk ṭha lutuk.",
+    "btnReturnHome": "In Lama Kir",
+    "footerMsg": "Hriatchian tinreng hi khawngaihin pe a ni. Share avangin lawmthu.",
+    "memories": [
+      {
+        "label": "Zîng tui verandah-ah",
+        "prompt": "He hun hneh taka ngaihtuah rawh. Mi pakhat special nen zîng tui in tlan hi i hriat em?",
+        "hint": "Tui rim, thing rim, rilru ngaihna, emaw hmêl kha hriat thei. Engpawh."
+      },
+      {
+        "label": "Chhungkua pumkhata inkhawm",
+        "prompt": "Henah hian tu nge i hriat thiam? Chhungkua nen inkhawm tik i hriatchian ṭha ber chu eng nge?",
+        "hint": "Kut, chaw ei, emaw zân thimah inkhawm mai pawh kha."
+      },
+      {
+        "label": "Huan zîng tlai-ah",
+        "prompt": "He huan hian i hmun ngaih kha i hriat tir em? Eng par emaw eng thing nge i hre?",
+        "hint": "Mitmei kha khâr la, eng nge i hmuh, i ngaithla, emaw i rim?"
+      },
+      {
+        "label": "In-ah hlawhna siam",
+        "prompt": "I nuih tir birthday emaw hlawhna i hre thiam em? Tu nge i nen a awm?",
+        "hint": "Thil lianpui a nih loh pawhin. Lawmna tete pawh kha a hausakna a ni."
+      },
+      {
+        "label": "Biak in kal",
+        "prompt": "He hian biak in, thlahna, emaw muanna hun kha i rilru ah a lo lang em?",
+        "hint": "Darkhuang ri, rimtui rim, emaw mi kut tlan pawh kha."
+      }
+    ]
+  }
+}
